@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Mic, Play, RotateCcw, ShieldCheck, Volume2, VolumeX } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Button, Container, Reveal, SectionHead } from "@/components/ui/primitives";
+import { demoHref, tryHref } from "@/lib/site";
 
 type Line = { who: "agent" | "cand"; text: string };
 type Role = { id: string; label: string; scenario: string; skills: string[]; lines: Line[]; result: [string, number][] };
@@ -346,13 +347,13 @@ export function TryInterview() {
           {phase === "done" ? (
             <motion.div key="done" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center gap-4 text-center">
               <p className="text-lg">That&apos;s what your applicants experience. Want this for your open roles?</p>
-              <Button href="/demo" variant="dark" arrow>
+              <Button href={demoHref} variant="dark" arrow>
                 Book a demo
               </Button>
             </motion.div>
           ) : (
             <motion.div key="cta" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center gap-4">
-              <Button href="/try" variant="dark" size="lg" arrow>
+              <Button href={tryHref} variant="dark" size="lg" arrow>
                 Start the demo interview
               </Button>
               <p className="flex items-center gap-1.5 text-[12.5px] text-muted">

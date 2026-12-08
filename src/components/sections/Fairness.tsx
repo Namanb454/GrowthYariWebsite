@@ -1,6 +1,6 @@
 import { Eye, ListChecks, MessageSquareText, UserCheck } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { Button, Container, Reveal, SectionHead } from "@/components/ui/primitives";
+import { Container, Reveal, SectionHead } from "@/components/ui/primitives";
 
 const points = [
   { icon: ListChecks, title: "Same interview, same rubric", body: "Every candidate answers the same set of questions and is scored on the same skills." },
@@ -11,7 +11,7 @@ const points = [
 
 export function Fairness() {
   return (
-    <section className="relative py-28 sm:py-36">
+    <section id="fairness" className="relative scroll-mt-16 py-28 sm:py-36">
       <Container>
         <SectionHead
           label="Fair to every applicant"
@@ -20,11 +20,6 @@ export function Fairness() {
             <>
               The same interview and the same rubric <span className="serif text-green">for everyone.</span>
             </>
-          }
-          action={
-            <Button href="/trust" variant="dark" arrow>
-              How we keep scoring fair
-            </Button>
           }
         />
 

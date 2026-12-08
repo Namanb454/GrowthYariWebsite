@@ -5,7 +5,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { site } from "@/lib/site";
+import { demoHref, site } from "@/lib/site";
 import { Aurora, Button, Container, Corners, Reveal, SectionHead, Waveform } from "@/components/ui/primitives";
 
 /* ---------------- Who it's for ---------------- */
@@ -35,7 +35,7 @@ const audiences = [
 
 export function WhoFor() {
   return (
-    <section className="relative border-t border-line py-28 sm:py-36">
+    <section id="who-for" className="relative scroll-mt-16 border-t border-line py-28 sm:py-36">
       <Container>
         <SectionHead
           label="Who it's for"
@@ -45,17 +45,12 @@ export function WhoFor() {
               Built for teams that hire <span className="serif text-green">for the phone</span> every month.
             </>
           }
-          action={
-            <Button href="/industries" variant="outline" arrow>
-              Explore industries
-            </Button>
-          }
         />
         <div className="relative mt-14 grid border-t border-l border-line sm:grid-cols-2">
           <Corners />
           {audiences.map((a, i) => (
             <Reveal key={a.title} delay={(i % 2) * 0.07} className="border-r border-b border-line">
-              <Link href="/industries" className="group flex h-full flex-col p-7 transition-colors hover:bg-white sm:p-10">
+              <Link href={demoHref} className="group flex h-full flex-col p-7 transition-colors hover:bg-white sm:p-10">
                 <div className="flex items-start justify-between">
                   <span className="font-mono text-[13px] text-ink/35">0{i + 1}</span>
                   <ArrowUpRight className="size-5 text-ink/30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-green" />
@@ -97,15 +92,10 @@ const faqs = [
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="relative border-t border-line py-28 sm:py-36">
+    <section id="faq" className="relative scroll-mt-16 border-t border-line py-28 sm:py-36">
       <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div>
           <SectionHead label="FAQ" index="08" title="Questions hiring teams ask us." className="block!" />
-          <Reveal delay={0.1} className="mt-8">
-            <Button href="/pricing#faq" variant="link" arrow>
-              See all questions
-            </Button>
-          </Reveal>
         </div>
         <div className="border-t border-line">
           {faqs.map(([q, a], i) => {
@@ -163,7 +153,7 @@ export function FinalCta() {
             <span className="serif text-mint">Start reading scorecards.</span>
           </h2>
           <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-            <Button href="/demo" variant="light" size="lg">
+            <Button href={demoHref} variant="light" size="lg">
               Book a {site.demoMinutes}-minute demo
             </Button>
             <Button href="#try" variant="link-dark" arrow>

@@ -14,13 +14,24 @@ export const site = {
   privacyEmail: "privacy@growthyari.com", // [confirm]
 };
 
+/** The product app (dashboard). Override with NEXT_PUBLIC_APP_URL for local dev or staging. */
+export const appUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "https://app.growthyari.com").replace(/\/$/, "");
+export const loginHref = `${appUrl}/login`;
+
+// The site is one page for now, so the nav jumps to its sections.
 export const nav = [
-  { label: "How it works", href: "/how-it-works" },
-  { label: "Product", href: "/product" },
-  { label: "Industries", href: "/industries" },
-  { label: "Fairness & Privacy", href: "/trust" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "How it works", href: "/#how" },
+  { label: "Product", href: "/#scorecard" },
+  { label: "Who it's for", href: "/#who-for" },
+  { label: "Fairness & Privacy", href: "/#fairness" },
+  { label: "FAQ", href: "/#faq" },
 ];
+
+export const tryHref = "/#try";
+
+export const demoHref = `mailto:${site.contactEmail}?subject=${encodeURIComponent("GrowthYari demo")}&body=${encodeURIComponent(
+  "Hi, I'd like a demo of GrowthYari for hiring [role].",
+)}`;
 
 export const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
   "Hi, I'd like to know more about GrowthYari for hiring [role].",

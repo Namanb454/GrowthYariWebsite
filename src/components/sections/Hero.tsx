@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { demoHref, site } from "@/lib/site";
 import { Aurora, Button, Container } from "@/components/ui/primitives";
 import { HeroProduct } from "./HeroProduct";
 
@@ -57,7 +57,7 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.3, ease }}
             className="flex flex-wrap items-center gap-x-6 gap-y-3"
           >
-            <Button href="/demo" variant="light" size="lg">
+            <Button href={demoHref} variant="light" size="lg">
               Book a demo
             </Button>
             <Button href="#scorecard" variant="link-dark" arrow>

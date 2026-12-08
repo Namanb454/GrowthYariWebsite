@@ -193,7 +193,7 @@ export function Anatomy() {
               can check line by line.
             </p>
           </div>
-          <Button href="/how-it-works" variant="dark" arrow>
+          <Button href="#how" variant="dark" arrow>
             Explore the process
           </Button>
         </Reveal>

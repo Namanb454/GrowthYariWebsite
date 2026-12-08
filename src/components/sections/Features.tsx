@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertTriangle, Eye, Pause, Play, Smartphone } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { Button, Container, Label, Reveal, SampleTag, Waveform } from "@/components/ui/primitives";
+import { Container, Label, Reveal, SampleTag, Waveform } from "@/components/ui/primitives";
 
 /* ---------------- Interactive scorecard ---------------- */
 
@@ -330,9 +330,6 @@ export function Features() {
                 pass mark, and the full recording for anyone who wants to check.
               </p>
             </div>
-            <Button href="/product#sample-scorecard" variant="outline-dark" arrow>
-              See a sample scorecard
-            </Button>
           </Reveal>
 
           <div className="mt-14 grid gap-3 lg:grid-cols-3">

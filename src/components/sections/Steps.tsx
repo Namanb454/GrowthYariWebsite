@@ -86,11 +86,6 @@ export function Steps() {
               From job description to shortlist <span className="serif text-green">in three steps.</span>
             </>
           }
-          action={
-            <Button href="/how-it-works" variant="outline" arrow>
-              See how it works
-            </Button>
-          }
         />
 
         <Reveal delay={0.1} className="mt-14 flex flex-col gap-3 lg:h-[480px] lg:flex-row">

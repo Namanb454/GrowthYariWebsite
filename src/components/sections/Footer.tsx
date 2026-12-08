@@ -1,19 +1,20 @@
 import Link from "next/link";
-import { nav, site, whatsappHref } from "@/lib/site";
+import { demoHref, loginHref, nav, site, tryHref, whatsappHref } from "@/lib/site";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/primitives";
 
 const columns = [
-  { title: "Product", links: [...nav, { label: "Try an interview", href: "/try" }, { label: "Role templates", href: "/roles" }] },
-  { title: "Company", links: [{ label: "About", href: "/about" }, { label: "Book a demo", href: "/demo" }, { label: "Contact", href: `mailto:${site.contactEmail}` }] },
+  { title: "Product", links: [...nav, { label: "Try an interview", href: tryHref }] },
   {
-    title: "Legal",
+    title: "Company",
     links: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Use", href: "/terms" },
-      { label: "Candidate Privacy Notice", href: "/candidate-privacy" },
+      { label: "Book a demo", href: demoHref },
+      { label: "Contact", href: `mailto:${site.contactEmail}` },
+      { label: "Sign in", href: loginHref },
     ],
   },
+  // Privacy Policy / Terms / Candidate Privacy Notice pages go here once their text is approved.
+  { title: "Legal", links: [{ label: "Privacy questions", href: `mailto:${site.privacyEmail}` }] },
 ];
 
 export function Footer() {

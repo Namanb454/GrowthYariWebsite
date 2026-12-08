@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
-import { nav } from "@/lib/site";
+import { demoHref, loginHref, nav, tryHref } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/primitives";
@@ -57,7 +57,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-1.5">
           <Link
-            href="/try"
+            href={tryHref}
             className={cn(
               "hidden rounded-full px-4 py-2 text-[13.5px] whitespace-nowrap transition-colors md:inline-flex",
               dark ? "text-white/80 hover:text-white" : "text-ink/75 hover:text-ink",
@@ -65,7 +65,15 @@ export function Navbar() {
           >
             Try an interview
           </Link>
-          <Button href="/demo" variant={dark ? "light" : "dark"} size="sm" className="hidden h-10 px-5 sm:inline-flex">
+          <Button
+            href={loginHref}
+            variant={dark ? "outline-dark" : "outline"}
+            size="sm"
+            className="h-10 px-5"
+          >
+            Sign in
+          </Button>
+          <Button href={demoHref} variant={dark ? "light" : "dark"} size="sm" className="hidden h-10 px-5 sm:inline-flex">
             Book a demo
           </Button>
           <button
@@ -92,7 +100,7 @@ export function Navbar() {
             className="mx-auto mt-2 max-w-[1240px] rounded-3xl bg-white p-3 shadow-soft lg:hidden"
             aria-label="Mobile"
           >
-            {[...nav, { label: "Try an interview", href: "/try" }].map((item) => (
+            {[...nav, { label: "Try an interview", href: tryHref }].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -102,7 +110,10 @@ export function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <Button href="/demo" className="mt-2 w-full">
+            <a href={loginHref} className="block rounded-2xl px-4 py-3 text-ink hover:bg-paper">
+              Sign in
+            </a>
+            <Button href={demoHref} className="mt-2 w-full">
               Book a demo
             </Button>
           </motion.nav>

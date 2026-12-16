@@ -1,14 +1,11 @@
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { Problem, RoleMarquee } from "@/components/sections/Problem";
-import { Steps } from "@/components/sections/Steps";
-import { Anatomy } from "@/components/sections/Anatomy";
-import { TryInterview } from "@/components/sections/TryInterview";
-import { Features } from "@/components/sections/Features";
-import { Fairness } from "@/components/sections/Fairness";
-import { Compare } from "@/components/sections/Compare";
-import { Faq, FinalCta, WhoFor } from "@/components/sections/Closing";
-import { Footer, WhatsAppButton } from "@/components/sections/Footer";
+import { Problem, Solution, Strip } from "@/components/sections/Story";
+import { HowItWorks } from "@/components/sections/HowItWorks";
+import { Tasks } from "@/components/sections/Tasks";
+import { Fair } from "@/components/sections/Fair";
+import { Demo, Faq, FinalCta } from "@/components/sections/Closing";
+import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
   return (
@@ -16,20 +13,17 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <RoleMarquee />
+        <Strip />
         <Problem />
-        <Steps />
-        <Anatomy />
-        <TryInterview />
-        <Features />
-        <Fairness />
-        <Compare />
-        <WhoFor />
+        <Solution />
+        <HowItWorks />
+        <Tasks />
+        <Fair />
+        <Demo />
         <Faq />
         <FinalCta />
       </main>
       <Footer />
-      <WhatsAppButton />
     </>
   );
 }

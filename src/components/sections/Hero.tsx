@@ -1,91 +1,178 @@
 "use client";
 
-import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { Check, Phone, Play } from "lucide-react";
 import { demoHref, site } from "@/lib/site";
-import { Aurora, Button, Container } from "@/components/ui/primitives";
-import { HeroProduct } from "./HeroProduct";
-
-const ease = [0.16, 1, 0.3, 1] as const;
+import { Button, Container, VoiceBars, Words, ease } from "@/components/ui/primitives";
+import { Landscape } from "./Landscape";
 
 export function Hero() {
+  const reduce = useReducedMotion();
+  const frame = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "end start"] });
+  // The landscape moves ~15% slower than the page.
+  const artY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-8%", "8%"]);
+
   return (
-    <section className="relative overflow-hidden bg-night text-white">
-      {/* Background: dark top, light rays, fading into the paper page */}
-      <div className="pointer-events-none absolute inset-0 grid-lines-dark [mask-image:linear-gradient(to_bottom,black,transparent_60%)]" />
-      <Aurora className="bottom-[22%]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-b from-transparent via-paper/70 to-paper" />
-
-      <Container className="relative pt-36 sm:pt-44">
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
-          <Link
-            href="#try"
-            className="group inline-flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-[13px] text-white/75 glass-dark transition-colors hover:text-white"
-          >
-            <span className="flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 text-[12px] font-medium text-ink">
-              <span className="size-1.5 animate-pulse-dot rounded-full bg-green" /> New
-            </span>
-            Interviews in English, Hindi &amp; Hinglish
-            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 1, delay: 0.08, ease }}
-          className="mt-7 max-w-[15ch] text-[2.9rem] leading-[0.98] font-medium tracking-[-0.045em] text-balance sm:text-7xl lg:text-[5.6rem]"
+    <section className="relative pt-32 sm:pt-40">
+      <Container className="text-center">
+        <motion.p
+          initial={reduce ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease }}
+          className="mx-auto inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[13px] text-ink-2 shadow-[0_0_0_1px_var(--border)]"
         >
-          Screen 500 sales applicants <span className="serif text-mint">without</span> 500 phone calls.
-        </motion.h1>
+          <span className="size-1.5 rounded-full bg-violet" aria-hidden />
+          Live AI customer calls in {site.languages.join(", ").replace(/, (?=[^,]*$)/, " and ")}
+        </motion.p>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.2, ease }}
-            className="max-w-xl text-[17px] leading-relaxed text-white/65 sm:text-lg"
-          >
-            GrowthYari&apos;s voice AI agent interviews your sales and support applicants in English, Hindi or Hinglish,
-            runs role-plays built from your own scripts, and sends you a scorecard for every candidate.
-          </motion.p>
+        <h1 className="display mx-auto mt-6 max-w-[900px] text-[44px] sm:text-[72px] lg:text-[84px]">
+          <Words text="Hire salespeople who can sell, not just interview." accent="sell" delay={0.1} />
+        </h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.3, ease }}
-            className="flex flex-wrap items-center gap-x-6 gap-y-3"
-          >
-            <Button href={demoHref} variant="light" size="lg">
-              Book a demo
-            </Button>
-            <Button href="#scorecard" variant="link-dark" arrow>
-              See a sample scorecard
-            </Button>
-          </motion.div>
-        </div>
-
-        <motion.ul
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.5 }}
-          className="label mt-12 flex flex-wrap gap-x-8 gap-y-2 text-white/45"
+        <motion.p
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.55, ease }}
+          className="mx-auto mt-6 max-w-[560px] text-[17px] leading-relaxed text-muted sm:text-[18px]"
         >
-          <li>~{site.interviewMinutes} min per applicant</li>
-          <li>No app · no scheduling</li>
-          <li>Your rubric · your pass mark</li>
-        </motion.ul>
+          Candidates work through a real sales case and take live calls with an AI customer. You get the evidence, skill by skill.
+        </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 80 }}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.3, delay: 0.35, ease }}
-          className="relative mt-16 pb-16 sm:mt-20 sm:pb-24"
+          transition={{ duration: 0.7, delay: 0.7, ease }}
+          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3"
         >
-          <HeroProduct />
+          <Button href={demoHref} size="lg" arrow>
+            Book a demo
+          </Button>
+          <Button href="#tasks" variant="link">
+            See the 8 tasks
+          </Button>
         </motion.div>
       </Container>
+
+      {/* Art frame with floating product cards */}
+      <div ref={frame} className="relative mx-auto mt-14 max-w-[1240px] px-3 sm:mt-20 sm:px-5">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 24, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1, delay: 0.35, ease }}
+          className="relative h-[520px] overflow-hidden rounded-[24px] sm:h-[600px]"
+        >
+          <motion.div style={{ y: artY }} className="absolute -inset-y-[10%] inset-x-0">
+            <Landscape className="size-full" />
+          </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/10" aria-hidden />
+
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 sm:block">
+            <Float className="sm:absolute sm:top-[16%] sm:left-[9%]" delay={0.9} drift={6}>
+              <CallCard />
+            </Float>
+            <Float className="sm:absolute sm:top-[40%] sm:right-[8%]" delay={1.02} drift={8}>
+              <EvidenceCard />
+            </Float>
+            <Float className="hidden sm:absolute sm:bottom-[12%] sm:left-[30%] sm:block" delay={1.14} drift={5}>
+              <EssentialsCard />
+            </Float>
+          </div>
+        </motion.div>
+      </div>
     </section>
+  );
+}
+
+function Float({ children, className, delay, drift }: { children: React.ReactNode; className?: string; delay: number; drift: number }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.9, delay, ease }}
+    >
+      <motion.div
+        animate={reduce ? undefined : { y: [0, -drift, 0] }}
+        transition={{ duration: 6 + drift / 2, repeat: Infinity, ease: "easeInOut", delay: delay + 0.9 }}
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+const glass = "rounded-[16px] bg-white/92 shadow-[0_0_0_1px_rgb(255_255_255/0.6),0_18px_40px_-16px_rgb(17_17_20/0.4)] backdrop-blur-md";
+
+function CallCard() {
+  return (
+    <div className={`${glass} w-[300px] p-4 text-left`}>
+      <div className="flex items-center justify-between">
+        <span className="inline-flex items-center gap-2 text-[12px] font-medium text-violet-ink">
+          <span className="relative flex size-2">
+            <span className="absolute inset-0 animate-ping rounded-full bg-violet/60" />
+            <span className="relative size-2 rounded-full bg-violet" />
+          </span>
+          Live call · Task 4
+        </span>
+        <span className="num text-[12px] text-muted">03:12</span>
+      </div>
+      <p className="mt-3 text-[14px] leading-snug text-ink">
+        &ldquo;Your price is higher than the shop near my house. Why should I order from you?&rdquo;
+      </p>
+      <div className="mt-3 flex items-center gap-3 rounded-xl bg-violet-soft px-3 py-2">
+        <span className="flex size-7 items-center justify-center rounded-full bg-violet text-white">
+          <Phone className="size-3.5" aria-hidden />
+        </span>
+        <VoiceBars count={22} />
+      </div>
+    </div>
+  );
+}
+
+function EvidenceCard() {
+  return (
+    <div className={`${glass} w-[300px] p-4 text-left`}>
+      <div className="flex items-center justify-between">
+        <span className="text-[13px] font-medium">Objection handling</span>
+        <span className="rounded-full bg-green-soft px-2 py-0.5 text-[11px] font-medium text-green-ink">Shown</span>
+      </div>
+      <figure className="mt-3 border-l-2 border-green pl-3">
+        <blockquote className="text-[13px] leading-relaxed text-ink-2">
+          &ldquo;I hear you. The shop is closer, but we deliver in 2 hours and replace anything damaged.&rdquo;
+        </blockquote>
+      </figure>
+      <button type="button" tabIndex={-1} aria-hidden className="mt-3 inline-flex items-center gap-2 text-[12px] text-muted">
+        <span className="flex size-6 items-center justify-center rounded-full bg-ink text-white">
+          <Play className="size-3 translate-x-px fill-current" />
+        </span>
+        Play the clip · 0:18
+      </button>
+    </div>
+  );
+}
+
+function EssentialsCard() {
+  return (
+    <div className={`${glass} flex w-[300px] items-center gap-4 p-4 text-left`}>
+      <div>
+        <p className="num text-[30px] leading-none">
+          4<span className="text-[16px] text-muted">/5</span>
+        </p>
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="text-[13px] font-medium">Essentials shown</p>
+        <div className="mt-2 flex gap-1" aria-hidden>
+          {[1, 1, 1, 1, 0].map((on, i) => (
+            <span key={i} className={`h-1.5 flex-1 rounded-full ${on ? "bg-green" : "bg-ink/10"}`} />
+          ))}
+        </div>
+        <p className="mt-2 inline-flex items-center gap-1 text-[11.5px] text-muted">
+          <Check className="size-3 text-green" aria-hidden /> Recommended for review
+        </p>
+      </div>
+    </div>
   );
 }

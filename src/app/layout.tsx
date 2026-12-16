@@ -13,10 +13,11 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "GrowthYari: Voice AI Interviews for Sales Hiring",
+  title: "GrowthYari: See salespeople sell before you hire them",
   description:
-    "Screen sales and support applicants with a voice AI interviewer. Role-plays from your scripts, scorecards for every candidate.",
+    "Candidates work through a real sales case with live AI customer calls in English, Hindi or Hinglish. You get evidence for every skill you hire for.",
   keywords: [
+    "sales hiring assessment",
     "AI interview for sales hiring",
     "voice AI interview India",
     "BPO hiring assessment",
@@ -25,16 +26,16 @@ export const metadata: Metadata = {
     "Hinglish AI interviewer",
   ],
   openGraph: {
-    title: "GrowthYari: Voice AI Interviews for Sales Hiring",
+    title: "GrowthYari: See salespeople sell before you hire them",
     description:
-      "Screen sales and support applicants with a voice AI interviewer. Role-plays from your scripts, scorecards for every candidate.",
+      "Candidates work through a real sales case with live AI customer calls in English, Hindi or Hinglish. You get evidence for every skill you hire for.",
     type: "website",
     locale: "en_IN",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07090a",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

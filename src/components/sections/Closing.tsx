@@ -1,65 +1,101 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Plus } from "lucide-react";
-import { cn } from "@/lib/cn";
-import { demoHref, site } from "@/lib/site";
-import { Aurora, Button, Container, Corners, Reveal, SectionHead, Waveform } from "@/components/ui/primitives";
+import { Plus } from "lucide-react";
+import { demoHref, loginHref, site, whatsappHref } from "@/lib/site";
+import { Button, Container, Reveal, SectionHead, Words } from "@/components/ui/primitives";
+import { Landscape } from "./Landscape";
 
-/* ---------------- Who it's for ---------------- */
+/* ---------------- Demo: what a call with us covers (no free offer) ---------------- */
 
-const audiences = [
-  {
-    title: "BPOs and contact centres",
-    body: "You open batches of 50 or 100 seats and need agents who stay calm on a difficult call.",
-    example: "A customer calls for the third time about a failed refund and wants a manager.",
-  },
-  {
-    title: "Inside sales and telesales",
-    body: "The agent plays a prospect who is busy, sceptical or already using a competitor.",
-    example: "A clinic owner says “Send me an email” thirty seconds into the call.",
-  },
-  {
-    title: "Customer support teams",
-    body: "Edtech, fintech, banking and D2C. Tests patience, clear explanations and when to escalate.",
-    example: "A parent is upset that a course subscription renewed without a reminder.",
-  },
-  {
-    title: "Staffing agencies",
-    body: "One hiring profile per client. Share scorecards with clients as proof of quality.",
-    example: "Screen applicants for every client from one account.",
-  },
+const demoSteps = [
+  { n: "01", title: "Bring one open role", body: "Share the job description. We draft the Hiring Thesis with you on the call." },
+  { n: "02", title: "Take the assessment yourself", body: "Do a live AI customer call, so you hear exactly what candidates hear." },
+  { n: "03", title: "See real evidence", body: "Walk through a full applicant review, clip by clip, and ask us anything." },
 ];
 
-export function WhoFor() {
+export function Demo() {
   return (
-    <section id="who-for" className="relative scroll-mt-16 border-t border-line py-28 sm:py-36">
+    <section id="demo" className="border-t border-border py-32 sm:py-40">
       <Container>
-        <SectionHead
-          label="Who it's for"
-          index="07"
-          title={
-            <>
-              Built for teams that hire <span className="serif text-green">for the phone</span> every month.
-            </>
-          }
-        />
-        <div className="relative mt-14 grid border-t border-l border-line sm:grid-cols-2">
-          <Corners />
-          {audiences.map((a, i) => (
-            <Reveal key={a.title} delay={(i % 2) * 0.07} className="border-r border-b border-line">
-              <Link href={demoHref} className="group flex h-full flex-col p-7 transition-colors hover:bg-white sm:p-10">
-                <div className="flex items-start justify-between">
-                  <span className="font-mono text-[13px] text-ink/35">0{i + 1}</span>
-                  <ArrowUpRight className="size-5 text-ink/30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-green" />
-                </div>
-                <h3 className="mt-10 text-2xl tracking-tight sm:text-[28px]">{a.title}</h3>
-                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">{a.body}</p>
-                <p className="mt-8 border-l-2 border-green pl-4 font-serif text-[19px] leading-snug text-ink/80 italic">{a.example}</p>
-              </Link>
+        <div className="grid gap-12 md:grid-cols-[1fr_1.1fr] md:items-end md:gap-16">
+          <SectionHead
+            eyebrow={`A ${site.demoMinutes}-minute demo`}
+            title={
+              <>
+                See it on your <span className="serif">next</span> hiring round.
+              </>
+            }
+            sub="A short call with our team, built around a role you're hiring for right now."
+          />
+          <Reveal delay={0.1} className="flex flex-wrap items-center gap-x-6 gap-y-3 md:justify-end">
+            <Button href={demoHref} size="lg" arrow>
+              Book a demo
+            </Button>
+            <Button href={whatsappHref} variant="link">
+              Or message us on WhatsApp
+            </Button>
+          </Reveal>
+        </div>
+
+        <ol className="mt-16 grid gap-4 md:grid-cols-3">
+          {demoSteps.map((s, i) => (
+            <Reveal key={s.n} delay={i * 0.08}>
+              <li className="flex h-full flex-col rounded-[20px] bg-surface p-7">
+                <span className="num text-[13px] text-muted">{s.n}</span>
+                <h3 className="mt-12 text-[21px] font-medium tracking-[-0.03em]">{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.body}</p>
+              </li>
             </Reveal>
+          ))}
+        </ol>
+      </Container>
+    </section>
+  );
+}
+
+/* ---------------- FAQ: answers are always in the HTML (details/summary) ---------------- */
+
+const faqs: [string, string][] = [
+  [
+    "How long does the assessment take for a candidate?",
+    `About ${site.assessmentMinutes} minutes across eight tasks. Candidates can take it on a phone or laptop, whenever suits them, and pause between tasks.`,
+  ],
+  [
+    "Which languages does it work in?",
+    `${site.languages.join(", ").replace(/, (?=[^,]*$)/, " and ")}. Candidates choose, and can switch mid-sentence the way people really talk. Accent is never scored.`,
+  ],
+  [
+    "How long does setup take?",
+    "You set up the Hiring Thesis yourself. GrowthYari drafts it from your job description, you mark what's essential, and you can invite candidates as soon as you approve it.",
+  ],
+  [
+    "What do we see for each candidate?",
+    "Every skill in your Hiring Thesis, marked as shown or not, with the clip and the quote behind it. There's no single overall score. You compare people on the evidence.",
+  ],
+  [
+    "How are answers scored and checked?",
+    "Each answer is scored against a fixed rubric and checked twice. When the checks disagree, a person reviews it before you see it.",
+  ],
+  [
+    "What about consent and candidate data?",
+    "Candidates agree before anything is recorded, and their answers are used only for hiring. They choose which employers see their evidence.",
+  ],
+];
+
+export function Faq() {
+  return (
+    <section id="faq" className="bg-surface py-32 sm:py-40">
+      <Container className="grid gap-12 md:grid-cols-[1fr_1.6fr] md:gap-16">
+        <SectionHead eyebrow="FAQ" title={<>Questions hiring teams <span className="serif">ask</span> us.</>} />
+        <div className="divide-y divide-line border-y border-line">
+          {faqs.map(([q, a]) => (
+            <details key={q} className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] font-medium tracking-[-0.015em] [&::-webkit-details-marker]:hidden">
+                {q}
+                <Plus className="size-5 shrink-0 text-muted transition-transform duration-300 group-open:rotate-45" aria-hidden />
+              </summary>
+              <p className="max-w-[600px] pb-6 text-[16px] leading-relaxed text-muted">{a}</p>
+            </details>
           ))}
         </div>
       </Container>
@@ -67,100 +103,28 @@ export function WhoFor() {
   );
 }
 
-/* ---------------- FAQ ---------------- */
-
-const faqs = [
-  [
-    "How long does the interview take for a candidate?",
-    `About ${site.interviewMinutes} minutes. Applicants can take it any time, on a phone or laptop, without installing anything.`,
-  ],
-  ["Which languages does the voice agent speak?", "English, Hindi and Hinglish, including candidates who switch between them. Regional languages are coming."],
-  [
-    "Do we need to train the AI on our data?",
-    `No. You share your job description, scripts and common objections, and we build your interview and rubric from them. There's no long training process. Most roles are ready within ${site.setupDays} working days.`,
-  ],
-  [
-    "Can we change the questions and scoring?",
-    "Yes. You approve the rubric, set the weight for each skill and choose the pass mark. You can update them whenever the role changes.",
-  ],
-  [
-    "How do we know the scores are right?",
-    "Every score comes with the quotes from the conversation that produced it, plus the full recording. Your recruiters can check any score against the recording and overrule it, so you can judge the match yourself.",
-  ],
-];
-
-export function Faq() {
-  const [open, setOpen] = useState<number | null>(0);
-  return (
-    <section id="faq" className="relative scroll-mt-16 border-t border-line py-28 sm:py-36">
-      <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div>
-          <SectionHead label="FAQ" index="08" title="Questions hiring teams ask us." className="block!" />
-        </div>
-        <div className="border-t border-line">
-          {faqs.map(([q, a], i) => {
-            const on = open === i;
-            return (
-              <div key={q} className="border-b border-line">
-                <button
-                  type="button"
-                  onClick={() => setOpen(on ? null : i)}
-                  aria-expanded={on}
-                  className="flex w-full items-center justify-between gap-6 py-6 text-left"
-                >
-                  <span className="flex items-baseline gap-5">
-                    <span className="font-mono text-[12px] text-ink/30">0{i + 1}</span>
-                    <span className="text-[18px] tracking-tight">{q}</span>
-                  </span>
-                  <Plus className={cn("size-5 shrink-0 transition-transform duration-300", on && "rotate-45 text-green")} />
-                </button>
-                <AnimatePresence initial={false}>
-                  {on && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <p className="max-w-2xl pb-7 pl-[42px] text-[15.5px] leading-relaxed text-muted">{a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/* ---------------- Final CTA ---------------- */
+/* ---------------- Closing: headline word by word, the landscape returns as a thin band ---------------- */
 
 export function FinalCta() {
   return (
-    <section className="relative px-3 pb-3 sm:px-5 sm:pb-5">
-      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[36px] bg-night px-6 pt-28 pb-40 text-center text-white sm:rounded-[48px] sm:pt-36 sm:pb-52">
-        <div className="absolute top-0 left-1/2 h-6 w-40 -translate-x-1/2 rounded-b-[20px] bg-paper" />
-        <div className="pointer-events-none absolute inset-0 grid-lines-dark [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-        <Aurora />
-        <Reveal className="relative mx-auto max-w-4xl">
-          <Waveform bars={44} color="bg-white/70" className="mx-auto h-10 justify-center" />
-          <h2 className="mt-10 text-[2.6rem] leading-[1] tracking-[-0.045em] sm:text-7xl">
-            Stop screening by phone.
-            <br />
-            <span className="serif text-mint">Start reading scorecards.</span>
-          </h2>
-          <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-            <Button href={demoHref} variant="light" size="lg">
-              Book a {site.demoMinutes}-minute demo
-            </Button>
-            <Button href="#try" variant="link-dark" arrow>
-              Try an interview first
-            </Button>
-          </div>
+    <section className="relative overflow-hidden pt-32 sm:pt-40">
+      <Container className="text-center">
+        <h2 className="display mx-auto max-w-[760px] text-[44px] sm:text-[68px]">
+          <Words text="Your next sales hire, with proof." accent="proof" inView />
+        </h2>
+        <Reveal delay={0.3} className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          <Button href={demoHref} size="lg" arrow>
+            Book a demo
+          </Button>
+          <Button href={loginHref} variant="link">
+            Sign in
+          </Button>
         </Reveal>
+      </Container>
+      <div className="relative mx-auto mt-20 h-[180px] max-w-[1240px] overflow-hidden rounded-t-[24px] px-3 sm:h-[220px] sm:px-5">
+        <div className="relative size-full overflow-hidden rounded-t-[24px]">
+          <Landscape id="ls-band" className="absolute -bottom-[150px] left-0 h-[620px] w-full" />
+        </div>
       </div>
     </section>
   );

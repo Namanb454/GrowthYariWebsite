@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { demoHref, loginHref, nav } from "@/lib/site";
+import { bookHref, loginHref, nav } from "@/lib/site";
 import { Logo } from "@/components/ui/Logo";
 import { Button, ease } from "@/components/ui/primitives";
 
-/** Full-width and transparent at the top; after 40px of scroll it becomes a floating pill with a shadow. */
+/** Full-width with a light blur at the top; after 40px of scroll it becomes a floating pill with a shadow. */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -27,27 +27,27 @@ export function Navbar() {
         className={cn(
           "mx-auto flex h-14 items-center justify-between rounded-full pr-2 pl-4 transition-[max-width,background-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:pl-5",
           scrolled
-            ? "max-w-[880px] bg-white/85 shadow-[0_0_0_1px_rgb(17_17_20/0.06),0_12px_32px_-14px_rgb(17_17_20/0.28)] backdrop-blur-xl"
-            : "max-w-[1180px] bg-transparent",
+            ? "max-w-[1020px] bg-white/85 shadow-[0_0_0_1px_rgb(17_17_20/0.06),0_12px_32px_-14px_rgb(17_17_20/0.28)] backdrop-blur-xl"
+            : "max-w-[1180px] bg-paper/70 backdrop-blur-md",
         )}
       >
         <Link href="/" aria-label="GrowthYari home" className="shrink-0">
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="rounded-full px-3 py-2 text-[14px] text-ink-2 transition-colors hover:text-ink">
+            <Link key={n.href} href={n.href} className="rounded-full px-3 py-2 text-[14px] whitespace-nowrap text-ink-2 transition-colors hover:text-ink">
               {n.label}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-1.5">
-          <a href={loginHref} className="hidden rounded-full px-3.5 py-2 text-[14px] text-ink-2 transition-colors hover:text-ink sm:block">
+          <a href={loginHref} className="hidden rounded-full px-3.5 py-2 text-[14px] whitespace-nowrap text-ink-2 transition-colors hover:text-ink sm:block">
             Sign in
           </a>
-          <Button href={demoHref} className="hidden sm:inline-flex">
+          <Button href={bookHref} className="hidden sm:inline-flex">
             Book a demo
           </Button>
           <button
@@ -55,7 +55,7 @@ export function Navbar() {
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex size-10 items-center justify-center rounded-full text-ink md:hidden"
+            className="flex size-10 items-center justify-center rounded-full text-ink lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -70,7 +70,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3, ease }}
-            className="mx-auto mt-2 flex max-w-[880px] flex-col rounded-3xl bg-white p-3 shadow-lift md:hidden"
+            className="mx-auto mt-2 flex max-w-[1020px] flex-col rounded-3xl bg-white p-3 shadow-lift lg:hidden"
           >
             {nav.map((n) => (
               <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-[16px] text-ink">
@@ -81,7 +81,7 @@ export function Navbar() {
               <Button href={loginHref} variant="light">
                 Sign in
               </Button>
-              <Button href={demoHref}>Book a demo</Button>
+              <Button href={bookHref}>Book a demo</Button>
             </div>
           </motion.nav>
         )}

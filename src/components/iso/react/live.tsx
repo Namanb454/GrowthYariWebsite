@@ -24,6 +24,8 @@ export function useInView<T extends Element>(ref: React.RefObject<T | null>) {
   const [inView, setInView] = React.useState(false);
   const watched = React.useRef<Element | null>(null);
   const observer = React.useRef<IntersectionObserver | null>(null);
+  // Runs after every render on purpose: it re-binds when the ref starts pointing at a new node.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   React.useEffect(() => {
     const node = ref.current;
     if (node === watched.current) return;
@@ -74,7 +76,9 @@ export function useReadout<T extends Element>() {
 
 export function useLoop(tick: (dt: number, calm: boolean) => boolean, running: boolean) {
   const latest = React.useRef(tick);
-  latest.current = tick;
+  React.useLayoutEffect(() => {
+    latest.current = tick;
+  });
   const frame = React.useRef(0);
   const last = React.useRef(0);
   const kick = React.useCallback(() => {
@@ -126,15 +130,4 @@ export function spring(state: Spring, target: number, dt: number, stiffness: num
     state.rate = 0;
   }
   return state.at === target && state.rate === 0;
-}
-
-export function useEased(target: number, seconds = 0.12) {
-  const [value, setValue] = React.useState(target);
-  const shown = React.useRef(target);
-  useLoop((dt, calm) => {
-    shown.current = follow(shown.current, target, dt, seconds, calm);
-    setValue(shown.current);
-    return shown.current !== target;
-  }, shown.current !== target);
-  return value;
 }

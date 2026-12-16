@@ -12,6 +12,13 @@
   --muted-foreground: #6e6e78;
   --border: #ececee;
   --line: #dcdce0;
+  --paper: #f7f5f0;
+  --paper-deep: #efece4;
+  --brand: #2d4837;
+  --mint: #7ff0c6;
+  --ink-hover: #2a2a30;
+  --dark: #0b0b0e;
+  --dark-2: #111115;
 
   --sage: #00a676;
   --sage-soft: #e7f6f0;
@@ -48,6 +55,13 @@
   --color-muted: var(--muted-foreground);
   --color-border: var(--border);
   --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-brand: var(--brand);
+  --color-mint: var(--mint);
+  --color-dark: var(--dark);
+  --color-dark-2: var(--dark-2);
+  --radius-card: 0.875rem;
 
   --color-green: var(--sage);
   --color-green-soft: var(--sage-soft);
@@ -80,7 +94,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background font-sans text-ink;
+    @apply bg-paper font-sans text-ink;
     /* Clip sideways overflow from slide-in cards; "clip" (not "hidden") keeps sticky sections working. */
     overflow-x: clip;
     font-feature-settings: "ss01", "cv11";
@@ -133,54 +147,46 @@
   }
 }
 
-/* ---------- Moving illustrations (see components/ui/Scenes.tsx) ---------- */
-@keyframes drift-slow { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
-@keyframes drift-fast { from { transform: translateX(-70px); } to { transform: translateX(70px); } }
-@keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
-@keyframes fly { from { transform: translateX(-120px); } to { transform: translateX(1700px); } }
-@keyframes breathe { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
-@keyframes ring { 0% { transform: scale(0.7); opacity: 0.7; } 100% { transform: scale(1.5); opacity: 0; } }
-@keyframes shuffle { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(6px, -5px) rotate(2deg); } }
-@keyframes flip { 0%, 40% { transform: scaleX(1); } 50%, 90% { transform: scaleX(0.05); } 100% { transform: scaleX(1); } }
-@keyframes steam { 0% { transform: translateY(0); opacity: 0; } 40% { opacity: 0.8; } 100% { transform: translateY(-22px); opacity: 0; } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+/* Section headlines: Instrument Serif, large, one italic accent phrase (see components/ui/Title.tsx). */
+@utility title {
+  font-family: var(--font-instrument), ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
 
-.anim-drift-slow { animation: drift-slow 16s ease-in-out infinite alternate; }
-.anim-drift-fast { animation: drift-fast 11s ease-in-out infinite alternate; }
-.anim-fly { animation: fly 26s linear infinite; }
-.anim-breathe { animation: breathe 6s ease-in-out infinite; }
-.sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 4.5s ease-in-out infinite; }
-.ring { transform-box: fill-box; transform-origin: center; animation: ring 2.6s ease-out infinite; }
-.shuffle { animation: shuffle 5s ease-in-out infinite; }
-.flip { transform-box: fill-box; transform-origin: center; animation: flip 5s ease-in-out infinite; }
-.steam { transform-box: fill-box; animation: steam 3.2s ease-in-out infinite; }
-.spin { transform-box: fill-box; transform-origin: 50% 100%; animation: spin 8s linear infinite; }
-.pulse { animation: pulse 2.4s ease-in-out infinite; }
+/* Warm paper with a faint grain (replay-style). Applied to the body; white cards sit on top. */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0 0.32  0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
 
-@media (prefers-reduced-motion: reduce) {
-  .anim-drift-slow, .anim-drift-fast, .anim-fly, .anim-breathe, .sway, .ring, .shuffle, .flip, .steam, .spin, .pulse {
-    animation: none !important;
-  }
+/* Thin dashed vertical guides at the content edges, fixed behind everything. */
+.guides {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  margin-inline: auto;
+  max-width: 1184px;
+  border-inline: 1px dashed rgb(17 17 20 / 0.09);
+}
+@media (max-width: 640px) {
+  .guides { border-inline-color: rgb(17 17 20 / 0.06); margin-inline: 12px; }
 }
 
 /* ---------- Isometric figures (anatomy kit), light theme on the site's paper ---------- */
 .gy-fig{--anatomy-paper:#ffffff;--anatomy-lit:#00a676;--anatomy-lit-top:#e8f7f0;--anatomy-lit-shade:#cfeee0}
 .gy-fig .cab-hole{fill:#d9d9d5;stroke:none}
-.gy-fig .cab-drawer{cursor:default}
 .gy-fig .iso-svg{overflow:visible}
-.gy-fig .rec-tape{fill:#38383d;stroke:none}
-.gy-fig .rec-pack>.iso-top{fill:#4a4a50}
-.gy-fig .rec-pack>.iso-shade{fill:#323237}
-.gy-fig .rec-pack>.iso-fill{fill:#38383d}
-.gy-fig .rec-wind{stroke:#6b6b72}
-.gy-fig .rec-flow{stroke:#ffffff;stroke-opacity:.6;stroke-dasharray:1.5 5}
-.gy-fig .rec-pulse{stroke-width:1.6;stroke-dasharray:3 5;transition:opacity .2s}
-.gy-fig .rec-flag{cursor:default}
-/* Blueprint paper behind hero figures */
-.blueprint{background-color:#fafaf9;background-image:linear-gradient(to right,rgb(17 17 20/0.045) 1px,transparent 1px),linear-gradient(to bottom,rgb(17 17 20/0.045) 1px,transparent 1px);background-size:32px 32px;background-position:center}
-.gy-fig .rec-flag .iso-solid[data-lit]>.iso-top{fill:#3cc796}
-.gy-fig .rec-flag .iso-solid[data-lit]>.iso-shade{fill:#00a676}
-.gy-fig .rec-flag .iso-solid[data-lit]>.iso-fill{fill:#00a676}
-.gy-fig .rec-flag .iso-solid[data-lit]>.iso-edge{stroke:#007a57}
-.gy-fig .rec-flag .iso-line[data-tone="lit"]{stroke:#00a676}

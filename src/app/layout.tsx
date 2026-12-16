@@ -18,9 +18,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
   twitter: { card: "summary_large_image" },
-  title: "GrowthYari: See salespeople sell before you hire them",
+  title: "GrowthYari: Voice AI hiring assessments for sales roles",
   description:
-    "Candidates work through a real sales case with live AI customer calls in English, Hindi or Hinglish. You get evidence for every skill you hire for.",
+    "GrowthYari's voice AI runs a real sales day with every applicant, with live customer calls in English, Hindi or Hinglish. You get a scorecard with the quote and the clip behind every skill.",
   keywords: [
     "sales hiring assessment",
     "AI interview for sales hiring",
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
     "Hinglish AI interviewer",
   ],
   openGraph: {
-    title: "GrowthYari: See salespeople sell before you hire them",
+    title: "GrowthYari: Voice AI hiring assessments for sales roles",
     description:
-      "Candidates work through a real sales case with live AI customer calls in English, Hindi or Hinglish. You get evidence for every skill you hire for.",
+      "GrowthYari's voice AI runs a real sales day with every applicant, with live customer calls in English, Hindi or Hinglish. You get a scorecard with the quote and the clip behind every skill.",
     type: "website",
     siteName: "GrowthYari",
     locale: "en_IN",
@@ -41,13 +41,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f7f5f0",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
-      <body>{children}</body>
+      <body className="grain">{children}</body>
     </html>
   );
 }

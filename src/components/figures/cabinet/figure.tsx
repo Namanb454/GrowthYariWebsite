@@ -25,7 +25,6 @@ export function Cabinet({ active, onActive, className }: { active?: MotionValue<
   const still = useStillness();
 
   const open = React.useRef(DRAWERS.map(() => 0));
-  const lit = React.useRef<number>(-1);
   const target = React.useRef(0);
   const hover = React.useRef<number | null>(null);
   const tour = React.useRef({ at: 0, clock: 0 });

@@ -21,13 +21,17 @@ export const loginHref = `${appUrl}/login`;
 export const privacyHref = `${appUrl}/legal/privacy`;
 export const termsHref = `${appUrl}/legal/terms`;
 
-// One page for now: the nav jumps to its sections. Product, For candidates, Pricing and Trust pages come next.
+// One page for now: the nav jumps to its sections.
 export const nav = [
-  { label: "Product", href: "/#how" },
-  { label: "The assessment", href: "/#tasks" },
+  { label: "How it works", href: "/#how" },
+  { label: "The assessment", href: "/#day" },
+  { label: "Hear a session", href: "/#try" },
   { label: "For candidates", href: "/#fair" },
   { label: "FAQ", href: "/#faq" },
 ];
+
+/** In-page target for every "Book a demo" button: the closing section. */
+export const bookHref = "/#book";
 
 export const demoHref = `mailto:${site.contactEmail}?subject=${encodeURIComponent("GrowthYari demo")}&body=${encodeURIComponent(
   "Hi, I'd like a demo of GrowthYari for our sales hiring.",
@@ -44,7 +48,7 @@ export const tasks = [
   { n: 3, name: "Product communication", format: "Voice pitch", minutes: 6, kind: "voice" },
   { n: 4, name: "Objection handling", format: "Live AI customer call", minutes: 8, kind: "call" },
   { n: 5, name: "Problem diagnosis", format: "Live AI customer call", minutes: 8, kind: "call" },
-  { n: 6, name: "Written communication", format: "Email + spoken explanation", minutes: 9, kind: "written" },
-  { n: 7, name: "Digital prospecting", format: "Missed-call message + follow-up plan", minutes: 8, kind: "written" },
+  { n: 6, name: "Written communication", format: "Email and spoken explanation", minutes: 9, kind: "written" },
+  { n: 7, name: "Digital prospecting", format: "Missed-call message and follow-up plan", minutes: 8, kind: "written" },
   { n: 8, name: "Feedback and revision", format: "Revise your email", minutes: 5, kind: "revision" },
 ] as const;

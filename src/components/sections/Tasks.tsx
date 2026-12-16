@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { animate, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { Cabinet } from "@/components/figures/cabinet/figure";
+import { animate, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Mic, PencilLine, Phone, RotateCcw, Video } from "lucide-react";
 import { site, tasks } from "@/lib/site";
 import { cn } from "@/lib/cn";
@@ -45,47 +46,42 @@ function Head() {
 
 export function Tasks() {
   const section = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const [distance, setDistance] = useState(0);
   const [active, setActive] = useState(0);
-  const reduce = useReducedMotion();
+  const [tour, setTour] = useState(0);
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, [0.05, 0.95], [0, reduce ? 0 : -distance]);
-  useMotionValueEvent(scrollYProgress, "change", (v) => setActive(Math.max(0, Math.min(7, Math.floor(((v - 0.05) / 0.9) * 8)))));
-
-  useEffect(() => {
-    const measure = () => {
-      if (!track.current) return;
-      setDistance(Math.max(0, track.current.scrollWidth - track.current.clientWidth));
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (track.current) ro.observe(track.current);
-    return () => ro.disconnect();
-  }, []);
+  const step = useTransform(scrollYProgress, (v) => Math.max(0, Math.min(7, Math.floor(((v - 0.04) / 0.92) * 8))));
+  useMotionValueEvent(step, "change", (v) => setActive(v));
 
   return (
     <section id="tasks" className="bg-surface">
-      {/* Desktop: vertical scroll moves the strip sideways */}
-      <div ref={section} className="hidden h-[260vh] lg:block">
-        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-          <Container>
-            <Head />
+      {/* Desktop: the section pins and each step of scroll opens the next drawer */}
+      <div ref={section} className="hidden h-[420vh] lg:block">
+        <div className="sticky top-0 flex h-screen items-center overflow-hidden">
+          <Container className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-12">
+            <div>
+              <Head />
+              <ol className="mt-10 space-y-1">
+                {tasks.map((t, i) => (
+                  <TaskRow key={t.n} task={t} active={i === active} />
+                ))}
+              </ol>
+            </div>
+            <Plate fig="Fig 2" title="One drawer per task" hint="Scroll, or hover a drawer" readout={`Task ${active + 1} · ${tasks[active].minutes} min`}>
+              <Cabinet active={step} />
+            </Plate>
           </Container>
-          <div ref={track} className="mt-14 overflow-visible pl-[max(2rem,calc((100vw-1120px)/2+2rem))]">
-            <motion.ol style={{ x }} className="flex w-max gap-5 pr-[20vw]">
-              {tasks.map((t, i) => (
-                <TaskCard key={t.n} task={t} active={i === active} wide />
-              ))}
-            </motion.ol>
-          </div>
         </div>
       </div>
 
-      {/* Tablets and phones: all eight tasks stacked, nothing to swipe */}
+      {/* Tablets and phones: the cabinet tours itself, all eight tasks stacked below */}
       <div className="py-24 lg:hidden">
         <Container>
           <Head />
+          <div className="mt-10">
+            <Plate fig="Fig 2" title="One drawer per task" readout={`Task ${tour + 1} · ${tasks[tour].minutes} min`}>
+              <Cabinet onActive={setTour} />
+            </Plate>
+          </div>
         </Container>
         <ol className="mt-10 grid gap-4 px-5 sm:grid-cols-2 sm:px-8">
           {tasks.map((t) => (
@@ -97,14 +93,51 @@ export function Tasks() {
   );
 }
 
-function TaskCard({ task, active, wide = false }: { task: (typeof tasks)[number]; active: boolean; wide?: boolean }) {
+/** A figure card in the site's style: Fig number and title on top, hint and live readout below. */
+function Plate({ fig, title, hint, readout, children }: { fig: string; title: string; hint?: string; readout: string; children: React.ReactNode }) {
+  return (
+    <figure className="relative rounded-[24px] bg-white px-4 pt-12 pb-12 shadow-[0_0_0_1px_var(--border)] sm:px-8">
+      <span className="num absolute top-4 left-5 text-[11px] tracking-[0.08em] text-muted uppercase">{fig}</span>
+      <span className="absolute top-4 right-5 text-[12px] text-muted">{title}</span>
+      {children}
+      {hint ? <span className="absolute bottom-4 left-5 text-[12px] text-muted">{hint}</span> : null}
+      <span className="num absolute right-5 bottom-4 text-[12px] text-ink">{readout}</span>
+    </figure>
+  );
+}
+
+function TaskRow({ task, active }: { task: (typeof tasks)[number]; active: boolean }) {
+  const k = kindStyle[task.kind];
+  const Icon = k.icon;
+  return (
+    <li
+      className={cn(
+        "flex items-center gap-4 rounded-[14px] px-4 py-2.5 transition-[background,color,box-shadow] duration-500",
+        active ? "bg-white text-ink shadow-[0_0_0_1px_var(--border)]" : "text-muted",
+      )}
+    >
+      <span className="num w-5 text-[12px]">{String(task.n).padStart(2, "0")}</span>
+      <span className={cn("grid size-7 place-items-center rounded-full", active ? k.chip : "bg-transparent")}>
+        <Icon className="size-3.5" aria-hidden />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] font-medium tracking-[-0.01em]">{task.name}</span>
+        <span className={cn("block overflow-hidden text-[13px] transition-[max-height,opacity] duration-500", active ? "max-h-10 opacity-100" : "max-h-0 opacity-0")}>
+          {taskNotes[String(task.n)]}
+        </span>
+      </span>
+      <span className="num text-[13px]">{task.minutes} min</span>
+    </li>
+  );
+}
+
+function TaskCard({ task, active }: { task: (typeof tasks)[number]; active: boolean }) {
   const k = kindStyle[task.kind];
   const Icon = k.icon;
   return (
     <li
       className={cn(
         "flex flex-col rounded-[20px] bg-white p-6 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-lift",
-        wide && "w-[320px] shrink-0",
         active ? "-translate-y-2 shadow-lift" : "shadow-[0_0_0_1px_var(--border)]",
       )}
     >

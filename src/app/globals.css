@@ -163,3 +163,24 @@
     animation: none !important;
   }
 }
+
+/* ---------- Isometric figures (anatomy kit), light theme on the site's paper ---------- */
+.gy-fig{--anatomy-paper:#ffffff;--anatomy-lit:#00a676;--anatomy-lit-top:#e8f7f0;--anatomy-lit-shade:#cfeee0}
+.gy-fig .cab-hole{fill:#d9d9d5;stroke:none}
+.gy-fig .cab-drawer{cursor:default}
+.gy-fig .iso-svg{overflow:visible}
+.gy-fig .rec-tape{fill:#38383d;stroke:none}
+.gy-fig .rec-pack>.iso-top{fill:#4a4a50}
+.gy-fig .rec-pack>.iso-shade{fill:#323237}
+.gy-fig .rec-pack>.iso-fill{fill:#38383d}
+.gy-fig .rec-wind{stroke:#6b6b72}
+.gy-fig .rec-flow{stroke:#ffffff;stroke-opacity:.6;stroke-dasharray:1.5 5}
+.gy-fig .rec-pulse{stroke-width:1.6;stroke-dasharray:3 5;transition:opacity .2s}
+.gy-fig .rec-flag{cursor:default}
+/* Blueprint paper behind hero figures */
+.blueprint{background-color:#fafaf9;background-image:linear-gradient(to right,rgb(17 17 20/0.045) 1px,transparent 1px),linear-gradient(to bottom,rgb(17 17 20/0.045) 1px,transparent 1px);background-size:32px 32px;background-position:center}
+.gy-fig .rec-flag .iso-solid[data-lit]>.iso-top{fill:#3cc796}
+.gy-fig .rec-flag .iso-solid[data-lit]>.iso-shade{fill:#00a676}
+.gy-fig .rec-flag .iso-solid[data-lit]>.iso-fill{fill:#00a676}
+.gy-fig .rec-flag .iso-solid[data-lit]>.iso-edge{stroke:#007a57}
+.gy-fig .rec-flag .iso-line[data-tone="lit"]{stroke:#00a676}

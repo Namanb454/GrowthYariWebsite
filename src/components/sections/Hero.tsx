@@ -1,18 +1,19 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Check, Phone, Play } from "lucide-react";
 import { demoHref, site } from "@/lib/site";
 import { Button, Container, VoiceBars, Words, ease } from "@/components/ui/primitives";
-import { Meadow } from "@/components/ui/Scenes";
+import { Recorder } from "@/components/figures/recorder/figure";
 
 export function Hero() {
   const reduce = useReducedMotion();
   const frame = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "end start"] });
   // The landscape moves ~15% slower than the page.
-  const artY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-8%", "8%"]);
+  const artY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-4%", "4%"]);
+  const [readout, setReadout] = useState("Playing the call");
 
   return (
     <section className="relative pt-32 sm:pt-40">
@@ -61,21 +62,24 @@ export function Hero() {
           initial={reduce ? false : { opacity: 0, y: 24, scale: 0.985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, delay: 0.35, ease }}
-          className="relative h-[420px] overflow-hidden rounded-[24px] sm:h-[600px]"
+          className="blueprint relative h-[460px] overflow-hidden rounded-[24px] shadow-[0_0_0_1px_var(--border)] sm:h-[640px]"
         >
-          <motion.div style={{ y: artY }} className="absolute -inset-y-[10%] inset-x-0">
-            <Meadow id="hero" className="absolute inset-0 size-full" />
+          <motion.div style={{ y: artY }} className="absolute inset-x-0 top-[14%] mx-auto w-[150%] max-w-[880px] -translate-x-[16%] sm:top-[12%] sm:w-[70%] sm:translate-x-[10%]">
+            <Recorder onSay={setReadout} />
           </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/10" aria-hidden />
+          <span className="num absolute top-4 left-5 text-[11px] tracking-[0.08em] text-muted uppercase">Fig 1 · The evidence bench</span>
+          <span className="absolute right-5 bottom-4 left-5 truncate text-right text-[12px] text-ink sm:left-auto">
+            <span className="num">{readout}</span>
+          </span>
 
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 sm:block">
-            <Float className="sm:absolute sm:top-[16%] sm:left-[9%]" delay={0.9} drift={6}>
+          <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-end gap-3 px-4 pb-12 sm:block sm:pb-0">
+            <Float className="sm:absolute sm:top-[10%] sm:left-[4%]" delay={0.9} drift={6}>
               <CallCard />
             </Float>
-            <Float className="hidden sm:absolute sm:top-[40%] sm:right-[8%] sm:block" delay={1.02} drift={8}>
+            <Float className="hidden sm:absolute sm:bottom-[7%] sm:right-[3%] sm:block" delay={1.02} drift={8}>
               <EvidenceCard />
             </Float>
-            <Float className="hidden sm:absolute sm:bottom-[12%] sm:left-[30%] sm:block" delay={1.14} drift={5}>
+            <Float className="hidden sm:absolute sm:bottom-[9%] sm:left-[5%] sm:block" delay={1.14} drift={5}>
               <EssentialsCard />
             </Float>
           </div>

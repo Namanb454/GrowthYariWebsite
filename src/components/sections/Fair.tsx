@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Check, Lock } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Container, Reveal, SectionHead, ease } from "@/components/ui/primitives";
-import { Art } from "@/components/ui/Art";
+import { CandidateScene } from "@/components/ui/Scenes";
 
 const points = [
   { title: "Same case, same rubric", body: "Every applicant gets the same scenario and is judged against the same skills, whoever reviews them." },
@@ -55,7 +55,7 @@ export function Fair() {
 
           {/* A candidate report that builds itself line by line */}
           <div className="relative self-start overflow-hidden rounded-[26px] p-4 sm:p-10 sm:pt-24">
-          <Art name="candidate" sizes="(min-width: 768px) 520px, 100vw" />
+          <CandidateScene className="absolute inset-0 size-full" />
           <motion.div
             initial={reduce ? false : "hide"}
             whileInView="show"

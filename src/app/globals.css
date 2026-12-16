@@ -132,3 +132,34 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Moving illustrations (see components/ui/Scenes.tsx) ---------- */
+@keyframes drift-slow { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+@keyframes drift-fast { from { transform: translateX(-70px); } to { transform: translateX(70px); } }
+@keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes fly { from { transform: translateX(-120px); } to { transform: translateX(1700px); } }
+@keyframes breathe { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+@keyframes ring { 0% { transform: scale(0.7); opacity: 0.7; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes shuffle { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(6px, -5px) rotate(2deg); } }
+@keyframes flip { 0%, 40% { transform: scaleX(1); } 50%, 90% { transform: scaleX(0.05); } 100% { transform: scaleX(1); } }
+@keyframes steam { 0% { transform: translateY(0); opacity: 0; } 40% { opacity: 0.8; } 100% { transform: translateY(-22px); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+.anim-drift-slow { animation: drift-slow 16s ease-in-out infinite alternate; }
+.anim-drift-fast { animation: drift-fast 11s ease-in-out infinite alternate; }
+.anim-fly { animation: fly 26s linear infinite; }
+.anim-breathe { animation: breathe 6s ease-in-out infinite; }
+.sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 4.5s ease-in-out infinite; }
+.ring { transform-box: fill-box; transform-origin: center; animation: ring 2.6s ease-out infinite; }
+.shuffle { animation: shuffle 5s ease-in-out infinite; }
+.flip { transform-box: fill-box; transform-origin: center; animation: flip 5s ease-in-out infinite; }
+.steam { transform-box: fill-box; animation: steam 3.2s ease-in-out infinite; }
+.spin { transform-box: fill-box; transform-origin: 50% 100%; animation: spin 8s linear infinite; }
+.pulse { animation: pulse 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-drift-slow, .anim-drift-fast, .anim-fly, .anim-breathe, .sway, .ring, .shuffle, .flip, .steam, .spin, .pulse {
+    animation: none !important;
+  }
+}

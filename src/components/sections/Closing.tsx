@@ -1,10 +1,8 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import { demoHref, loginHref, site, whatsappHref } from "@/lib/site";
 import { Button, Container, Reveal, SectionHead, Words } from "@/components/ui/primitives";
-import { Art } from "@/components/ui/Art";
-import { Landscape } from "./Landscape";
+import { DeskScene, Meadow } from "@/components/ui/Scenes";
 
 /* ---------------- Demo: what a call with us covers (no free offer) ---------------- */
 
@@ -40,7 +38,7 @@ export function Demo() {
 
         <Reveal delay={0.1}>
           <div className="relative mt-16 overflow-hidden rounded-[24px] md:aspect-[16/8]">
-            <Art name="demo" sizes="(min-width: 1120px) 1120px, 100vw" />
+            <DeskScene className="absolute inset-0 size-full" />
             <ol className="relative grid gap-3 p-3 sm:p-5 md:absolute md:inset-x-0 md:bottom-0 md:grid-cols-3 md:gap-4 md:p-6">
               {demoSteps.map((s) => (
                 <li
@@ -60,7 +58,7 @@ export function Demo() {
   );
 }
 
-/* ---------------- FAQ: answers are always in the HTML (details/summary) ---------------- */
+/* ---------------- FAQ: every answer is visible on scroll, no clicks ---------------- */
 
 const faqs: [string, string][] = [
   [
@@ -96,13 +94,10 @@ export function Faq() {
         <SectionHead eyebrow="FAQ" title={<>Questions hiring teams <span className="serif">ask</span> us.</>} />
         <div className="divide-y divide-line border-y border-line">
           {faqs.map(([q, a]) => (
-            <details key={q} className="group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] font-medium tracking-[-0.015em] [&::-webkit-details-marker]:hidden">
-                {q}
-                <Plus className="size-5 shrink-0 text-muted transition-transform duration-300 group-open:rotate-45" aria-hidden />
-              </summary>
-              <p className="max-w-[600px] pb-6 text-[16px] leading-relaxed text-muted">{a}</p>
-            </details>
+            <div key={q} className="py-6">
+              <h3 className="text-[17px] font-medium tracking-[-0.015em]">{q}</h3>
+              <p className="mt-2 max-w-[600px] text-[16px] leading-relaxed text-muted">{a}</p>
+            </div>
           ))}
         </div>
       </Container>
@@ -130,7 +125,7 @@ export function FinalCta() {
       </Container>
       <div className="relative mx-auto mt-20 h-[180px] max-w-[1240px] overflow-hidden rounded-t-[24px] px-3 sm:h-[220px] sm:px-5">
         <div className="relative size-full overflow-hidden rounded-t-[24px]">
-          <Art name="closing" sizes="(min-width: 1280px) 1240px, 100vw" fallback={<Landscape id="ls-band" className="absolute -bottom-[150px] left-0 h-[620px] w-full" />} />
+          <Meadow id="closing" className="absolute inset-0 size-full" />
         </div>
       </div>
     </section>

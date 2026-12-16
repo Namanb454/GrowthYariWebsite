@@ -6,7 +6,7 @@ import { FileText, Play } from "lucide-react";
 import { site, tasks } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { Container, Eyebrow, Reveal, SectionHead, ease } from "@/components/ui/primitives";
-import { Art } from "@/components/ui/Art";
+import { CalendarScene, PhoneScene, ResumeScene } from "@/components/ui/Scenes";
 
 /* ---------------- Quiet strip under the hero (logos go here once trial companies agree) ---------------- */
 
@@ -53,7 +53,12 @@ const beats = [
   },
 ];
 
-const beatArt = ["problem1", "problem2", "problem3"] as const;
+const beatScenes = [ResumeScene, PhoneScene, CalendarScene];
+
+function BeatPicture({ i }: { i: number }) {
+  const Scene = beatScenes[i];
+  return <Scene className="size-full" />;
+}
 
 export function Problem() {
   const ref = useRef<HTMLDivElement>(null);
@@ -105,15 +110,15 @@ export function Problem() {
             </div>
 
             <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] shadow-lift">
-              {beatArt.map((name, i) => (
+              {beatScenes.map((_, i) => (
                 <motion.div
-                  key={name}
+                  key={i}
                   className="absolute inset-0"
                   initial={false}
                   animate={{ opacity: i === step ? 1 : 0, scale: i === step || reduce ? 1 : 1.04 }}
                   transition={{ duration: 0.9, ease }}
                 >
-                  <Art name={name} sizes="(min-width: 1024px) 560px, 50vw" />
+                  <BeatPicture i={i} />
                 </motion.div>
               ))}
             </div>
@@ -132,7 +137,7 @@ export function Problem() {
             <Reveal key={i}>
               <li>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
-                  <Art name={beatArt[i]} sizes="100vw" />
+                  <BeatPicture i={i} />
                 </div>
                 <p className="mt-5 text-[21px] leading-snug font-medium tracking-[-0.02em] text-ink-2">
                   <span className="num mb-2 block text-[13px] font-normal text-muted">0{i + 1}</span>

@@ -5,8 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { Check, Phone, Play } from "lucide-react";
 import { demoHref, site } from "@/lib/site";
 import { Button, Container, VoiceBars, Words, ease } from "@/components/ui/primitives";
-import { Art } from "@/components/ui/Art";
-import { Landscape } from "./Landscape";
+import { Meadow } from "@/components/ui/Scenes";
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -65,7 +64,7 @@ export function Hero() {
           className="relative h-[420px] overflow-hidden rounded-[24px] sm:h-[600px]"
         >
           <motion.div style={{ y: artY }} className="absolute -inset-y-[10%] inset-x-0">
-            <Art name="hero" priority sizes="(min-width: 1280px) 1240px, 100vw" fallback={<Landscape className="size-full" />} />
+            <Meadow id="hero" className="absolute inset-0 size-full" />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/10" aria-hidden />
 
@@ -145,12 +144,12 @@ function EvidenceCard() {
           &ldquo;I hear you. The shop is closer, but we deliver in 2 hours and replace anything damaged.&rdquo;
         </blockquote>
       </figure>
-      <button type="button" tabIndex={-1} aria-hidden className="mt-3 inline-flex items-center gap-2 text-[12px] text-muted">
+      <p className="mt-3 flex items-center gap-2 text-[12px] text-muted">
         <span className="flex size-6 items-center justify-center rounded-full bg-ink text-white">
           <Play className="size-3 translate-x-px fill-current" />
         </span>
-        Play the clip · 0:18
-      </button>
+        Clip on file · 0:18
+      </p>
     </div>
   );
 }

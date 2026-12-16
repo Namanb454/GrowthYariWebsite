@@ -17,6 +17,18 @@ const kindStyle: Record<Kind, { icon: typeof Video; chip: string; label: string 
   revision: { icon: RotateCcw, chip: "bg-green-soft text-green-ink", label: "Revision" },
 };
 
+/** One line per task, so the strip explains itself without opening anything. */
+const taskNotes: Record<string, string> = {
+  "1": "A short video: who you are and why you want to sell.",
+  "2": "A live AI customer call. Find the real need behind the first question.",
+  "3": "A voice pitch to a busy customer. Explain the product in plain words.",
+  "4": "A live AI customer call with a price objection you have to turn around.",
+  "5": "A live AI customer call. Work out what has really gone wrong.",
+  "6": "A written message to a prospect you have never spoken to.",
+  "7": "A written follow-up that moves the deal to the next step.",
+  "8": "A revision: take feedback and make the work better.",
+};
+
 function Head() {
   return (
     <div className="max-w-[720px]">
@@ -63,21 +75,21 @@ export function Tasks() {
           <div ref={track} className="mt-14 overflow-visible pl-[max(2rem,calc((100vw-1120px)/2+2rem))]">
             <motion.ol style={{ x }} className="flex w-max gap-5 pr-[20vw]">
               {tasks.map((t, i) => (
-                <TaskCard key={t.n} task={t} active={i === active} />
+                <TaskCard key={t.n} task={t} active={i === active} wide />
               ))}
             </motion.ol>
           </div>
         </div>
       </div>
 
-      {/* Tablets and phones: swipe sideways */}
+      {/* Tablets and phones: all eight tasks stacked, nothing to swipe */}
       <div className="py-24 lg:hidden">
         <Container>
           <Head />
         </Container>
-        <ol className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden">
+        <ol className="mt-10 grid gap-4 px-5 sm:grid-cols-2 sm:px-8">
           {tasks.map((t) => (
-            <TaskCard key={t.n} task={t} active />
+            <TaskCard key={t.n} task={t} active={false} />
           ))}
         </ol>
       </div>
@@ -85,13 +97,14 @@ export function Tasks() {
   );
 }
 
-function TaskCard({ task, active }: { task: (typeof tasks)[number]; active: boolean }) {
+function TaskCard({ task, active, wide = false }: { task: (typeof tasks)[number]; active: boolean; wide?: boolean }) {
   const k = kindStyle[task.kind];
   const Icon = k.icon;
   return (
     <li
       className={cn(
-        "flex w-[280px] shrink-0 snap-start flex-col rounded-[20px] bg-white p-6 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[320px]",
+        "flex flex-col rounded-[20px] bg-white p-6 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-lift",
+        wide && "w-[320px] shrink-0",
         active ? "-translate-y-2 shadow-lift" : "shadow-[0_0_0_1px_var(--border)]",
       )}
     >
@@ -103,6 +116,7 @@ function TaskCard({ task, active }: { task: (typeof tasks)[number]; active: bool
       </div>
       <h3 className="mt-10 text-[22px] leading-tight font-medium tracking-[-0.03em]">{task.name}</h3>
       <p className="mt-2 text-[14px] text-muted">{task.format}</p>
+      <p className="mt-4 text-[14.5px] leading-relaxed text-ink-2">{taskNotes[String(task.n)]}</p>
       <p className="mt-8 flex items-baseline gap-1.5 border-t border-border pt-4">
         <Minutes value={task.minutes} run={active} />
         <span className="text-[13px] text-muted">min</span>

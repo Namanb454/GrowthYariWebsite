@@ -3,6 +3,7 @@
 import { Plus } from "lucide-react";
 import { demoHref, loginHref, site, whatsappHref } from "@/lib/site";
 import { Button, Container, Reveal, SectionHead, Words } from "@/components/ui/primitives";
+import { Art } from "@/components/ui/Art";
 import { Landscape } from "./Landscape";
 
 /* ---------------- Demo: what a call with us covers (no free offer) ---------------- */
@@ -37,17 +38,23 @@ export function Demo() {
           </Reveal>
         </div>
 
-        <ol className="mt-16 grid gap-4 md:grid-cols-3">
-          {demoSteps.map((s, i) => (
-            <Reveal key={s.n} delay={i * 0.08}>
-              <li className="flex h-full flex-col rounded-[20px] bg-surface p-7">
-                <span className="num text-[13px] text-muted">{s.n}</span>
-                <h3 className="mt-12 text-[21px] font-medium tracking-[-0.03em]">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.body}</p>
-              </li>
-            </Reveal>
-          ))}
-        </ol>
+        <Reveal delay={0.1}>
+          <div className="relative mt-16 overflow-hidden rounded-[24px] md:aspect-[16/8]">
+            <Art name="demo" sizes="(min-width: 1120px) 1120px, 100vw" />
+            <ol className="relative grid gap-3 p-3 sm:p-5 md:absolute md:inset-x-0 md:bottom-0 md:grid-cols-3 md:gap-4 md:p-6">
+              {demoSteps.map((s) => (
+                <li
+                  key={s.n}
+                  className="flex flex-col rounded-[18px] bg-white/90 p-6 shadow-[0_0_0_1px_rgb(255_255_255/0.6),0_18px_40px_-18px_rgb(17_17_20/0.35)] backdrop-blur-md"
+                >
+                  <span className="num text-[13px] text-muted">{s.n}</span>
+                  <h3 className="mt-8 text-[20px] font-medium tracking-[-0.03em]">{s.title}</h3>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Reveal>
       </Container>
     </section>
   );
@@ -123,7 +130,7 @@ export function FinalCta() {
       </Container>
       <div className="relative mx-auto mt-20 h-[180px] max-w-[1240px] overflow-hidden rounded-t-[24px] px-3 sm:h-[220px] sm:px-5">
         <div className="relative size-full overflow-hidden rounded-t-[24px]">
-          <Landscape id="ls-band" className="absolute -bottom-[150px] left-0 h-[620px] w-full" />
+          <Art name="closing" sizes="(min-width: 1280px) 1240px, 100vw" fallback={<Landscape id="ls-band" className="absolute -bottom-[150px] left-0 h-[620px] w-full" />} />
         </div>
       </div>
     </section>

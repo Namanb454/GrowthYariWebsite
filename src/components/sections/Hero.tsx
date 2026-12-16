@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { Check, Phone, Play } from "lucide-react";
 import { demoHref, site } from "@/lib/site";
 import { Button, Container, VoiceBars, Words, ease } from "@/components/ui/primitives";
+import { Art } from "@/components/ui/Art";
 import { Landscape } from "./Landscape";
 
 export function Hero() {
@@ -61,10 +62,10 @@ export function Hero() {
           initial={reduce ? false : { opacity: 0, y: 24, scale: 0.985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, delay: 0.35, ease }}
-          className="relative h-[520px] overflow-hidden rounded-[24px] sm:h-[600px]"
+          className="relative h-[420px] overflow-hidden rounded-[24px] sm:h-[600px]"
         >
           <motion.div style={{ y: artY }} className="absolute -inset-y-[10%] inset-x-0">
-            <Landscape className="size-full" />
+            <Art name="hero" priority sizes="(min-width: 1280px) 1240px, 100vw" fallback={<Landscape className="size-full" />} />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/10" aria-hidden />
 
@@ -72,7 +73,7 @@ export function Hero() {
             <Float className="sm:absolute sm:top-[16%] sm:left-[9%]" delay={0.9} drift={6}>
               <CallCard />
             </Float>
-            <Float className="sm:absolute sm:top-[40%] sm:right-[8%]" delay={1.02} drift={8}>
+            <Float className="hidden sm:absolute sm:top-[40%] sm:right-[8%] sm:block" delay={1.02} drift={8}>
               <EvidenceCard />
             </Float>
             <Float className="hidden sm:absolute sm:bottom-[12%] sm:left-[30%] sm:block" delay={1.14} drift={5}>

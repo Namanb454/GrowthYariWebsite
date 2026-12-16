@@ -36,7 +36,7 @@ export function HowItWorks() {
           }
         />
 
-        <div className="mt-16 grid gap-10 md:grid-cols-[1fr_1.25fr] md:gap-16">
+        <div className="mt-12 grid gap-10 md:grid-cols-[1fr_1.25fr] md:gap-16">
           <ol className="flex flex-col">
             {steps.map((s, i) => (
               <Step key={s.title} index={i} active={active === i} onActive={() => setActive(i)} {...s} />
@@ -44,7 +44,7 @@ export function HowItWorks() {
           </ol>
 
           <div className="hidden md:block">
-            <div className="sticky top-[18vh]">
+            <div className="sticky top-[16vh]">
               <Frame active={active} />
             </div>
           </div>
@@ -68,13 +68,13 @@ function Step({
   onActive: () => void;
 }) {
   const ref = useRef<HTMLLIElement>(null);
-  const inView = useInView(ref, { margin: "-45% 0px -45% 0px" });
+  const inView = useInView(ref, { margin: "-40% 0px -50% 0px" });
   useEffect(() => {
     if (inView) onActive();
   }, [inView, onActive]);
 
   return (
-    <li ref={ref} className="flex min-h-0 flex-col border-l-2 py-2 pl-6 transition-colors duration-500 md:min-h-[46vh] md:justify-center" style={{ borderColor: active ? "var(--foreground)" : "var(--border)" }}>
+    <li ref={ref} className="flex min-h-0 flex-col border-l-2 py-2 pl-6 transition-colors duration-500 md:min-h-[34vh] md:justify-center" style={{ borderColor: active ? "var(--foreground)" : "var(--border)" }}>
       <span className="num text-[13px] text-muted">Step {index + 1}</span>
       <h3 className={cn("mt-2 text-[26px] font-medium tracking-[-0.03em] transition-colors duration-500", active ? "text-ink" : "text-ink/40 md:text-ink/35")}>{title}</h3>
       <p className={cn("mt-3 max-w-[440px] text-[16px] leading-relaxed transition-colors duration-500", active ? "text-muted" : "text-muted/70")}>{body}</p>

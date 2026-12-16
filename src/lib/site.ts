@@ -12,6 +12,9 @@ export const site = {
   privacyEmail: "privacy@growthyari.com", // [confirm]
 };
 
+/** Public address of this site, for links in previews, the sitemap and robots. */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://growthyari.com").replace(/\/$/, "");
+
 /** The product app (dashboard). Override with NEXT_PUBLIC_APP_URL for local dev or staging. */
 export const appUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "https://app.growthyari.com").replace(/\/$/, "");
 export const loginHref = `${appUrl}/login`;

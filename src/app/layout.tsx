@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
@@ -13,6 +14,9 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
+  twitter: { card: "summary_large_image" },
   title: "GrowthYari: See salespeople sell before you hire them",
   description:
     "Candidates work through a real sales case with live AI customer calls in English, Hindi or Hinglish. You get evidence for every skill you hire for.",
@@ -30,6 +34,7 @@ export const metadata: Metadata = {
     description:
       "Candidates work through a real sales case with live AI customer calls in English, Hindi or Hinglish. You get evidence for every skill you hire for.",
     type: "website",
+    siteName: "GrowthYari",
     locale: "en_IN",
   },
 };

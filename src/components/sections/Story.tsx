@@ -6,6 +6,7 @@ import { FileText, Play } from "lucide-react";
 import { site, tasks } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { Container, Eyebrow, Reveal, SectionHead, ease } from "@/components/ui/primitives";
+import { Art } from "@/components/ui/Art";
 
 /* ---------------- Quiet strip under the hero (logos go here once trial companies agree) ---------------- */
 
@@ -52,6 +53,8 @@ const beats = [
   },
 ];
 
+const beatArt = ["problem1", "problem2", "problem3"] as const;
+
 export function Problem() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -61,60 +64,81 @@ export function Problem() {
 
   return (
     <section id="problem" className="relative bg-surface">
-      {/* Desktop: pinned, one beat replaces the last */}
+      {/* Desktop: pinned; each beat and its picture replace the last */}
       <div ref={ref} className="hidden h-[300vh] md:block">
         <div className="sticky top-0 flex h-screen items-center">
-          <Container className="grid grid-cols-[1fr_1.4fr] items-center gap-16">
+          <Container className="grid grid-cols-[1fr_1.05fr] items-center gap-14">
             <div>
               <Eyebrow tone="orange">The problem</Eyebrow>
-              <h2 className="display mt-4 text-[52px]">
+              <h2 className="display mt-4 text-[48px] lg:text-[56px]">
                 A resume can&apos;t make a <span className="serif">sales call.</span>
               </h2>
-              <ol className="mt-10 flex gap-2" aria-hidden>
+              <div className="relative mt-10 min-h-[200px]">
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={step}
+                    initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(6px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={reduce ? undefined : { opacity: 0, y: -14, filter: "blur(6px)" }}
+                    transition={{ duration: 0.5, ease }}
+                    className="text-[26px] leading-[1.3] font-medium tracking-[-0.025em] text-ink-2 lg:text-[30px]"
+                  >
+                    {beats[step].lead} <span className="text-orange-ink">{beats[step].key}</span>
+                    {beats[step].rest}
+                  </motion.p>
+                </AnimatePresence>
+              </div>
+              <ol className="mt-8 flex items-center gap-3" aria-hidden>
                 {beats.map((_, i) => (
-                  <li key={i} className="h-1 w-10 overflow-hidden rounded-full bg-ink/10">
-                    <motion.span
-                      className="block h-full rounded-full bg-orange"
-                      animate={{ width: i <= step ? "100%" : "0%" }}
-                      transition={{ duration: 0.5, ease }}
-                    />
+                  <li key={i} className="flex items-center gap-3">
+                    <span className={cn("num text-[13px] transition-colors duration-500", i === step ? "text-ink" : "text-muted/60")}>0{i + 1}</span>
+                    <span className="h-1 w-10 overflow-hidden rounded-full bg-ink/10">
+                      <motion.span
+                        className="block h-full rounded-full bg-orange"
+                        animate={{ width: i <= step ? "100%" : "0%" }}
+                        transition={{ duration: 0.5, ease }}
+                      />
+                    </span>
                   </li>
                 ))}
               </ol>
             </div>
-            <div className="relative min-h-[260px]">
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={step}
-                  initial={reduce ? false : { opacity: 0, y: 16, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={reduce ? undefined : { opacity: 0, y: -16, filter: "blur(6px)" }}
-                  transition={{ duration: 0.55, ease }}
-                  className="display text-[40px] leading-[1.15] text-ink-2"
+
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] shadow-lift">
+              {beatArt.map((name, i) => (
+                <motion.div
+                  key={name}
+                  className="absolute inset-0"
+                  initial={false}
+                  animate={{ opacity: i === step ? 1 : 0, scale: i === step || reduce ? 1 : 1.04 }}
+                  transition={{ duration: 0.9, ease }}
                 >
-                  <span className="num mb-6 block text-[14px] tracking-normal text-muted">0{step + 1} / 03</span>
-                  {beats[step].lead} <span className="text-orange-ink">{beats[step].key}</span>
-                  {beats[step].rest}
-                </motion.p>
-              </AnimatePresence>
+                  <Art name={name} sizes="(min-width: 1024px) 560px, 50vw" />
+                </motion.div>
+              ))}
             </div>
           </Container>
         </div>
       </div>
 
-      {/* Phones: no pinning, just the three beats */}
+      {/* Phones: no pinning, each beat with its picture */}
       <Container className="py-24 md:hidden">
         <Eyebrow tone="orange">The problem</Eyebrow>
         <h2 className="display mt-4 text-[40px]">
           A resume can&apos;t make a <span className="serif">sales call.</span>
         </h2>
-        <ol className="mt-10 flex flex-col gap-8">
+        <ol className="mt-10 flex flex-col gap-12">
           {beats.map((b, i) => (
             <Reveal key={i}>
-              <li className="text-[22px] leading-snug font-medium tracking-[-0.02em] text-ink-2">
-                <span className="num mb-2 block text-[13px] font-normal text-muted">0{i + 1}</span>
-                {b.lead} <span className="text-orange-ink">{b.key}</span>
-                {b.rest}
+              <li>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
+                  <Art name={beatArt[i]} sizes="100vw" />
+                </div>
+                <p className="mt-5 text-[21px] leading-snug font-medium tracking-[-0.02em] text-ink-2">
+                  <span className="num mb-2 block text-[13px] font-normal text-muted">0{i + 1}</span>
+                  {b.lead} <span className="text-orange-ink">{b.key}</span>
+                  {b.rest}
+                </p>
               </li>
             </Reveal>
           ))}

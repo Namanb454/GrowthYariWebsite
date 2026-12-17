@@ -157,7 +157,7 @@ export function FinalCta() {
               Book a {site.demoMinutes}-minute demo
             </Button>
             <Button href="#try" variant="link-dark" arrow>
-              Try an interview first
+              Hear a sample session
             </Button>
           </div>
         </Reveal>

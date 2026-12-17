@@ -63,7 +63,7 @@ export function Navbar() {
               dark ? "text-white/80 hover:text-white" : "text-ink/75 hover:text-ink",
             )}
           >
-            Try an interview
+            Hear a session
           </Link>
           <Button
             href={loginHref}
@@ -100,7 +100,7 @@ export function Navbar() {
             className="mx-auto mt-2 max-w-[1240px] rounded-3xl bg-white p-3 shadow-soft lg:hidden"
             aria-label="Mobile"
           >
-            {[...nav, { label: "Try an interview", href: tryHref }].map((item) => (
+            {[...nav, { label: "Hear a session", href: tryHref }].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

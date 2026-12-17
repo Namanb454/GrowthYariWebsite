@@ -3,15 +3,15 @@ import { cn } from "@/lib/cn";
 import { Container, Reveal, SectionHead } from "@/components/ui/primitives";
 
 const points = [
-  { icon: ListChecks, title: "Same interview, same rubric", body: "Every candidate answers the same set of questions and is scored on the same skills." },
-  { icon: Eye, title: "Criteria shown upfront", body: "Candidates see what they will be judged on before they start." },
+  { icon: ListChecks, title: "Same interview, same rubric", body: "Every applicant answers the same set of questions and is scored on the same skills." },
+  { icon: Eye, title: "Criteria shown upfront", body: "Applicants see what they will be judged on before they start." },
   { icon: MessageSquareText, title: "Feedback for everyone", body: "Every applicant gets feedback on their performance afterwards. No one is left waiting." },
   { icon: UserCheck, title: "Skills, not background", body: "Scores are based on skills you define — not on accent, college or past hiring patterns." },
 ];
 
 export function Fairness() {
   return (
-    <section id="fairness" className="relative scroll-mt-16 py-28 sm:py-36">
+    <section id="fairness" className="relative scroll-mt-16 py-16 sm:py-24">
       <Container>
         <SectionHead
           label="Fair to every applicant"

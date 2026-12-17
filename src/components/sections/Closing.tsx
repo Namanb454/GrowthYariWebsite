@@ -35,7 +35,7 @@ const audiences = [
 
 export function WhoFor() {
   return (
-    <section id="who-for" className="relative scroll-mt-16 border-t border-line py-28 sm:py-36">
+    <section id="who-for" className="relative scroll-mt-16 border-t border-line py-16 sm:py-24">
       <Container>
         <SectionHead
           label="Who it's for"
@@ -71,10 +71,10 @@ export function WhoFor() {
 
 const faqs = [
   [
-    "How long does the interview take for a candidate?",
+    "How long does the interview take for an applicant?",
     `About ${site.interviewMinutes} minutes. Applicants can take it any time, on a phone or laptop, without installing anything.`,
   ],
-  ["Which languages does the voice agent speak?", "English, Hindi and Hinglish, including candidates who switch between them. Regional languages are coming."],
+  ["Which languages does Yari speak?", "English, Hindi and Hinglish, including applicants who switch between them mid-sentence. Regional languages are coming."],
   [
     "Do we need to train the AI on our data?",
     `No. You share your job description, scripts and common objections, and we build your interview and rubric from them. There's no long training process. Most roles are ready within ${site.setupDays} working days.`,
@@ -92,7 +92,7 @@ const faqs = [
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="relative scroll-mt-16 border-t border-line py-28 sm:py-36">
+    <section id="faq" className="relative scroll-mt-16 border-t border-line py-16 sm:py-24">
       <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div>
           <SectionHead label="FAQ" index="08" title="Questions hiring teams ask us." className="block!" />
@@ -141,7 +141,7 @@ export function Faq() {
 export function FinalCta() {
   return (
     <section className="relative px-3 pb-3 sm:px-5 sm:pb-5">
-      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[36px] bg-night px-6 pt-28 pb-40 text-center text-white sm:rounded-[48px] sm:pt-36 sm:pb-52">
+      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[36px] bg-night px-6 pt-20 pb-32 text-center text-white sm:rounded-[48px] sm:pt-28 sm:pb-52">
         <div className="absolute top-0 left-1/2 h-6 w-40 -translate-x-1/2 rounded-b-[20px] bg-paper" />
         <div className="pointer-events-none absolute inset-0 grid-lines-dark [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
         <Aurora />

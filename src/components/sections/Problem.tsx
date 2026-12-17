@@ -141,7 +141,7 @@ const cells = [
 
 export function Problem() {
   return (
-    <section className="relative py-28 sm:py-36">
+    <section className="relative pt-16 pb-8 sm:pt-24 sm:pb-12">
       <Container>
         <SectionHead
           label="The problem"
@@ -154,7 +154,7 @@ export function Problem() {
           lead="High-volume sales and support hiring runs on first-round phone screens. They take recruiter hours, every recruiter judges differently, and a resume tells you little about how someone handles an angry customer."
         />
 
-        <div className="relative mt-16 grid border-t border-l border-line md:grid-cols-3">
+        <div className="relative mt-12 grid border-t border-l border-line md:grid-cols-3">
           <Corners />
           {cells.map((c, i) => (
             <Reveal key={c.n} delay={i * 0.08} className="relative border-r border-b border-line p-6 sm:p-8">

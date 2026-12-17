@@ -4,50 +4,75 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Building2, Sparkles, UserRound } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { CallPanel, ChecksPanel, LinkPanel, ScorecardPanel, SetupPanel } from "@/components/product/Panels";
+import { tone, ApplicantsView, Evidence, FilesCard, InterviewView, InviteView, RubricCard, ScoreHeader, SkillList } from "@/components/product/Dashboard";
 import { Container, SectionHead } from "@/components/ui/primitives";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 type Who = "you" | "applicants" | "us";
 
-const steps: { title: string; body: React.ReactNode; tag: string; who: Who; panel: React.ReactNode }[] = [
+const steps: { title: string; body: string; tag: string; who: Who; panel: React.ReactNode }[] = [
   {
-    title: "Tell us who you're hiring.",
-    body: "Share your job description and sales script, and pick up to five skills that matter most. GrowthYari drafts the Hiring Thesis from it, and a bias check flags any line that judges background instead of skill. Nothing goes live until you approve it.",
+    title: "Set up the role once.",
+    body: "Upload your job description, sales script, common objections and a few of your best calls. Yari, our voice AI, turns them into a 15-minute interview plan and a rubric: the skills you care about, how much each counts, and your pass mark. Nothing goes live until you approve it.",
     tag: "You, once per role",
     who: "you",
-    panel: <SetupPanel compact />,
+    panel: (
+      <div className="space-y-3">
+        <FilesCard />
+        <RubricCard />
+      </div>
+    ),
   },
   {
-    title: "Share one link.",
-    body: "Send the link on WhatsApp or email, or upload a list. Applicants take the assessment on their phone or laptop, whenever it suits them. No app to install and no calls to schedule.",
+    title: "Invite every applicant with one link.",
+    body: "Send it on WhatsApp, email or SMS, or add it to your job post. Applicants take the interview on any phone or laptop, whenever it suits them. No app to install and no calls to schedule.",
     tag: "Applicants, on their own time",
     who: "applicants",
-    panel: <LinkPanel />,
+    panel: <InviteView />,
   },
   {
-    title: "Our voice AI runs the sales day.",
-    body: "Each applicant works through eight tasks in one realistic sales case. On the live calls, our voice AI plays the customer: it asks, pushes back, and says the price is too high. Applicants choose English, Hindi or Hinglish.",
+    title: "Yari interviews them, in their language.",
+    body: "About 15 minutes per applicant, in English, Hindi or Hinglish. A few questions about their experience, then role-plays where Yari plays your customer: it pushes back on price, asks for an email, and follows up on every answer.",
     tag: "GrowthYari, not your team",
     who: "us",
-    panel: <CallPanel compact />,
+    panel: <InterviewView compact />,
   },
   {
-    title: "Every answer is scored and checked twice.",
-    body: "Each answer is scored against a fixed rubric for the skills you picked. Two checks run on every score. When they disagree, a person on our team reviews it before you see it.",
+    title: "Every skill is scored, with the proof.",
+    body: "Each applicant gets a score out of 100 against your rubric. Every skill links to the exact lines and the moment in the recording behind it, so you can check any score in a few seconds.",
     tag: "GrowthYari, not your team",
     who: "us",
-    panel: <ChecksPanel />,
+    panel: <ScorePanel />,
   },
   {
-    title: "You read the scorecard.",
-    body: "Each applicant arrives with every skill you asked for, marked strong, competent or emerging, with the quote and the clip behind it. Shortlist, request an interview, or pass.",
+    title: "You review and shortlist.",
+    body: "Applicants arrive sorted by score, with the strongest and weakest skill of each. Shortlist, reject or share a scorecard with your hiring manager from one list, and call only the people worth a second round.",
     tag: "You, a few minutes per applicant",
     who: "you",
-    panel: <ScorecardPanel compact />,
+    panel: <ApplicantsView rows={5} />,
   },
 ];
+
+function ScorePanel() {
+  const [sel, setSel] = useState(0);
+  return (
+    <div className="space-y-3">
+      <div className="rounded-2xl border border-border bg-white p-4">
+        <ScoreHeader />
+        <div className="mt-3">
+          <SkillList sel={sel} onSel={setSel} />
+        </div>
+      </div>
+      <div className="rounded-2xl bg-white/70 p-3">
+        <Evidence i={sel} />
+      </div>
+    </div>
+  );
+}
+
+/** Each step takes one of the dashboard accents: its picture sits on that tint. */
+const tints = [tone.blue, tone.green, tone.violet, tone.amber, tone.pink];
 
 const tagStyle: Record<Who, { cls: string; icon: typeof UserRound }> = {
   you: { cls: "bg-ink text-white", icon: Building2 },
@@ -74,7 +99,7 @@ export function How() {
   }, []);
 
   return (
-    <section id="how" aria-labelledby="how-title" className="relative scroll-mt-20 py-28 sm:py-36">
+    <section id="how" aria-labelledby="how-title" className="relative scroll-mt-20 pt-8 pb-16 sm:pt-12 sm:pb-24">
       <Container>
         <div id="how-title">
           <SectionHead
@@ -85,7 +110,7 @@ export function How() {
                 Five steps. Only the first and the last <span className="serif">need you.</span>
               </>
             }
-            lead="You set up the role and read the results. Everything in between, from calling every applicant to scoring every answer, is done by GrowthYari."
+            lead="You set up the role and decide who goes to round two. Everything in between, from interviewing every applicant to scoring every answer, is done by GrowthYari."
           />
         </div>
 
@@ -104,9 +129,12 @@ export function How() {
                     active === i ? "lg:opacity-100" : "lg:opacity-35",
                   )}
                 >
-                  <div className="mb-5 rounded-[18px] bg-surface p-3 lg:hidden">{s.panel}</div>
+                  <div className="mb-5 rounded-[18px] p-3 lg:hidden" style={{ background: tints[i].bg }}>{s.panel}</div>
                   <div className="flex items-center gap-3">
-                    <span className={cn("num grid size-9 place-items-center rounded-full text-[13px] transition-colors duration-500", active === i ? "bg-ink text-white" : "bg-white text-ink ring-1 ring-line")}>
+                    <span
+                      className="num grid size-9 place-items-center rounded-full text-[13px] font-medium ring-1 ring-black/5 transition-colors duration-500"
+                      style={{ background: tints[i].bg, color: tints[i].fg }}
+                    >
                       {i + 1}
                     </span>
                     <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium", tag.cls)}>
@@ -131,7 +159,7 @@ export function How() {
                     exit={reduce ? undefined : { opacity: 0, y: -16, filter: "blur(6px)" }}
                     transition={{ duration: 0.5, ease }}
                   >
-                    <div className="min-h-[400px] rounded-[14px] bg-surface p-4">{steps[active].panel}</div>
+                    <div className="min-h-[440px] rounded-[14px] p-4 transition-colors duration-500" style={{ background: tints[active].bg }}>{steps[active].panel}</div>
                   </motion.div>
                 </AnimatePresence>
                 <div className="mt-3 flex items-center justify-between px-1">

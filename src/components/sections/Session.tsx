@@ -16,7 +16,7 @@ export function Session() {
   const call = calls.find((c) => c.id === openId) ?? null;
 
   return (
-    <section id="try" aria-labelledby="try-title" className="relative scroll-mt-20 border-t border-line py-28 sm:py-36">
+    <section id="try" aria-labelledby="try-title" className="relative scroll-mt-20 border-t border-line py-16 sm:py-24">
       <Container>
         <div id="try-title">
           <SectionHead
@@ -24,10 +24,10 @@ export function Session() {
             index="03"
             title={
               <>
-                Press play and <span className="serif">listen in</span> on a screening call.
+                Point at a call and <span className="serif">listen in</span> on a real screening.
               </>
             }
-            lead="This is what your applicants go through, without anyone from your team on the call. Our voice AI plays a customer who wants something for hair fall. The applicant has to find out what she needs, handle her doubts and close. The scorecard you would receive appears when the call ends."
+            lead="This is the interview your applicants take, with nobody from your team on the call. Yari plays Rekha, a customer who wants something for hair fall; the applicant has to find out what she needs, handle her doubts and close. When the call ends you see the scorecard you would receive."
           />
         </div>
 
@@ -81,11 +81,18 @@ function Avatar({ who, size = "md", glow = false }: { who: "ai" | "applicant"; s
 
 const wave = [0.35, 0.6, 0.9, 0.5, 0.75, 1, 0.55, 0.3, 0.7, 0.95, 0.6, 0.4, 0.8, 0.5, 0.65, 0.9, 0.45, 0.3, 0.6, 0.85, 0.5, 0.35];
 
+let hoverTimer: ReturnType<typeof setTimeout> | undefined;
+
 function CallCard({ call, active, onOpen }: { call: Call; active: boolean; onOpen: () => void }) {
   return (
     <button
       type="button"
       onClick={onOpen}
+      onMouseEnter={() => {
+        hoverTimer = setTimeout(onOpen, 160);
+      }}
+      onMouseLeave={() => clearTimeout(hoverTimer)}
+      onFocus={onOpen}
       aria-expanded={active}
       className={cn(
         "group flex w-full items-center gap-4 rounded-[18px] bg-white p-4 text-left transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 sm:p-5",

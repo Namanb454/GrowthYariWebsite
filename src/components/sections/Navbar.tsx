@@ -4,58 +4,87 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
+import { demoHref, loginHref, nav, tryHref } from "@/lib/site";
 import { cn } from "@/lib/cn";
-import { bookHref, loginHref, nav } from "@/lib/site";
 import { Logo } from "@/components/ui/Logo";
-import { Button, ease } from "@/components/ui/primitives";
+import { Button } from "@/components/ui/primitives";
 
-/** Full-width with a light blur at the top; after 40px of scroll it becomes a floating pill with a shadow. */
 export function Navbar() {
+  const [onDark, setOnDark] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 10);
+      // Light text while the dark hero is behind the bar.
+      setOnDark(window.scrollY < window.innerHeight * 0.55);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const dark = onDark && !open;
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
       <div
         className={cn(
-          "mx-auto flex h-14 items-center justify-between rounded-full pr-2 pl-4 transition-[max-width,background-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:pl-5",
-          scrolled
-            ? "max-w-[1020px] bg-white/85 shadow-[0_0_0_1px_rgb(17_17_20/0.06),0_12px_32px_-14px_rgb(17_17_20/0.28)] backdrop-blur-xl"
-            : "max-w-[1180px] bg-paper/70 backdrop-blur-md",
+          "mx-auto flex h-14 max-w-[1240px] items-center justify-between rounded-full pr-2 pl-5 transition-all duration-500",
+          scrolled && (dark ? "glass-dark backdrop-blur-xl" : "bg-white/75 shadow-soft backdrop-blur-xl"),
+          !scrolled && open && "bg-white shadow-soft",
         )}
       >
-        <Link href="/" aria-label="GrowthYari home" className="shrink-0">
-          <Logo />
+        <Link href="/" aria-label="GrowthYari home">
+          <Logo light={dark} />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="rounded-full px-3 py-2 text-[14px] whitespace-nowrap text-ink-2 transition-colors hover:text-ink">
-              {n.label}
+        <nav className="hidden items-center lg:flex" aria-label="Main">
+          {nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "rounded-full px-3.5 py-2 text-[13.5px] whitespace-nowrap transition-colors",
+                dark ? "text-white/70 hover:text-white" : "text-ink/65 hover:text-ink",
+              )}
+            >
+              {item.label}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-1.5">
-          <a href={loginHref} className="hidden rounded-full px-3.5 py-2 text-[14px] whitespace-nowrap text-ink-2 transition-colors hover:text-ink sm:block">
+          <Link
+            href={tryHref}
+            className={cn(
+              "hidden rounded-full px-4 py-2 text-[13.5px] whitespace-nowrap transition-colors md:inline-flex",
+              dark ? "text-white/80 hover:text-white" : "text-ink/75 hover:text-ink",
+            )}
+          >
+            Hear a session
+          </Link>
+          <Button
+            href={loginHref}
+            variant={dark ? "outline-dark" : "outline"}
+            size="sm"
+            className="h-10 px-5"
+          >
             Sign in
-          </a>
-          <Button href={bookHref} className="hidden sm:inline-flex">
+          </Button>
+          <Button href={demoHref} variant={dark ? "light" : "dark"} size="sm" className="hidden h-10 px-5 sm:inline-flex">
             Book a demo
           </Button>
           <button
             type="button"
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className={cn(
+              "inline-flex size-10 items-center justify-center rounded-full lg:hidden",
+              dark ? "text-white hover:bg-white/10" : "text-ink hover:bg-ink/5",
+            )}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex size-10 items-center justify-center rounded-full text-ink lg:hidden"
+            aria-expanded={open}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -65,24 +94,28 @@ export function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.nav
-            aria-label="Mobile"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3, ease }}
-            className="mx-auto mt-2 flex max-w-[1020px] flex-col rounded-3xl bg-white p-3 shadow-lift lg:hidden"
+            className="mx-auto mt-2 max-w-[1240px] rounded-3xl bg-white p-3 shadow-soft lg:hidden"
+            aria-label="Mobile"
           >
-            {nav.map((n) => (
-              <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-[16px] text-ink">
-                {n.label}
+            {[...nav, { label: "Hear a session", href: tryHref }].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-2xl px-4 py-3 text-ink hover:bg-paper"
+              >
+                {item.label}
               </Link>
             ))}
-            <div className="mt-2 grid grid-cols-2 gap-2 border-t border-border pt-3">
-              <Button href={loginHref} variant="light">
-                Sign in
-              </Button>
-              <Button href={bookHref}>Book a demo</Button>
-            </div>
+            <a href={loginHref} className="block rounded-2xl px-4 py-3 text-ink hover:bg-paper">
+              Sign in
+            </a>
+            <Button href={demoHref} className="mt-2 w-full">
+              Book a demo
+            </Button>
           </motion.nav>
         )}
       </AnimatePresence>

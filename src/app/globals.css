@@ -1,211 +1,175 @@
 @import "tailwindcss";
 
-/*
- * GrowthYari website: the dashboard's v3 tokens (frontend/src/styles/globals.css), so the site and
- * the app read as one product. White page, ink text, GrowthYari green, five accents for small details.
- */
-:root {
-  --background: #ffffff;
-  --surface-muted: #f6f6f7;
-  --foreground: #111114;
-  --ink-2: #45454d;
-  --muted-foreground: #6e6e78;
-  --border: #ececee;
-  --line: #dcdce0;
-  --paper: #f7f5f0;
-  --paper-deep: #efece4;
-  --brand: #2d4837;
-  --mint: #7ff0c6;
-  --ink-hover: #2a2a30;
-  --dark: #0b0b0e;
-  --dark-2: #111115;
+@theme {
+  /* Neutrals */
+  --color-paper: #ffffff;
+  --color-paper-2: #f6f6f7;
+  --color-ink: #0d0f0e;
+  --color-ink-2: #161a18;
+  --color-night: #07090a;
+  --color-line: rgb(13 15 14 / 0.09);
+  --color-line-strong: rgb(13 15 14 / 0.16);
+  --color-muted: #6b6f6c;
 
-  --sage: #00a676;
-  --sage-soft: #e7f6f0;
-  --sage-ink: #00704f;
-  --violet: #6e56cf;
-  --violet-soft: #eeeafe;
-  --violet-ink: #4a3aa0;
-  --orange: #f76b15;
-  --orange-soft: #fff1e7;
-  --orange-ink: #a8440a;
-  --blue: #3e8ede;
-  --blue-soft: #eaf3fc;
-  --blue-ink: #1f5f9e;
-  --pink: #e5487f;
-  --pink-soft: #fdedf3;
-  --pink-ink: #a8285a;
-  --amber: #ffb224;
-  --amber-soft: #fff4e0;
-  --amber-ink: #8a4b00;
+  /* Brand — primary */
+  --color-green: #00a676;
+  --color-green-600: #008f66;
+  --color-green-700: #00704f;
+  --color-green-50: #e7f6f0;
+  --color-mint: #7ff0c6;
+  --color-indigo: #4b6cb7;
+  --color-cream: #fff9f2;
+  --color-slate: #2e2e2e;
 
-  --elev-soft: 0 1px 2px rgb(17 17 20 / 0.04), 0 12px 32px -20px rgb(17 17 20 / 0.18);
-  --elev-lift: 0 0 0 1px rgb(17 17 20 / 0.05), 0 2px 4px rgb(17 17 20 / 0.04), 0 24px 64px -24px rgb(17 17 20 / 0.24);
-}
+  /* Product UI tokens (shared with the dashboard) */
+  --color-surface: #f6f6f7;
+  --color-border: #ececee;
+  --color-ink-soft: #45454d;
+  --color-green-soft: #e7f6f0;
+  --color-green-ink: #00704f;
+  --color-blue: #3e8ede;
+  --color-blue-soft: #eaf3fc;
+  --color-blue-ink: #1f5f9e;
+  --color-amber: #ffb224;
+  --color-amber-soft: #fff4e0;
+  --color-amber-ink: #8a4b00;
+  --color-orange: #f76b15;
+  --color-orange-soft: #fff1e7;
+  --color-orange-ink: #a8440a;
+  --color-violet: #6e56cf;
+  --color-violet-soft: #eeeafe;
+  --color-violet-ink: #4a3aa0;
 
-@theme inline {
+  /* Brand — additional (used sparingly) */
+  --color-coral: #ff6b6b;
+  --color-mustard: #ffc857;
+  --color-lavender: #e6e6fa;
+  --color-sky: #87ceeb;
+
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-background: var(--background);
-  --color-surface: var(--surface-muted);
-  --color-ink: var(--foreground);
-  --color-ink-2: var(--ink-2);
-  --color-muted: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-line: var(--line);
-  --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
-  --color-brand: var(--brand);
-  --color-mint: var(--mint);
-  --color-dark: var(--dark);
-  --color-dark-2: var(--dark-2);
-  --radius-card: 0.875rem;
+  --animate-wave: wave 1.1s ease-in-out infinite;
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-ray: ray 7s ease-in-out infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-out infinite;
 
-  --color-green: var(--sage);
-  --color-green-soft: var(--sage-soft);
-  --color-green-ink: var(--sage-ink);
-  --color-violet: var(--violet);
-  --color-violet-soft: var(--violet-soft);
-  --color-violet-ink: var(--violet-ink);
-  --color-orange: var(--orange);
-  --color-orange-soft: var(--orange-soft);
-  --color-orange-ink: var(--orange-ink);
-  --color-blue: var(--blue);
-  --color-blue-soft: var(--blue-soft);
-  --color-blue-ink: var(--blue-ink);
-  --color-pink: var(--pink);
-  --color-pink-soft: var(--pink-soft);
-  --color-pink-ink: var(--pink-ink);
-  --color-amber: var(--amber);
-  --color-amber-soft: var(--amber-soft);
-  --color-amber-ink: var(--amber-ink);
-
-  --shadow-soft: var(--elev-soft);
-  --shadow-lift: var(--elev-lift);
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes ray {
+    0%, 100% { opacity: var(--o, 0.5); transform: scaleY(1); }
+    50% { opacity: calc(var(--o, 0.5) * 0.35); transform: scaleY(0.85); }
+  }
+  @keyframes pulse-dot {
+    0% { box-shadow: 0 0 0 0 rgb(0 166 118 / 0.6); }
+    100% { box-shadow: 0 0 0 10px rgb(0 166 118 / 0); }
+  }
 }
 
 @layer base {
   html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-paper font-sans text-ink;
-    /* Clip sideways overflow from slide-in cards; "clip" (not "hidden") keeps sticky sections working. */
-    overflow-x: clip;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     font-feature-settings: "ss01", "cv11";
   }
+  h1, h2, h3, h4 {
+    letter-spacing: -0.035em;
+    font-weight: 500;
+  }
   ::selection {
-    background: rgb(0 166 118 / 0.18);
+    background: var(--color-green);
+    color: white;
   }
   :focus-visible {
-    outline: 2px solid var(--foreground);
+    outline: 2px solid var(--color-green);
     outline-offset: 3px;
     border-radius: 6px;
   }
 }
 
-/* Headline type: Geist 500, tight. */
-@utility display {
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.02;
-  text-wrap: balance;
-}
-/* One italic serif word per headline. */
-@utility serif {
-  font-family: var(--font-instrument), ui-serif, Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
-@utility num {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
-
-@keyframes bars {
-  0%, 100% { transform: scaleY(0.35); }
-  50% { transform: scaleY(1); }
-}
-@utility voice-bar {
-  transform-origin: center;
-  animation: bars 1.1s ease-in-out infinite;
+@layer utilities {
+  .serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .grid-lines-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .dots {
+    background-image: radial-gradient(currentColor 1.1px, transparent 1.3px);
+    background-size: 9px 9px;
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+  .shadow-frame {
+    box-shadow:
+      0 0 0 1px rgb(13 15 14 / 0.06),
+      0 2px 4px rgb(13 15 14 / 0.04),
+      0 24px 64px -24px rgb(13 15 14 / 0.25);
+  }
+  .shadow-soft {
+    box-shadow:
+      0 0 0 1px rgb(13 15 14 / 0.06),
+      0 12px 32px -16px rgb(13 15 14 / 0.18);
+  }
+  .shadow-lift {
+    box-shadow:
+      0 0 0 1px rgb(17 17 20 / 0.05),
+      0 2px 4px rgb(17 17 20 / 0.04),
+      0 24px 64px -24px rgb(17 17 20 / 0.24);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .glass-dark {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.07);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
-
-/* Section headlines: Instrument Serif, large, one italic accent phrase (see components/ui/Title.tsx). */
-@utility title {
-  font-family: var(--font-instrument), ui-serif, Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.02;
-  text-wrap: balance;
-}
-
-/* Warm paper with a faint grain (replay-style). Applied to the body; white cards sit on top. */
-.grain {
-  position: relative;
-  isolation: isolate;
-}
-.grain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.35;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0 0.32  0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-/* Thin dashed vertical guides at the content edges, fixed behind everything. */
-.guides {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  margin-inline: auto;
-  max-width: 1184px;
-  border-inline: 1px dashed rgb(17 17 20 / 0.09);
-}
-@media (max-width: 640px) {
-  .guides { border-inline-color: rgb(17 17 20 / 0.06); margin-inline: 12px; }
-}
-
-/* ---------- Isometric figures (anatomy kit), light theme on the site's paper ---------- */
-.gy-fig{--anatomy-paper:#ffffff;--anatomy-lit:#00a676;--anatomy-lit-top:#e8f7f0;--anatomy-lit-shade:#cfeee0}
-.gy-fig .cab-hole{fill:#d9d9d5;stroke:none}
-.gy-fig .iso-svg{overflow:visible}
-
-/* Hero figure: the hiring bench */
-.hb .hb-cable{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.hb .hb-screen{fill:#f3f6f4}
-.hb .hb-band{fill:#ececee}.hb .hb-band-on{fill:#00a676}
-.hb .hb-box{fill:#fff}.hb .hb-box-on{fill:#d9f3e8}
-.hb .hb-bezel{fill:#f1f1ef;stroke:var(--anatomy-lo);stroke-width:.6}
-.hb .hb-lamp{fill:#e2e2df;stroke:var(--anatomy-mid);stroke-width:.6;transition:fill .35s var(--anatomy-ease),filter .35s}
-.hb .hb-lamp[data-on="1"]{fill:#00a676;stroke:#00805b;filter:drop-shadow(0 0 3px #00a67699)}
-.hb .hb-call[data-on="0"]{fill:#e9e9e6}
-.hb .hb-hub-ring{fill:none;stroke:#d4d4d6;stroke-width:2.4;transition:stroke .5s var(--anatomy-ease),filter .5s}
-.hb .hb-hub-ring[data-on="1"]{stroke:#00a676;filter:drop-shadow(0 0 4px #00a676aa)}
-.hb .hb-ring{fill:none;stroke:#00a676;stroke-width:1.1}
-.hb .hb-bars{fill:none;stroke:#b4b4b8;stroke-width:1.6;stroke-linecap:round}
-.hb .hb-bars[data-on="1"]{stroke:#00a676}
-.hb .hb-packet{fill:#00a676}.hb .hb-packet-glow{fill:#00a676;opacity:.22}
-.hb .hb-pill{stroke-width:.6}
-.hb .hb-strong{fill:#d9f3e8;stroke:#00a676}.hb .hb-competent{fill:#dfe8fb;stroke:#3e63dd}.hb .hb-emerging{fill:#fbefd5;stroke:#c98a0b}
-.hb .hb-quote{fill:none;stroke:#00a676;stroke-width:1.6;stroke-linecap:round}

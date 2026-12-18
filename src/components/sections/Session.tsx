@@ -5,8 +5,9 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { FastForward, Languages, Pause, Play, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { AUDIO, calls, clock, levelStyle, people, type Call } from "@/lib/session";
-import { Title } from "@/components/ui/Title";
-import { Container, Eyebrow, Reveal, VoiceBars, ease } from "@/components/ui/primitives";
+import { Container, Reveal, SectionHead, Waveform } from "@/components/ui/primitives";
+
+const ease = [0.16, 1, 0.3, 1] as const;
 
 const SPEEDS = [1, 1.5, 2] as const;
 
@@ -15,21 +16,19 @@ export function Session() {
   const call = calls.find((c) => c.id === openId) ?? null;
 
   return (
-    <section id="try" aria-labelledby="try-title" className="scroll-mt-20 pt-28 sm:pt-40">
+    <section id="try" aria-labelledby="try-title" className="relative scroll-mt-20 border-t border-line py-16 sm:py-24">
       <Container>
-        <div className="max-w-[820px]">
-          <Reveal>
-            <Eyebrow tone="violet">Hear a session</Eyebrow>
-          </Reveal>
-          <div id="try-title">
-            <Title text="Press play and *listen in* on a sales call." className="mt-4 text-[42px] sm:text-[60px]" />
-          </div>
-          <Reveal delay={0.1}>
-            <p className="mt-5 max-w-[640px] text-[17px] leading-relaxed text-ink-2 sm:text-[18px]">
-              Our voice AI plays a customer who wants something for hair fall. The applicant has to find out what she needs, handle her doubts and close.
-              The scorecard appears when the call ends.
-            </p>
-          </Reveal>
+        <div id="try-title">
+          <SectionHead
+            label="Hear a session"
+            index="03"
+            title={
+              <>
+                Point at a call and <span className="serif">listen in</span> on a real screening.
+              </>
+            }
+            lead="This is the interview your applicants take, with nobody from your team on the call. Yari plays Rekha, a customer who wants something for hair fall; the applicant has to find out what she needs, handle her doubts and close. When the call ends you see the scorecard you would receive."
+          />
         </div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -55,7 +54,7 @@ export function Session() {
           )}
         </AnimatePresence>
 
-        <p className="mt-5 text-[13px] text-muted">Sample session from our demo case, a hair oil brand. Names are made up.</p>
+        <p className="mt-5 text-[13px] text-muted">Sample session from our demo case, a hair oil brand. Names are made up. Your applicants get a case built from your product.</p>
       </Container>
     </section>
   );
@@ -82,11 +81,18 @@ function Avatar({ who, size = "md", glow = false }: { who: "ai" | "applicant"; s
 
 const wave = [0.35, 0.6, 0.9, 0.5, 0.75, 1, 0.55, 0.3, 0.7, 0.95, 0.6, 0.4, 0.8, 0.5, 0.65, 0.9, 0.45, 0.3, 0.6, 0.85, 0.5, 0.35];
 
+let hoverTimer: ReturnType<typeof setTimeout> | undefined;
+
 function CallCard({ call, active, onOpen }: { call: Call; active: boolean; onOpen: () => void }) {
   return (
     <button
       type="button"
       onClick={onOpen}
+      onMouseEnter={() => {
+        hoverTimer = setTimeout(onOpen, 160);
+      }}
+      onMouseLeave={() => clearTimeout(hoverTimer)}
+      onFocus={onOpen}
       aria-expanded={active}
       className={cn(
         "group flex w-full items-center gap-4 rounded-[18px] bg-white p-4 text-left transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 sm:p-5",
@@ -100,7 +106,7 @@ function CallCard({ call, active, onOpen }: { call: Call; active: boolean; onOpe
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-2">
           <span className="text-[16px] font-medium tracking-[-0.01em]">{call.title}</span>
-          <span className="rounded-full bg-surface px-2 py-0.5 text-[11.5px] text-ink-2">{call.language}</span>
+          <span className="rounded-full bg-surface px-2 py-0.5 text-[11.5px] text-ink-soft">{call.language}</span>
         </span>
         <span className="mt-1 block text-[13px] text-muted">
           {call.task} · {people.ai} (AI customer) and {people.applicant}
@@ -228,7 +234,7 @@ function Player({ call, onClose }: { call: Call; onClose: () => void }) {
           <p className="num text-[12px] text-muted">
             {call.task} · {call.title} · {call.language}
           </p>
-          <p className="mt-1 text-[14px] leading-snug text-ink-2">{call.context}</p>
+          <p className="mt-1 text-[14px] leading-snug text-ink-soft">{call.context}</p>
         </div>
         <button type="button" onClick={onClose} className="grid size-9 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-ink" aria-label="Close player">
           <X className="size-4" />
@@ -251,7 +257,7 @@ function Player({ call, onClose }: { call: Call; onClose: () => void }) {
                 <p className="mt-3 text-[15px] font-medium">{people[who]}</p>
                 <p className="text-[12px] text-muted">{who === "ai" ? "AI customer" : "Applicant"}</p>
                 <div className="mt-3 h-6">
-                  {speaker === who ? <VoiceBars count={12} tone="green" /> : <span className="num text-[11px] text-muted">{playing ? "listening" : " "}</span>}
+                  {speaker === who ? <Waveform bars={12} color="bg-green" className="h-6" /> : <span className="num text-[11px] text-muted">{playing ? "listening" : " "}</span>}
                 </div>
               </div>
             ))}
@@ -303,12 +309,12 @@ function Player({ call, onClose }: { call: Call; onClose: () => void }) {
                 type="button"
                 onClick={() => setEnglish((v) => !v)}
                 aria-pressed={english}
-                className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] transition-colors", english ? "bg-ink text-white" : "bg-surface text-ink-2 hover:text-ink")}
+                className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] transition-colors", english ? "bg-ink text-white" : "bg-surface text-ink-soft hover:text-ink")}
               >
                 <Languages className="size-3.5" aria-hidden /> Show English
               </button>
             )}
-            <button type="button" onClick={skip} className="ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] text-ink-2 transition-colors hover:bg-surface hover:text-ink">
+            <button type="button" onClick={skip} className="ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] text-ink-soft transition-colors hover:bg-surface hover:text-ink">
               <FastForward className="size-3.5" aria-hidden /> Skip to scorecard
             </button>
           </div>
@@ -334,7 +340,7 @@ function Player({ call, onClose }: { call: Call; onClose: () => void }) {
                     <span className="num w-9 shrink-0 pt-0.5 text-[11.5px] text-muted">{clock(l.t)}</span>
                     <span className="min-w-0">
                       <span className={cn("text-[12px] font-medium", l.who === "ai" ? "text-violet-ink" : "text-amber-ink")}>{people[l.who]}</span>
-                      <span className={cn("block text-[14.5px] leading-snug transition-colors", now ? "text-ink" : past ? "text-ink-2" : "text-muted")}>{l.text}</span>
+                      <span className={cn("block text-[14.5px] leading-snug transition-colors", now ? "text-ink" : past ? "text-ink-soft" : "text-muted")}>{l.text}</span>
                       {english && l.en && <span className="mt-0.5 block text-[13px] leading-snug text-muted italic">{l.en}</span>}
                     </span>
                   </button>
@@ -356,7 +362,7 @@ function Player({ call, onClose }: { call: Call; onClose: () => void }) {
           >
             <div className="p-5 sm:p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="title text-[28px]">
+                <h3 className="text-[26px] tracking-tight">
                   Scorecard · <span className="italic">{call.title}</span>
                 </h3>
                 <p className="text-[13px] text-muted">No overall score. Each skill stands on its own.</p>
@@ -374,10 +380,10 @@ function Player({ call, onClose }: { call: Call; onClose: () => void }) {
                       <p className="text-[15px] font-medium">{m.skill}</p>
                       <span className={cn("rounded-full px-2.5 py-0.5 text-[12px] font-medium", levelStyle[m.level])}>{m.level}</span>
                     </div>
-                    <blockquote className="title mt-4 border-l-2 border-green pl-3 text-[19px] leading-snug italic">&ldquo;{m.quote}&rdquo;</blockquote>
-                    <p className="mt-3 text-[14px] leading-relaxed text-ink-2">{m.why}</p>
-                    <p className="mt-3 rounded-[10px] bg-surface px-3 py-2 text-[13px] leading-snug text-ink-2">
-                      <span className="font-medium text-ink">Tip for {people.applicant}:</span> {m.tip}
+                    <blockquote className="serif mt-4 border-l-2 border-green pl-3 text-[19px] leading-snug">&ldquo;{m.quote}&rdquo;</blockquote>
+                    <p className="mt-3 text-[14px] leading-relaxed text-ink-soft">{m.why}</p>
+                    <p className="mt-3 rounded-[10px] bg-surface px-3 py-2 text-[13px] leading-snug text-ink-soft">
+                      <span className="font-medium text-ink">Coaching note:</span> {m.tip}
                     </p>
                     <button
                       type="button"

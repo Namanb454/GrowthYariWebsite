@@ -1,122 +1,166 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Plus } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { demoHref, site } from "@/lib/site";
-import { Art } from "@/components/ui/Art";
-import { Title } from "@/components/ui/Title";
-import { Button, Container, Reveal, ease } from "@/components/ui/primitives";
+import { Aurora, Button, Container, Corners, Reveal, SectionHead, Waveform } from "@/components/ui/primitives";
 
-const faqs = [
+/* ---------------- Who it's for ---------------- */
+
+const audiences = [
   {
-    q: "Does anyone from our team need to be on the calls?",
-    a: "No. Our voice AI plays the customer on every call and runs the whole assessment. Your team sets up the role once and reads the scorecards at the end.",
+    title: "BPOs and contact centres",
+    body: "You open batches of 50 or 100 seats and need agents who stay calm on a difficult call.",
+    example: "A customer calls for the third time about a failed refund and wants a manager.",
   },
   {
-    q: "How long does the assessment take for an applicant?",
-    a: `About ${site.assessmentMinutes} minutes for all eight tasks, on a phone or a laptop, at a time that suits them. There's no app to install.`,
-  },
-  { q: "Which languages does it work in?", a: "English, Hindi and Hinglish. Applicants choose, and accent is never part of the score." },
-  {
-    q: "What do we see for each applicant?",
-    a: "Every skill in your Hiring Thesis, marked strong, competent or emerging, with the clip and the quote behind it. There's no single overall score, so you compare people on the evidence.",
+    title: "Inside sales and telesales",
+    body: "The agent plays a prospect who is busy, sceptical or already using a competitor.",
+    example: "A clinic owner says “Send me an email” thirty seconds into the call.",
   },
   {
-    q: "How are answers scored and checked?",
-    a: "Each answer is scored against a fixed rubric and checked twice. When the checks disagree, a person on our team reviews it before you see it.",
+    title: "Customer support teams",
+    body: "Edtech, fintech, banking and D2C. Tests patience, clear explanations and when to escalate.",
+    example: "A parent is upset that a course subscription renewed without a reminder.",
   },
   {
-    q: "What about consent and applicant data?",
-    a: "Applicants agree before anything is recorded, and their answers are used only for hiring. They choose which employers see their answers.",
+    title: "Staffing agencies",
+    body: "One hiring profile per client. Share scorecards with clients as proof of quality.",
+    example: "Screen applicants for every client from one account.",
   },
 ];
 
-export function Faq() {
-  const [open, setOpen] = useState(0);
-  const reduce = useReducedMotion();
+export function WhoFor() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 pt-28 sm:pt-40">
-      <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        <div id="faq-title">
-          <Title text="Questions employers *ask us*" className="text-[42px] sm:text-[56px]" />
+    <section id="who-for" className="relative scroll-mt-16 border-t border-line py-16 sm:py-24">
+      <Container>
+        <SectionHead
+          label="Who it's for"
+          index="07"
+          title={
+            <>
+              Built for teams that hire <span className="serif text-green">for the phone</span> every month.
+            </>
+          }
+        />
+        <div className="relative mt-14 grid border-t border-l border-line sm:grid-cols-2">
+          <Corners />
+          {audiences.map((a, i) => (
+            <Reveal key={a.title} delay={(i % 2) * 0.07} className="border-r border-b border-line">
+              <Link href={demoHref} className="group flex h-full flex-col p-7 transition-colors hover:bg-white sm:p-10">
+                <div className="flex items-start justify-between">
+                  <span className="font-mono text-[13px] text-ink/35">0{i + 1}</span>
+                  <ArrowUpRight className="size-5 text-ink/30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-green" />
+                </div>
+                <h3 className="mt-10 text-2xl tracking-tight sm:text-[28px]">{a.title}</h3>
+                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">{a.body}</p>
+                <p className="mt-8 border-l-2 border-green pl-4 font-serif text-[19px] leading-snug text-ink/80 italic">{a.example}</p>
+              </Link>
+            </Reveal>
+          ))}
         </div>
-        <ul className="divide-y divide-dashed divide-line border-y border-dashed border-line">
-          {faqs.map((f, i) => {
-            const isOpen = open === i;
-            return (
-              <li key={f.q}>
-                <h3>
-                  <button
-                    type="button"
-                    onClick={() => setOpen(isOpen ? -1 : i)}
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-${i}`}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left text-[17px] font-medium tracking-[-0.01em]"
-                  >
-                    {f.q}
-                    <Plus className={cn("size-5 shrink-0 text-muted transition-transform duration-300", isOpen && "rotate-45")} aria-hidden />
-                  </button>
-                </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`faq-${i}`}
-                      initial={reduce ? false : { height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={reduce ? undefined : { height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease }}
-                      className="overflow-hidden"
-                    >
-                      <p className="max-w-[620px] pb-6 text-[15.5px] leading-relaxed text-ink-2">{f.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </li>
-            );
-          })}
-        </ul>
       </Container>
     </section>
   );
 }
 
+/* ---------------- FAQ ---------------- */
+
+const faqs = [
+  [
+    "How long does the interview take for an applicant?",
+    `About ${site.interviewMinutes} minutes. Applicants can take it any time, on a phone or laptop, without installing anything.`,
+  ],
+  ["Which languages does Yari speak?", "English, Hindi and Hinglish, including applicants who switch between them mid-sentence. Regional languages are coming."],
+  [
+    "Do we need to train the AI on our data?",
+    `No. You share your job description, scripts and common objections, and we build your interview and rubric from them. There's no long training process. Most roles are ready within ${site.setupDays} working days.`,
+  ],
+  [
+    "Can we change the questions and scoring?",
+    "Yes. You approve the rubric, set the weight for each skill and choose the pass mark. You can update them whenever the role changes.",
+  ],
+  [
+    "How do we know the scores are right?",
+    "Every score comes with the quotes from the conversation that produced it, plus the full recording. Your recruiters can check any score against the recording and overrule it, so you can judge the match yourself.",
+  ],
+];
+
+export function Faq() {
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <section id="faq" className="relative scroll-mt-16 border-t border-line py-16 sm:py-24">
+      <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div>
+          <SectionHead label="FAQ" index="08" title="Questions hiring teams ask us." className="block!" />
+        </div>
+        <div className="border-t border-line">
+          {faqs.map(([q, a], i) => {
+            const on = open === i;
+            return (
+              <div key={q} className="border-b border-line">
+                <button
+                  type="button"
+                  onClick={() => setOpen(on ? null : i)}
+                  aria-expanded={on}
+                  className="flex w-full items-center justify-between gap-6 py-6 text-left"
+                >
+                  <span className="flex items-baseline gap-5">
+                    <span className="font-mono text-[12px] text-ink/30">0{i + 1}</span>
+                    <span className="text-[18px] tracking-tight">{q}</span>
+                  </span>
+                  <Plus className={cn("size-5 shrink-0 transition-transform duration-300", on && "rotate-45 text-green")} />
+                </button>
+                <AnimatePresence initial={false}>
+                  {on && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="max-w-2xl pb-7 pl-[42px] text-[15.5px] leading-relaxed text-muted">{a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ---------------- Final CTA ---------------- */
+
 export function FinalCta() {
   return (
-    <section id="book" aria-labelledby="book-title" className="scroll-mt-20 px-3 pt-28 sm:px-5 sm:pt-40">
-      <div className="mx-auto max-w-[1184px] overflow-hidden rounded-[28px] bg-brand text-white">
-        <div className="grid items-center gap-10 px-6 py-14 sm:px-12 sm:py-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-          <div>
-            <div id="book-title">
-              <Title text="Your next sales hire, *with proof.*" className="text-[46px] sm:text-[72px]" />
-            </div>
-            <Reveal delay={0.1}>
-              <p className="mt-5 max-w-[520px] text-[17px] leading-relaxed text-white/75 sm:text-[18px]">
-                Book a short call about a role you&apos;re hiring for now, and we&apos;ll show you how GrowthYari would assess it.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button href={demoHref} size="lg" variant="light" arrow>
-                  Book a demo
-                </Button>
-                <Button href="/#try" size="lg" className="bg-white/10 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)] hover:bg-white/15">
-                  Hear a session again
-                </Button>
-              </div>
-              <p className="mt-6 text-[14px] text-white/65">
-                Or write to{" "}
-                <a href={`mailto:${site.contactEmail}`} className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
-                  {site.contactEmail}
-                </a>
-              </p>
-            </Reveal>
+    <section className="relative px-3 pb-3 sm:px-5 sm:pb-5">
+      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[36px] bg-night px-6 pt-20 pb-32 text-center text-white sm:rounded-[48px] sm:pt-28 sm:pb-52">
+        <div className="absolute top-0 left-1/2 h-6 w-40 -translate-x-1/2 rounded-b-[20px] bg-paper" />
+        <div className="pointer-events-none absolute inset-0 grid-lines-dark [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
+        <Aurora />
+        <Reveal className="relative mx-auto max-w-4xl">
+          <Waveform bars={44} color="bg-white/70" className="mx-auto h-10 justify-center" />
+          <h2 className="mt-10 text-[2.6rem] leading-[1] tracking-[-0.045em] sm:text-7xl">
+            Stop screening by phone.
+            <br />
+            <span className="serif text-mint">Start reading scorecards.</span>
+          </h2>
+          <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+            <Button href={demoHref} variant="light" size="lg">
+              Book a {site.demoMinutes}-minute demo
+            </Button>
+            <Button href="#try" variant="link-dark" arrow>
+              Hear a sample session
+            </Button>
           </div>
-          <Reveal delay={0.15}>
-            <div className="mx-auto w-full max-w-[380px] overflow-hidden rounded-[20px] bg-white/5 ring-1 ring-white/15 [&_[role=img]]:border-white/25 [&_span]:text-white/70">
-              <Art slot="final-cta.png" ratio="1:1" alt="The GrowthYari mark at the centre, with applicants connected around it." sizes="380px" />
-            </div>
-          </Reveal>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

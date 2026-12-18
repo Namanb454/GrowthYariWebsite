@@ -1,134 +1,172 @@
 "use client";
 
-import { Check, X } from "lucide-react";
-import { cn } from "@/lib/cn";
-import { Art } from "@/components/ui/Art";
-import { Title } from "@/components/ui/Title";
-import { Container, Eyebrow, Reveal } from "@/components/ui/primitives";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Container, Corners, Reveal, SectionHead, Waveform } from "@/components/ui/primitives";
 
-const problems = [
+const roles = [
+  "Telesales executive",
+  "Customer support agent",
+  "Business development rep",
+  "Collections agent",
+  "Insurance advisor",
+  "Inbound sales",
+  "Contact centre agent",
+  "Lead qualification",
+];
+
+export function RoleMarquee() {
+  return (
+    <section className="border-y border-line bg-paper py-6">
+      <Container className="flex flex-col items-center gap-4 sm:flex-row sm:gap-10">
+        <p className="label shrink-0 text-muted">Ready-made interviews for</p>
+        <div className="relative w-full overflow-hidden mask-fade-x">
+          <div className="flex w-max animate-marquee gap-10">
+            {[...roles, ...roles].map((r, i) => (
+              <span key={i} className="flex items-center gap-10 text-[15px] whitespace-nowrap text-ink/70">
+                {r}
+                <span className="size-1 rounded-full bg-ink/25" />
+              </span>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+const calls = [
+  ["#212", "No answer", "0:40"],
+  ["#213", "Not a fit", "3:10"],
+  ["#214", "Call back", "1:05"],
+  ["#215", "Not a fit", "4:20"],
+  ["#216", "No answer", "0:35"],
+  ["#217", "Wrong number", "0:20"],
+] as const;
+
+function CallLog() {
+  const [n, setN] = useState(3);
+  useEffect(() => {
+    const t = setInterval(() => setN((v) => (v >= calls.length ? 3 : v + 1)), 1600);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className="h-[168px] space-y-1.5 overflow-hidden">
+      <AnimatePresence initial={false}>
+        {calls
+          .slice(0, n)
+          .reverse()
+          .slice(0, 4)
+          .map(([id, o, t]) => (
+            <motion.div
+              key={id}
+              layout
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="flex items-center justify-between rounded-lg border border-line bg-white px-3 py-2 text-[13px]"
+            >
+              <span className="font-mono text-ink/40">Applicant {id}</span>
+              <span className={o === "Not a fit" ? "text-coral" : "text-ink/60"}>{o}</span>
+              <span className="font-mono text-[12px] text-ink/40">{t}</span>
+            </motion.div>
+          ))}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function TwoRecruiters() {
+  return (
+    <div className="h-[168px] space-y-2">
+      <div className="rounded-lg border border-line bg-white px-3 py-2 text-[13px]">
+        <span className="font-mono text-ink/40">Same candidate · same answers</span>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        {[
+          ["Recruiter A", "Reject", "Rushed — 9 calls left", "text-coral bg-coral/10"],
+          ["Recruiter B", "Shortlist", "Liked her energy", "text-green-700 bg-green-50"],
+        ].map(([r, v, why, c]) => (
+          <div key={r} className="rounded-lg border border-line bg-white p-3">
+            <p className="text-[12px] text-ink/50">{r}</p>
+            <p className={`mt-2 inline-block rounded-full px-2 py-0.5 text-[12px] font-medium ${c}`}>{v}</p>
+            <p className="mt-2 text-[12px] text-ink/50">“{why}”</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ResumeVsVoice() {
+  return (
+    <div className="relative h-[168px]">
+      <div className="absolute top-0 left-0 w-[72%] rotate-[-3deg] rounded-lg border border-line bg-white p-3 shadow-soft">
+        <p className="label text-[9px]! text-ink/40">Resume</p>
+        <p className="mt-2 text-[13px] text-ink/70 line-through decoration-coral/70">Excellent communication skills</p>
+        <p className="mt-1 text-[13px] text-ink/70 line-through decoration-coral/70">Customer-focused team player</p>
+        <div className="mt-2 space-y-1">
+          <div className="h-1.5 w-[90%] rounded bg-ink/5" />
+          <div className="h-1.5 w-[70%] rounded bg-ink/5" />
+        </div>
+      </div>
+      <div className="absolute right-0 bottom-0 w-[70%] rotate-[2deg] rounded-lg bg-ink p-3 text-white shadow-soft">
+        <p className="text-[12px] text-white/60">Customer: “I&apos;m not interested.”</p>
+        <Waveform bars={30} color="bg-mint" className="mt-2 h-6" />
+      </div>
+    </div>
+  );
+}
+
+const cells = [
   {
-    slot: "problem-1-calendar.png",
-    alt: "A recruiter's week calendar packed with back-to-back screening calls.",
-    title: "Phone screens fill the week.",
-    body: "Every applicant needs a call, a reschedule and a note. Your recruiters spend their days on first rounds instead of closing hires.",
+    n: "01",
+    title: "Hours on calls that end in a no",
+    body: "When you hire every month, someone has to call every applicant. Many of those calls end in a no within the first few minutes.",
+    visual: <CallLog />,
   },
   {
-    slot: "problem-2-resume.png",
-    alt: "A resume that says excellent communication, with a question mark.",
-    title: "A resume can't show you a call.",
-    body: "Every resume says “excellent communication”. None of them shows how the person handles a customer who says the price is too high.",
+    n: "02",
+    title: "Every recruiter judges differently",
+    body: "Two equally good candidates can get different answers, depending on who picked up the phone that day.",
+    visual: <TwoRecruiters />,
   },
   {
-    slot: "problem-3-interviewers.png",
-    alt: "Three interviewers giving the same candidate three different scores.",
-    title: "Every interviewer has a different bar.",
-    body: "Two people can hear the same answer and reach different verdicts. Good salespeople get missed, and weak ones get through.",
+    n: "03",
+    title: "A resume can't take an objection",
+    body: "A resume tells you little about how someone handles a customer who says “I'm not interested.”",
+    visual: <ResumeVsVoice />,
   },
 ];
 
 export function Problem() {
   return (
-    <section aria-labelledby="problem-title" className="pt-28 sm:pt-40">
+    <section className="relative pt-16 pb-8 sm:pt-24 sm:pb-12">
       <Container>
-        <div className="max-w-[820px]">
-          <Reveal>
-            <Eyebrow tone="orange">The problem</Eyebrow>
-          </Reveal>
-          <div id="problem-title">
-            <Title text="Hiring salespeople still runs on phone screens and *gut feel.*" className="mt-4 text-[42px] sm:text-[60px]" />
-          </div>
-          <Reveal delay={0.1}>
-            <p className="mt-5 max-w-[620px] text-[17px] leading-relaxed text-ink-2 sm:text-[18px]">
-              You can&apos;t tell who can sell until you hear them sell. So someone on your team ends up calling every applicant, one at a time.
-            </p>
-          </Reveal>
-        </div>
+        <SectionHead
+          label="The problem"
+          index="01"
+          title={
+            <>
+              First-round screening <span className="serif text-green">eats</span> your recruiters&apos; week.
+            </>
+          }
+          lead="High-volume sales and support hiring runs on first-round phone screens. They take recruiter hours, every recruiter judges differently, and a resume tells you little about how someone handles an angry customer."
+        />
 
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {problems.map((p, i) => (
-            <Reveal key={p.slot} delay={i * 0.08}>
-              <article className="h-full overflow-hidden rounded-[18px] bg-white shadow-soft ring-1 ring-border transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lift">
-                <Art slot={p.slot} ratio="4:3" alt={p.alt} sizes="(min-width: 768px) 33vw, 100vw" />
-                <div className="p-6">
-                  <h3 className="text-[19px] font-medium tracking-[-0.02em]">{p.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{p.body}</p>
-                </div>
-              </article>
+        <div className="relative mt-12 grid border-t border-l border-line md:grid-cols-3">
+          <Corners />
+          {cells.map((c, i) => (
+            <Reveal key={c.n} delay={i * 0.08} className="relative border-r border-b border-line p-6 sm:p-8">
+              {i === 2 && <div className="dots pointer-events-none absolute top-0 right-0 h-32 w-40 text-green/25 [mask-image:radial-gradient(at_top_right,black,transparent_70%)]" />}
+              <p className="font-mono text-[13px] text-ink/35">{c.n}</p>
+              <div className="mt-6">{c.visual}</div>
+              <h3 className="mt-8 text-xl tracking-tight">{c.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{c.body}</p>
             </Reveal>
           ))}
         </div>
       </Container>
     </section>
-  );
-}
-
-const before = ["Your recruiter calls each applicant and takes notes", "Questions change from call to call", "The decision rests on someone's memory of the call"];
-const after = ["Our voice AI plays the customer on every call", "Every applicant gets the same case and the same skills to show", "You decide from quotes and clips, not memory"];
-
-export function Shift() {
-  return (
-    <section aria-labelledby="shift-title" className="pt-28 sm:pt-40">
-      <Container>
-        <div className="max-w-[900px]">
-          <Reveal>
-            <Eyebrow>What changes with GrowthYari</Eyebrow>
-          </Reveal>
-          <div id="shift-title">
-            <Title text="You don't take the assessment. You don't sit in on it. *You read the evidence.*" className="mt-4 text-[40px] sm:text-[58px]" />
-          </div>
-        </div>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          <ShiftCard
-            name="Today"
-            badge="Your team does the calls"
-            slot="shift-before.png"
-            alt="A recruiter with a headset surrounded by ringing phones and a full calendar."
-            items={before}
-          />
-          <ShiftCard
-            name="With GrowthYari"
-            badge="Our voice AI does the calls"
-            slot="shift-after.png"
-            alt="GrowthYari voice AI calling applicants while the hiring manager calmly reads three ready scorecards."
-            items={after}
-            good
-          />
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-function ShiftCard({ name, badge, slot, alt, items, good = false }: { name: string; badge: string; slot: string; alt: string; items: string[]; good?: boolean }) {
-  const Icon = good ? Check : X;
-  return (
-    <Reveal delay={good ? 0.1 : 0}>
-      <article
-        className={cn(
-          "h-full overflow-hidden rounded-[18px] bg-white",
-          good ? "shadow-lift ring-2 ring-green/60" : "shadow-soft ring-1 ring-border",
-        )}
-      >
-        <Art slot={slot} ratio="4:3" alt={alt} sizes="(min-width: 768px) 50vw, 100vw" />
-        <div className="p-6 sm:p-7">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="title text-[30px]">{name}</h3>
-            <span className={cn("rounded-full px-2.5 py-1 text-[12px] font-medium", good ? "bg-green-soft text-green-ink" : "bg-surface text-ink-2")}>{badge}</span>
-          </div>
-          <ul className="mt-5 space-y-3">
-            {items.map((t) => (
-              <li key={t} className="flex gap-3 text-[15px] leading-snug text-ink-2">
-                <span className={cn("mt-0.5 grid size-5 shrink-0 place-items-center rounded-full", good ? "bg-green text-white" : "bg-orange-soft text-orange-ink")}>
-                  <Icon className="size-3" strokeWidth={3} aria-hidden />
-                </span>
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </article>
-    </Reveal>
   );
 }

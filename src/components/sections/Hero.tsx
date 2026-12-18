@@ -1,130 +1,89 @@
 "use client";
 
-import * as React from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { Check, Play } from "lucide-react";
-import { bookHref } from "@/lib/site";
-import { HiringBench } from "@/components/figures/bench/figure";
-import { PINS } from "@/components/figures/bench/geometry";
-import { Title } from "@/components/ui/Title";
-import { Button, Container, Eyebrow, ease } from "@/components/ui/primitives";
+import { motion } from "motion/react";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { demoHref, site } from "@/lib/site";
+import { Aurora, Button, Container } from "@/components/ui/primitives";
+import { HeroProduct } from "./HeroProduct";
 
-const chips = [
-  "No phone screens to schedule",
-  "Same case for every applicant",
-  "Accent is never scored",
-];
-
-const labels = [
-  "You set up the role",
-  "Our voice AI calls",
-  "You read the evidence",
-];
+const ease = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
-  const reduce = useReducedMotion();
-  const [step, setStep] = React.useState(0);
-  const fade = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 10 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay, ease },
-  });
-
   return (
-    <section className="relative pt-32 sm:pt-40">
-      <Container className="text-center">
-        <motion.div {...fade(0)}>
-          <Eyebrow className="rounded-full bg-white px-3 py-1.5 shadow-[0_0_0_1px_var(--border)]">
-            Voice AI hiring assessments for sales roles
-          </Eyebrow>
+    <section className="relative overflow-hidden bg-night text-white">
+      {/* Background: dark top, light rays, fading into the paper page */}
+      <div className="pointer-events-none absolute inset-0 grid-lines-dark [mask-image:linear-gradient(to_bottom,black,transparent_60%)]" />
+      <Aurora className="bottom-[22%]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-b from-transparent via-paper/70 to-paper" />
+
+      <Container className="relative pt-36 sm:pt-44">
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
+          <Link
+            href="#try"
+            className="group inline-flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-[13px] text-white/75 glass-dark transition-colors hover:text-white"
+          >
+            <span className="flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 text-[12px] font-medium text-ink">
+              <span className="size-1.5 animate-pulse-dot rounded-full bg-green" /> New
+            </span>
+            Interviews in English, Hindi &amp; Hinglish
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </motion.div>
 
-        <Title
-          as="h1"
-          onLoad
-          delay={0.1}
-          text="You hire the salesperson. Our voice AI runs the *assessment.*"
-          className="mx-auto mt-6 max-w-[980px] text-[46px] sm:text-[72px] lg:text-[88px]"
-        />
-
-        <motion.p
-          {...fade(0.55)}
-          className="mx-auto mt-7 max-w-[640px] text-[17px] leading-relaxed text-ink-2 sm:text-[18px]"
+        <motion.h1
+          initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 1, delay: 0.08, ease }}
+          className="mt-7 max-w-[15ch] text-[2.9rem] leading-[0.98] font-medium tracking-[-0.045em] text-balance sm:text-7xl lg:text-[5.6rem]"
         >
-          GrowthYari puts every applicant through a real sales day, with live
-          customer calls in English, Hindi or Hinglish. Nobody from your team
-          takes the assessment or sits in on it. You get a scorecard with the
-          quote and the clip behind every skill.
-        </motion.p>
+          Screen 500 sales applicants <span className="serif text-mint">without</span> 500 phone calls.
+        </motion.h1>
 
-        <motion.div
-          {...fade(0.7)}
-          className="mt-8 flex flex-wrap items-center justify-center gap-3"
-        >
-          <Button href={bookHref} size="lg" arrow>
-            Book a demo
-          </Button>
-          <Button href="/#try" size="lg" variant="light">
-            <Play className="size-4 fill-current" aria-hidden /> Hear a sample
-            session
-          </Button>
-        </motion.div>
+        <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.2, ease }}
+            className="max-w-xl text-[17px] leading-relaxed text-white/65 sm:text-lg"
+          >
+            Yari, our voice AI, interviews every sales and support applicant in English, Hindi or Hinglish, runs
+            role-plays built from your own scripts, and gives you a score out of 100 with the proof behind every skill.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.3, ease }}
+            className="flex flex-wrap items-center gap-x-6 gap-y-3"
+          >
+            <Button href={demoHref} variant="light" size="lg">
+              Book a demo
+            </Button>
+            <Button href="#scorecard" variant="link-dark" arrow>
+              See a sample scorecard
+            </Button>
+          </motion.div>
+        </div>
 
         <motion.ul
-          {...fade(0.85)}
-          className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13.5px] text-ink-2"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.5 }}
+          className="label mt-12 flex flex-wrap gap-x-8 gap-y-2 text-white/45"
         >
-          {chips.map((c) => (
-            <li key={c} className="inline-flex items-center gap-1.5">
-              <Check className="size-3.5 text-green" aria-hidden /> {c}
-            </li>
-          ))}
+          <li>~{site.interviewMinutes} min per applicant</li>
+          <li>No app · no scheduling</li>
+          <li>Your rubric · your pass mark</li>
         </motion.ul>
-      </Container>
 
-      <Container className="mt-14 sm:mt-20">
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 80 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4, ease }}
-          className="relative overflow-hidden rounded-[20px] bg-white p-2 shadow-lift sm:p-3"
+          transition={{ duration: 1.3, delay: 0.35, ease }}
+          className="relative mt-16 pb-16 sm:mt-20 sm:pb-24"
         >
-          <div className="relative rounded-[14px] bg-[radial-gradient(120%_90%_at_50%_30%,#ffffff_0%,#f6f6f4_100%)] px-1 py-4 sm:px-6 sm:py-8">
-            <div className="relative">
-              <HiringBench onStep={setStep} />
-              {labels.map((text, i) => (
-                <motion.span
-                  key={text}
-                  initial={reduce ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6, delay: 1 + i * 0.15, ease }}
-                  style={{
-                    left: `${PINS[i][0] * 100}%`,
-                    top: `${PINS[i][1] * 100}%`,
-                  }}
-                  className={`pointer-events-none absolute hidden -translate-x-1/2 -translate-y-full items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-medium whitespace-nowrap shadow-soft transition-colors duration-500 sm:inline-flex ${
-                    step === i ? "bg-ink text-white" : "bg-white/95 text-ink"
-                  }`}
-                >
-                  <span
-                    className={`size-1.5 rounded-full ${step === i ? "bg-mint" : "bg-line"}`}
-                    aria-hidden
-                  />
-                  {i + 1} · {text}
-                </motion.span>
-              ))}
-            </div>
-          </div>
-          <ol className="grid grid-cols-3 gap-1.5 p-1.5 pt-2 sm:hidden">
-            {labels.map((text, i) => (
-              <li
-                key={text}
-                className={`rounded-[10px] px-2 py-2 text-center text-[11.5px] leading-tight font-medium transition-colors duration-500 ${step === i ? "bg-ink text-white" : "bg-surface text-ink-2"}`}
-              >
-                {i + 1} · {text}
-              </li>
-            ))}
-          </ol>
+          <HeroProduct />
         </motion.div>
       </Container>
     </section>

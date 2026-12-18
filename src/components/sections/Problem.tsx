@@ -80,7 +80,7 @@ function TwoRecruiters() {
   return (
     <div className="h-[168px] space-y-2">
       <div className="rounded-lg border border-line bg-white px-3 py-2 text-[13px]">
-        <span className="font-mono text-ink/40">Same candidate · same answers</span>
+        <span className="font-mono text-ink/40">Same applicant · same answers</span>
       </div>
       <div className="grid grid-cols-2 gap-2">
         {[
@@ -121,20 +121,20 @@ function ResumeVsVoice() {
 const cells = [
   {
     n: "01",
-    title: "Hours on calls that end in a no",
-    body: "When you hire every month, someone has to call every applicant. Many of those calls end in a no within the first few minutes.",
+    title: "Claims, not demonstrated abilities",
+    body: "A resume says what someone can do. It rarely shows how they handle a real conversation.",
     visual: <CallLog />,
   },
   {
     n: "02",
-    title: "Every recruiter judges differently",
-    body: "Two equally good candidates can get different answers, depending on who picked up the phone that day.",
+    title: "Gut feeling, not evidence",
+    body: "Two equally good applicants can get different answers, depending on who picked up the phone that day.",
     visual: <TwoRecruiters />,
   },
   {
     n: "03",
-    title: "A resume can't take an objection",
-    body: "A resume tells you little about how someone handles a customer who says “I'm not interested.”",
+    title: "Generic screening",
+    body: "A resume tells you little about how someone handles a customer who says “I'm not interested.” Role-specific assessments show it.",
     visual: <ResumeVsVoice />,
   },
 ];
@@ -148,10 +148,10 @@ export function Problem() {
           index="01"
           title={
             <>
-              First-round screening <span className="serif text-green">eats</span> your recruiters&apos; week.
+              A resume tells a story. <span className="serif text-green">Evidence</span> tells you more.
             </>
           }
-          lead="High-volume sales and support hiring runs on first-round phone screens. They take recruiter hours, every recruiter judges differently, and a resume tells you little about how someone handles an angry customer."
+          lead="Hiring decisions often begin with qualifications, keywords and self-reported skills. But none of these necessarily tells you how someone will perform in the role. GrowthYari helps you look beyond the resume and see applicants demonstrate the abilities that actually matter to your business."
         />
 
         <div className="relative mt-12 grid border-t border-l border-line md:grid-cols-3">

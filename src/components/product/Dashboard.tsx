@@ -68,7 +68,7 @@ export const plan = [
   { title: "Experience questions", sub: "Targets, a deal they lost, follow-ups", min: 3, t: "amber" as Tone },
   { title: "Role-play: price objection", sub: "Yari plays a shop owner buying billing software", min: 5, t: "violet" as Tone },
   { title: 'Role-play: "Send me an email"', sub: "Yari plays a busy clinic owner", min: 4, t: "pink" as Tone },
-  { title: "Wrap-up", sub: "Candidate questions and next steps", min: 1, t: "green" as Tone },
+  { title: "Wrap-up", sub: "Applicant questions and next steps", min: 1, t: "green" as Tone },
 ];
 const hist = [8, 12, 15, 17, 17, 10, 8, 5, 4, 2, 1, 1];
 

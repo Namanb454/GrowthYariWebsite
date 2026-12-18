@@ -74,7 +74,7 @@ export function Navbar() {
             Sign in
           </Button>
           <Button href={demoHref} variant={dark ? "light" : "dark"} size="sm" className="hidden h-10 px-5 sm:inline-flex">
-            Book a demo
+            Start Hiring
           </Button>
           <button
             type="button"
@@ -114,7 +114,7 @@ export function Navbar() {
               Sign in
             </a>
             <Button href={demoHref} className="mt-2 w-full">
-              Book a demo
+              Start Hiring
             </Button>
           </motion.nav>
         )}

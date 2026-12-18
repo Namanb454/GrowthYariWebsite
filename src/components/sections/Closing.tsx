@@ -12,24 +12,24 @@ import { Aurora, Button, Container, Corners, Reveal, SectionHead, Waveform } fro
 
 const audiences = [
   {
-    title: "BPOs and contact centres",
-    body: "You open batches of 50 or 100 seats and need agents who stay calm on a difficult call.",
-    example: "A customer calls for the third time about a failed refund and wants a manager.",
-  },
-  {
-    title: "Inside sales and telesales",
-    body: "The agent plays a prospect who is busy, sceptical or already using a competitor.",
+    title: "Sales teams",
+    body: "Discover applicants who can understand customers, communicate value and handle objections. Includes business development: discovery, relationship-building and follow-ups.",
     example: "A clinic owner says “Send me an email” thirty seconds into the call.",
   },
   {
     title: "Customer support teams",
-    body: "Edtech, fintech, banking and D2C. Tests patience, clear explanations and when to escalate.",
+    body: "Evaluate empathy, problem-solving, communication and customer handling.",
     example: "A parent is upset that a course subscription renewed without a reminder.",
   },
   {
-    title: "Staffing agencies",
-    body: "One hiring profile per client. Share scorecards with clients as proof of quality.",
-    example: "Screen applicants for every client from one account.",
+    title: "D2C businesses",
+    body: "Identify applicants who understand customer needs, explain products and handle sales conversations.",
+    example: "A shopper asks whether the serum is safe for sensitive skin.",
+  },
+  {
+    title: "BPOs and contact centres",
+    body: "Assess communication, situational judgement and readiness for customer-facing conversations.",
+    example: "A customer calls for the third time about a failed refund and wants a manager.",
   },
 ];
 
@@ -38,11 +38,11 @@ export function WhoFor() {
     <section id="who-for" className="relative scroll-mt-16 border-t border-line py-16 sm:py-24">
       <Container>
         <SectionHead
-          label="Who it's for"
+          label="Who we help"
           index="07"
           title={
             <>
-              Built for teams that hire <span className="serif text-green">for the phone</span> every month.
+              Built for roles where <span className="serif text-green">performance matters.</span>
             </>
           }
         />
@@ -147,17 +147,17 @@ export function FinalCta() {
         <Aurora />
         <Reveal className="relative mx-auto max-w-4xl">
           <Waveform bars={44} color="bg-white/70" className="mx-auto h-10 justify-center" />
-          <h2 className="mt-10 text-[2.6rem] leading-[1] tracking-[-0.045em] sm:text-7xl">
-            Stop screening by phone.
-            <br />
-            <span className="serif text-mint">Start reading scorecards.</span>
+          <p className="label mt-10 text-white/50">Opportunity should follow ability.</p>
+          <h2 className="mt-5 text-[2.6rem] leading-[1] tracking-[-0.045em] sm:text-7xl">
+            Your next great hire is <span className="serif text-mint">more than a resume.</span>
           </h2>
+          <p className="mt-6 text-[17px] text-white/60">Discover demonstrated talent. Make informed decisions. Build your team on evidence.</p>
           <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
             <Button href={demoHref} variant="light" size="lg">
-              Book a {site.demoMinutes}-minute demo
+              Start Hiring
             </Button>
-            <Button href="#try" variant="link-dark" arrow>
-              Hear a sample session
+            <Button href={demoHref} variant="link-dark" arrow>
+              Book a Demo
             </Button>
           </div>
         </Reveal>

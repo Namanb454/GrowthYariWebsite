@@ -322,14 +322,13 @@ export function Features() {
           <Reveal className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-3xl">
               <Label dark index="04">
-                The scorecard
+                Evidence-backed evaluations
               </Label>
               <h2 className="mt-5 text-[2.35rem] leading-[1.02] text-balance sm:text-5xl lg:text-[3.6rem]">
-                Every score comes with the <span className="serif text-mint">reason</span> behind it.
+                Don&apos;t just see the evaluation. <span className="serif text-mint">See the evidence</span> behind it.
               </h2>
               <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-white/55">
-                A score for each skill in your rubric, quotes from the conversation that explain it, a result against your
-                pass mark, and the full recording for anyone who wants to check.
+                GrowthYari helps you understand not only how an applicant performed, but also why they received a particular evaluation: competency-level scores, supporting quotes, recordings and transcripts, and the reasoning behind each one. Move beyond a single score. Understand the person behind the performance.
               </p>
             </div>
           </Reveal>

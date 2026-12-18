@@ -4,7 +4,7 @@ import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/primitives";
 
 const columns = [
-  { title: "Product", links: [...nav, { label: "Hear a session", href: tryHref }] },
+  { title: "Product", links: [...nav, { label: "For candidates", href: "/#candidates" }, { label: "Hear a session", href: tryHref }] },
   {
     title: "Company",
     links: [
@@ -24,8 +24,9 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
             <Logo />
-            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-muted">
-              Voice AI first-round interviews for sales and support hiring, judged against your own criteria.
+            <p className="serif mt-6 text-2xl text-ink">Hired on evidence.</p>
+            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-muted">
+              Building a future where demonstrated abilities create meaningful opportunities.
             </p>
             <p className="label mt-8 text-muted">Consent before every recording · Data used only for hiring</p>
           </div>

@@ -14,13 +14,14 @@ export function Fairness() {
     <section id="fairness" className="relative scroll-mt-16 py-16 sm:py-24">
       <Container>
         <SectionHead
-          label="Fair to every applicant"
+          label="Human-led hiring"
           index="05"
           title={
             <>
-              The same interview and the same rubric <span className="serif text-green">for everyone.</span>
+              AI evaluates. <span className="serif text-green">You decide.</span>
             </>
           }
+          lead="Technology should support hiring decisions, not take them away from people. GrowthYari uses AI to organise and evaluate applicant evidence against your hiring requirements. You review the evidence, compare applicants and decide who moves forward. Your requirements. Your judgement. Your decision."
         />
 
         <div className="mt-16 grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Building2, Sparkles, UserRound } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { tone, ApplicantsView, Evidence, FilesCard, InterviewView, InviteView, RubricCard, ScoreHeader, SkillList } from "@/components/product/Dashboard";
+import { tone, ApplicantsView, Evidence, FilesCard, InviteView, PlanCard, RubricCard, ScoreHeader, SkillList } from "@/components/product/Dashboard";
 import { Container, SectionHead } from "@/components/ui/primitives";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -13,8 +13,8 @@ type Who = "you" | "applicants" | "us";
 
 const steps: { title: string; body: string; tag: string; who: Who; panel: React.ReactNode }[] = [
   {
-    title: "Set up the role once.",
-    body: "Upload your job description, sales script, common objections and a few of your best calls. Yari, our voice AI, turns them into a 15-minute interview plan and a rubric: the skills you care about, how much each counts, and your pass mark. Nothing goes live until you approve it.",
+    title: "Define your hiring requirements.",
+    body: "Create your Hiring Thesis and identify the competencies that matter most to your business. Yari helps you draft them from your job description and scripts, and you stay in control.",
     tag: "You, once per role",
     who: "you",
     panel: (
@@ -25,30 +25,30 @@ const steps: { title: string; body: string; tag: string; who: Who; panel: React.
     ),
   },
   {
-    title: "Invite every applicant with one link.",
-    body: "Send it on WhatsApp, email or SMS, or add it to your job post. Applicants take the interview on any phone or laptop, whenever it suits them. No app to install and no calls to schedule.",
+    title: "Create your assessment.",
+    body: "Generate an assessment with AI assistance or customise it yourself. Every activity is aligned with your role requirements, and nothing goes live until you approve it.",
+    tag: "You approve, Yari builds",
+    who: "us",
+    panel: <PlanCard />,
+  },
+  {
+    title: "Invite your applicants.",
+    body: "Share one invitation on WhatsApp, email or SMS. Applicants demonstrate their abilities on any phone or laptop, in English, Hindi or Hinglish, whenever it suits them.",
     tag: "Applicants, on their own time",
     who: "applicants",
     panel: <InviteView />,
   },
   {
-    title: "Yari interviews them, in their language.",
-    body: "About 15 minutes per applicant, in English, Hindi or Hinglish. A few questions about their experience, then role-plays where Yari plays your customer: it pushes back on price, asks for an email, and follows up on every answer.",
-    tag: "GrowthYari, not your team",
-    who: "us",
-    panel: <InterviewView compact />,
-  },
-  {
-    title: "Every skill is scored, with the proof.",
-    body: "Each applicant gets a score out of 100 against your rubric. Every skill links to the exact lines and the moment in the recording behind it, so you can check any score in a few seconds.",
+    title: "Review the evidence.",
+    body: "Explore competency evaluations, applicant responses, recordings, transcripts and supporting quotes in one place. Each skill links to the moment behind it.",
     tag: "GrowthYari, not your team",
     who: "us",
     panel: <ScorePanel />,
   },
   {
-    title: "You review and shortlist.",
-    body: "Applicants arrive sorted by score, with the strongest and weakest skill of each. Shortlist, reject or share a scorecard with your hiring manager from one list, and call only the people worth a second round.",
-    tag: "You, a few minutes per applicant",
+    title: "Shortlist with confidence.",
+    body: "Compare demonstrated abilities against your hiring requirements and decide who moves forward. Shortlist, reject or share a scorecard from one list.",
+    tag: "You decide",
     who: "you",
     panel: <ApplicantsView rows={5} />,
   },
@@ -72,7 +72,7 @@ function ScorePanel() {
 }
 
 /** Each step takes one of the dashboard accents: its picture sits on that tint. */
-const tints = [tone.blue, tone.green, tone.violet, tone.amber, tone.pink];
+const tints = [tone.blue, tone.violet, tone.blue, tone.amber, tone.green];
 
 const tagStyle: Record<Who, { cls: string; icon: typeof UserRound }> = {
   you: { cls: "bg-ink text-white", icon: Building2 },
@@ -107,10 +107,10 @@ export function How() {
             index="02"
             title={
               <>
-                Five steps. Only the first and the last <span className="serif">need you.</span>
+                A smarter hiring process, <span className="serif">from start to finish.</span>
               </>
             }
-            lead="You set up the role and decide who goes to round two. Everything in between, from interviewing every applicant to scoring every answer, is done by GrowthYari."
+            lead="One structured process, from defining talent to discovering it. You set the standard and make the decision. GrowthYari does the rest."
           />
         </div>
 

@@ -20,13 +20,10 @@ export function Hero() {
       <Container className="relative pt-36 sm:pt-44">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
           <Link
-            href="#try"
+            href="#how"
             className="group inline-flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-[13px] text-white/75 glass-dark transition-colors hover:text-white"
           >
-            <span className="flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 text-[12px] font-medium text-ink">
-              <span className="size-1.5 animate-pulse-dot rounded-full bg-green" /> New
-            </span>
-            Interviews in English, Hindi &amp; Hinglish
+            Evidence first. Resume optional.
             <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </motion.div>
@@ -37,7 +34,7 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.08, ease }}
           className="mt-7 max-w-[15ch] text-[2.9rem] leading-[0.98] font-medium tracking-[-0.045em] text-balance sm:text-7xl lg:text-[5.6rem]"
         >
-          Screen 500 sales applicants <span className="serif text-mint">without</span> 500 phone calls.
+          Hire for what people <span className="serif text-mint">can do.</span> Not just what their resumes say.
         </motion.h1>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -47,8 +44,7 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.2, ease }}
             className="max-w-xl text-[17px] leading-relaxed text-white/65 sm:text-lg"
           >
-            Yari, our voice AI, interviews every sales and support applicant in English, Hindi or Hinglish, runs
-            role-plays built from your own scripts, and gives you a score out of 100 with the proof behind every skill.
+            Discover real talent through employer-designed assessments, practical tasks and evidence-backed evaluations. Make hiring decisions based on demonstrated abilities, not assumptions.
           </motion.p>
 
           <motion.div
@@ -58,10 +54,10 @@ export function Hero() {
             className="flex flex-wrap items-center gap-x-6 gap-y-3"
           >
             <Button href={demoHref} variant="light" size="lg">
-              Book a demo
+              Start Hiring
             </Button>
-            <Button href="#scorecard" variant="link-dark" arrow>
-              See a sample scorecard
+            <Button href={demoHref} variant="link-dark" arrow>
+              Book a Demo
             </Button>
           </motion.div>
         </div>

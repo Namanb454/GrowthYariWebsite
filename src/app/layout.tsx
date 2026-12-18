@@ -17,21 +17,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
   twitter: { card: "summary_large_image" },
-  title: "GrowthYari: Voice AI Interviews for Sales Hiring",
+  title: "GrowthYari — Evidence-Based Hiring Platform",
   description:
-    "Screen sales and support applicants with a voice AI interviewer. Role-plays from your scripts, scorecards for every candidate.",
+    "Hire based on demonstrated abilities, not just resumes. Create role-specific assessments and make evidence-backed hiring decisions with GrowthYari.",
   keywords: [
     "AI interview for sales hiring",
     "voice AI interview India",
     "BPO hiring assessment",
-    "telesales candidate screening",
+    "telesales applicant screening",
     "customer support hiring test",
     "Hinglish AI interviewer",
   ],
   openGraph: {
-    title: "GrowthYari: Voice AI Interviews for Sales Hiring",
+    title: "GrowthYari — Evidence-Based Hiring Platform",
     description:
-      "Screen sales and support applicants with a voice AI interviewer. Role-plays from your scripts, scorecards for every candidate.",
+      "Hire based on demonstrated abilities, not just resumes. Create role-specific assessments and make evidence-backed hiring decisions with GrowthYari.",
     type: "website",
     locale: "en_IN",
   },

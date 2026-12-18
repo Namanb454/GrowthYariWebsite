@@ -22,7 +22,7 @@ function Value({ v, hi }: { v: Cell; hi?: boolean }) {
 
 export function Compare() {
   return (
-    <section className="relative border-t border-line py-28 sm:py-36">
+    <section className="relative border-t border-line py-16 sm:py-24">
       <Container>
         <SectionHead
           label="Compare"

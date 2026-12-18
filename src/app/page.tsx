@@ -1,9 +1,9 @@
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { Problem, RoleMarquee } from "@/components/sections/Problem";
-import { Steps } from "@/components/sections/Steps";
+import { How } from "@/components/sections/How";
 import { Anatomy } from "@/components/sections/Anatomy";
-import { TryInterview } from "@/components/sections/TryInterview";
+import { Session } from "@/components/sections/Session";
 import { Features } from "@/components/sections/Features";
 import { Fairness } from "@/components/sections/Fairness";
 import { Compare } from "@/components/sections/Compare";
@@ -18,9 +18,9 @@ export default function Home() {
         <Hero />
         <RoleMarquee />
         <Problem />
-        <Steps />
+        <How />
         <Anatomy />
-        <TryInterview />
+        <Session />
         <Features />
         <Fairness />
         <Compare />

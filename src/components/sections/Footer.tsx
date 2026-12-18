@@ -4,7 +4,7 @@ import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/primitives";
 
 const columns = [
-  { title: "Product", links: [...nav, { label: "Try an interview", href: tryHref }] },
+  { title: "Product", links: [...nav, { label: "Hear a session", href: tryHref }] },
   {
     title: "Company",
     links: [

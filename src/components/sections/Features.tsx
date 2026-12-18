@@ -13,12 +13,12 @@ const skills: { id: SkillId; label: string; score: number; why: string; color: s
   {
     id: "objection",
     label: "Objection handling",
-    score: 7,
+    score: 86,
     why: "When the customer said the price was too high, she asked what they were comparing it with before offering a discount.",
-    color: "#7ff0c6",
+    color: "#a796ff",
   },
-  { id: "clarity", label: "Clarity", score: 8, why: "Explained the plan in under a minute without jargon.", color: "#9bb5f0" },
-  { id: "listening", label: "Listening", score: 6, why: "Missed the customer's mention of a budget limit.", color: "#ffc857" },
+  { id: "clarity", label: "Clarity", score: 84, why: "Explained the plan in under a minute without jargon.", color: "#7db8f0" },
+  { id: "listening", label: "Listening", score: 72, why: "Missed the customer's mention of a budget limit.", color: "#5fdcb0" },
 ];
 
 const transcript: { who: "agent" | "cand"; t: string; text: string; tags?: SkillId[]; miss?: boolean }[] = [
@@ -60,20 +60,20 @@ function InteractiveScorecard() {
     <div className="flex h-full flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-6">
         <div className="flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center rounded-full bg-white/10 text-[13px] font-medium">S</span>
+          <span className="flex size-9 items-center justify-center rounded-full bg-[#E5F1FD] text-[13px] font-semibold text-[#0B4F8A]">SI</span>
           <div>
             <p className="flex items-center gap-2 text-[14px] font-medium">
-              Sample candidate <SampleTag dark />
+              Sneha Iyer <SampleTag dark />
             </p>
-            <p className="text-[12px] text-white/45">Inside Sales Executive · Hinglish</p>
+            <p className="text-[12px] text-white/45">Inside Sales Executive · Hinglish · 81/100</p>
           </div>
         </div>
-        <span className="rounded-full bg-mint/15 px-3 py-1 text-[12px] text-mint">Above pass mark · Recommended for round 2</span>
+        <span className="rounded-full bg-mint/15 px-3 py-1 text-[12px] text-mint">Above pass mark of 65 · Ready for round 2</span>
       </div>
 
       <div className="grid flex-1 md:grid-cols-[260px_1fr]">
         <div className="space-y-2 border-b border-white/10 p-4 md:border-r md:border-b-0">
-          <p className="label px-1 pb-1 text-white/40">Click any score</p>
+          <p className="label px-1 pb-1 text-white/40">Point at a score</p>
           {skills.map((s) => {
             const on = s.id === sel;
             return (
@@ -81,6 +81,8 @@ function InteractiveScorecard() {
                 key={s.id}
                 type="button"
                 onClick={() => setSel(s.id)}
+                onMouseEnter={() => setSel(s.id)}
+                onFocus={() => setSel(s.id)}
                 aria-pressed={on}
                 className={cn("relative w-full rounded-xl p-3 text-left transition-colors", on ? "bg-white/[0.08]" : "hover:bg-white/[0.04]")}
               >
@@ -89,13 +91,13 @@ function InteractiveScorecard() {
                   <span className="text-[13.5px] text-white/85">{s.label}</span>
                   <span className="font-mono text-xl">
                     {s.score}
-                    <span className="text-[12px] text-white/35">/10</span>
+                    <span className="text-[12px] text-white/35">/100</span>
                   </span>
                 </div>
                 <div className="relative mt-2 flex gap-[3px]">
-                  {Array.from({ length: 10 }).map((_, k) => (
-                    <span key={k} className="h-1 flex-1 rounded-full" style={{ background: k < s.score ? s.color : "rgb(255 255 255 / 0.1)" }} />
-                  ))}
+                  <span className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
+                    <span className="block h-full rounded-full" style={{ width: `${s.score}%`, background: s.color }} />
+                  </span>
                 </div>
                 <AnimatePresence initial={false}>
                   {on && (
@@ -130,7 +132,7 @@ function InteractiveScorecard() {
                 <span className="w-8 shrink-0 pt-0.5 font-mono text-[11px] text-white/35">{l.t}</span>
                 <div className="min-w-0">
                   <span className={cn("label text-[9.5px]!", l.who === "agent" ? "text-white/40" : "text-[#9bb5f0]")}>
-                    {l.who === "agent" ? "AI customer" : "Candidate"}
+                    {l.who === "agent" ? "Yari · AI customer" : "Sneha · applicant"}
                   </span>
                   <p className="text-[14px] leading-relaxed text-white/90">{l.text}</p>
                   {hit && l.miss && (
@@ -192,7 +194,7 @@ function LanguagesTile() {
       </p>
       <h3 className="mt-auto pt-6 text-lg tracking-tight">Built for how India speaks</h3>
       <p className="mt-1 text-[13.5px] leading-relaxed text-white/50">
-        Applicants switch languages mid-sentence. So do your customers. The agent understands mixed-language speech.
+        Applicants switch languages mid-sentence. So do your customers. Yari understands mixed-language speech and replies the same way.
       </p>
     </div>
   );
@@ -234,7 +236,7 @@ function RolePlayTile() {
       </div>
       <h3 className="mt-auto pt-6 text-lg tracking-tight">Role-plays from your business</h3>
       <p className="mt-1 text-[13.5px] leading-relaxed text-white/50">
-        Candidates sell your product, not a made-up one. The agent plays the customers your team faces every day.
+        Applicants sell your product, not a made-up one. Yari plays the customers your team faces every day.
       </p>
     </div>
   );
@@ -309,7 +311,7 @@ function Tile({ children, className, delay = 0 }: { children: React.ReactNode; c
 export function Features() {
   return (
     <section id="scorecard" className="relative scroll-mt-16 px-3 sm:px-5">
-      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[36px] bg-night py-24 text-white sm:rounded-[48px] sm:py-32">
+      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[36px] bg-night py-16 text-white sm:rounded-[48px] sm:py-24">
         {/* notches */}
         <div className="absolute top-0 left-1/2 h-6 w-40 -translate-x-1/2 rounded-b-[20px] bg-paper" />
         <div className="absolute bottom-0 left-1/2 h-6 w-40 -translate-x-1/2 rounded-t-[20px] bg-paper" />

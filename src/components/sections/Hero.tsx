@@ -47,8 +47,8 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.2, ease }}
             className="max-w-xl text-[17px] leading-relaxed text-white/65 sm:text-lg"
           >
-            GrowthYari&apos;s voice AI agent interviews your sales and support applicants in English, Hindi or Hinglish,
-            runs role-plays built from your own scripts, and sends you a scorecard for every candidate.
+            Yari, our voice AI, interviews every sales and support applicant in English, Hindi or Hinglish, runs
+            role-plays built from your own scripts, and gives you a score out of 100 with the proof behind every skill.
           </motion.p>
 
           <motion.div

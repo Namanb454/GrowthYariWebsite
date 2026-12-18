@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { Button, Container, Reveal } from "@/components/ui/primitives";
+import { Container, Label, Reveal } from "@/components/ui/primitives";
 
 /**
  * Exploded isometric view of what goes into one interview.
@@ -22,33 +23,49 @@ const layers = [
     id: "material",
     n: "01",
     title: "Your material",
-    body: "Job description, sales or support scripts, common objections and recordings of your best calls.",
+    who: "You give",
+    body: "Your job description, sales script, the objections your customers raise and a few recordings of your best calls.",
+    out: "Yari learns how your team actually sells.",
     y: 372,
-    side: "left",
-  },
-  {
-    id: "interview",
-    n: "02",
-    title: "Voice interview",
-    body: "Questions about the candidate, then role-plays where the agent plays your customer and follows up on every answer.",
-    y: 252,
-    side: "right",
+    c: "#3E8EDE",
+    bg: "#E5F1FD",
+    fg: "#0B4F8A",
   },
   {
     id: "rubric",
+    n: "02",
+    title: "Interview plan and rubric",
+    who: "You approve",
+    body: "A 15-minute plan with role-plays from your business, the skills that matter, how much each counts, and your pass mark.",
+    out: "Everyone is judged on the same standard.",
+    y: 252,
+    c: "#FFB224",
+    bg: "#FFF4E0",
+    fg: "#8A4B00",
+  },
+  {
+    id: "interview",
     n: "03",
-    title: "Your rubric",
-    body: "The skills you care about, the weight of each one, and your pass mark. You approve it before anything goes live.",
+    title: "Voice interview",
+    who: "Yari runs",
+    body: "Yari talks to each applicant in English, Hindi or Hinglish, plays your customer in the role-plays and follows up on every answer.",
+    out: "No one from your team is on the call.",
     y: 132,
-    side: "left",
+    c: "#6E56CF",
+    bg: "#EEEAFE",
+    fg: "#4A3AA0",
   },
   {
     id: "scorecard",
     n: "04",
     title: "Scorecard",
-    body: "A score per skill with the exact quotes behind it, a result against your pass mark, plus the recording and transcript.",
+    who: "You get",
+    body: "A score out of 100 and a score for every skill, each linked to the exact quote and the moment in the recording, plus a short summary.",
+    out: "You decide in minutes, with the proof in front of you.",
     y: 12,
-    side: "right",
+    c: "#00A676",
+    bg: "#E7F6F0",
+    fg: "#00704F",
   },
 ] as const;
 
@@ -127,19 +144,19 @@ function PlateContent({ id }: { id: LayerId }) {
   );
 }
 
-function Plate({ id, y, n, active, dim }: { id: LayerId; y: number; n: string; active: boolean; dim: boolean }) {
+function Plate({ id, y, n, active, dim, color, tint }: { id: LayerId; y: number; n: string; active: boolean; dim: boolean; color: string; tint: string }) {
   return (
     <motion.g
-      animate={{ y: active ? y - 14 : y, opacity: dim ? 0.35 : 1 }}
+      animate={{ y: active ? y - 16 : y, opacity: dim ? 0.3 : 1 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className={cn("transition-colors duration-300", active ? "text-green" : "text-ink")}
+      style={{ color: active ? color : "#111114", transition: "color .3s" }}
     >
       {/* side faces */}
-      <polygon points={`${CX - W},${H / 2} ${CX},${H} ${CX},${H + T} ${CX - W},${H / 2 + T}`} fill="#ecebe5" stroke="currentColor" strokeWidth="1" />
-      <polygon points={`${CX},${H} ${CX + W},${H / 2} ${CX + W},${H / 2 + T} ${CX},${H + T}`} fill="#e1dfd7" stroke="currentColor" strokeWidth="1" />
+      <polygon points={`${CX - W},${H / 2} ${CX},${H} ${CX},${H + T} ${CX - W},${H / 2 + T}`} fill="#efeff2" stroke="currentColor" strokeWidth="1" />
+      <polygon points={`${CX},${H} ${CX + W},${H / 2} ${CX + W},${H / 2 + T} ${CX},${H + T}`} fill="#e4e4e9" stroke="currentColor" strokeWidth="1" />
       {/* top face + content, drawn flat then projected */}
       <g transform={ISO}>
-        <rect x="0" y="0" width={S} height={S} rx="10" fill="white" stroke="currentColor" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+        <rect x="0" y="0" width={S} height={S} rx="10" fill={active ? tint : "white"} stroke="currentColor" strokeWidth="1.2" vectorEffect="non-scaling-stroke" style={{ transition: "fill .3s" }} />
         <rect x="8" y="8" width={S - 16} height={S - 16} rx="6" fill="none" stroke="currentColor" strokeDasharray="3 4" opacity="0.35" vectorEffect="non-scaling-stroke" />
         <g strokeWidth="1" style={{ vectorEffect: "non-scaling-stroke" }}>
           <PlateContent id={id} />
@@ -153,75 +170,93 @@ function Plate({ id, y, n, active, dim }: { id: LayerId; y: number; n: string; a
   );
 }
 
+const CYCLE = 3200;
+
 export function Anatomy() {
   const [hover, setHover] = useState<LayerId | null>(null);
-  const left = layers.filter((l) => l.side === "left");
-  const right = layers.filter((l) => l.side === "right");
+  const [auto, setAuto] = useState<LayerId>("material");
+  const reduce = useReducedMotion();
+  const active = hover ?? auto;
 
-  const Item = ({ l }: { l: (typeof layers)[number] }) => (
-    <button
-      type="button"
-      onMouseEnter={() => setHover(l.id)}
-      onMouseLeave={() => setHover(null)}
-      onFocus={() => setHover(l.id)}
-      onBlur={() => setHover(null)}
-      className={cn(
-        "block w-full text-left transition-opacity duration-300",
-        hover && hover !== l.id ? "opacity-40" : "opacity-100",
-      )}
-    >
-      <span className="font-mono text-[12px] text-ink/35">{l.n}</span>
-      <p className="mt-1 text-[17px] leading-relaxed">
-        <span className={cn("font-medium transition-colors", hover === l.id ? "text-green" : "text-ink")}>{l.title}</span>
-        <span className="text-muted"> — {l.body}</span>
-      </p>
-    </button>
-  );
+  useEffect(() => {
+    if (hover || reduce) return;
+    const t = setTimeout(() => {
+      const i = layers.findIndex((l) => l.id === auto);
+      setAuto(layers[(i + 1) % layers.length]!.id);
+    }, CYCLE);
+    return () => clearTimeout(t);
+  }, [auto, hover, reduce]);
 
   return (
-    <section className="relative overflow-hidden border-y border-line bg-white py-28 sm:py-36">
+    <section className="relative overflow-hidden border-y border-line bg-white py-16 sm:py-20">
       <div className="pointer-events-none absolute inset-0 grid-lines opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
       <Container className="relative">
-        <Reveal className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div>
-            <span className="inline-flex rounded-full border border-line px-3 py-1 text-[12px] text-ink/70">Interview anatomy</span>
-            <h2 className="mt-5 max-w-3xl font-serif text-[2.6rem] leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl">
-              What goes into every interview, layer by layer.
-            </h2>
-            <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted">
-              You set the standard once. The voice agent interviews every applicant against it, and you get a scorecard you
-              can check line by line.
-            </p>
-          </div>
-          <Button href="#how" variant="dark" arrow>
-            Explore the process
-          </Button>
+        <Reveal className="max-w-3xl">
+          <Label>Interview anatomy</Label>
+          <h2 className="mt-5 text-[2.35rem] leading-[1.02] text-balance text-ink sm:text-5xl lg:text-[3.4rem]">
+            Four layers make every interview. <span className="serif">You control two of them.</span>
+          </h2>
+          <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted">
+            You give us your material and approve the standard. Yari runs the interview on that standard and builds the scorecard. Point at a layer to
+            see what goes into it.
+          </p>
         </Reveal>
 
-        <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1fr_1.35fr_1fr]">
-          <div className="order-2 space-y-12 lg:order-1 lg:pt-40">
-            {[...left].reverse().map((l) => (
-              <Reveal key={l.id}>
-                <Item l={l} />
-              </Reveal>
-            ))}
-          </div>
+        <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
+          <ol className="order-2 space-y-2.5 lg:order-1">
+            {layers.map((l) => {
+              const on = active === l.id;
+              return (
+                <li key={l.id}>
+                  <button
+                    type="button"
+                    onMouseEnter={() => setHover(l.id)}
+                    onMouseLeave={() => setHover(null)}
+                    onFocus={() => setHover(l.id)}
+                    onBlur={() => setHover(null)}
+                    className={cn("block w-full rounded-2xl border p-4 text-left transition-all duration-300 sm:p-5", on ? "shadow-soft" : "border-transparent opacity-60")}
+                    style={{ background: on ? l.bg : "transparent", borderColor: on ? `${l.c}55` : "transparent" }}
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="grid size-8 shrink-0 place-items-center rounded-full font-mono text-[12px] font-medium" style={{ background: on ? "#fff" : l.bg, color: l.fg }}>
+                        {l.n}
+                      </span>
+                      <span className="text-[17px] font-medium text-ink">{l.title}</span>
+                      <span className="ml-auto rounded-full bg-white px-2.5 py-0.5 text-[11.5px] font-medium" style={{ color: l.fg }}>
+                        {l.who}
+                      </span>
+                    </span>
+                    <AnimatePresence initial={false}>
+                      {on && (
+                        <motion.span
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                          className="block overflow-hidden"
+                        >
+                          <span className="block pt-3 pl-11 text-[15px] leading-relaxed text-ink/75">{l.body}</span>
+                          <span className="mt-2 flex items-center gap-2 pl-11 text-[13.5px] font-medium" style={{ color: l.fg }}>
+                            <ArrowRight className="size-3.5" /> {l.out}
+                          </span>
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
 
           <Reveal className="order-1 lg:order-2">
-            <svg viewBox="0 0 540 620" className="mx-auto w-full max-w-[520px]" role="img" aria-label="Exploded diagram of an interview: your material, voice interview, rubric and scorecard">
-              {[...layers].map((l) => (
-                <Plate key={l.id} id={l.id} y={l.y} n={l.n} active={hover === l.id} dim={!!hover && hover !== l.id} />
+            <svg viewBox="0 0 540 620" className="mx-auto w-full max-w-[480px]" role="img" aria-label="Exploded diagram of an interview: your material, the plan and rubric, the voice interview and the scorecard">
+              {layers.map((l) => (
+                <g key={l.id} onMouseEnter={() => setHover(l.id)} onMouseLeave={() => setHover(null)} className="cursor-default">
+                  <Plate id={l.id} y={l.y} n={l.n} active={active === l.id} dim={active !== l.id} color={l.c} tint={l.bg} />
+                </g>
               ))}
             </svg>
           </Reveal>
-
-          <div className="order-3 space-y-12 lg:pb-24">
-            {[...right].reverse().map((l) => (
-              <Reveal key={l.id}>
-                <Item l={l} />
-              </Reveal>
-            ))}
-          </div>
         </div>
       </Container>
     </section>

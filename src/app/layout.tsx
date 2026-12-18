@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
@@ -13,6 +14,9 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
+  twitter: { card: "summary_large_image" },
   title: "GrowthYari: Voice AI Interviews for Sales Hiring",
   description:
     "Screen sales and support applicants with a voice AI interviewer. Role-plays from your scripts, scorecards for every candidate.",

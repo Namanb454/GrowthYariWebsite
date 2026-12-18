@@ -29,10 +29,11 @@ export const nav = [
 
 export const tryHref = "/#try";
 
-export const demoHref = `mailto:${site.contactEmail}?subject=${encodeURIComponent("GrowthYari demo")}&body=${encodeURIComponent(
-  "Hi, I'd like a demo of GrowthYari for hiring [role].",
-)}`;
+/** The demo request form. Swap for a calendar link later if needed. */
+export const demoHref = "/book-demo";
 
 export const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
   "Hi, I'd like to know more about GrowthYari for hiring [role].",
 )}`;
+
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://growthyari.com").replace(/\/$/, "");

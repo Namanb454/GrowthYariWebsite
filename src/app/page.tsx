@@ -10,7 +10,7 @@ import { Fairness } from "@/components/sections/Fairness";
 import { Compare } from "@/components/sections/Compare";
 import { Faq, FinalCta, WhoFor } from "@/components/sections/Closing";
 import { ForCandidates } from "@/components/sections/Candidates";
-import { Footer, WhatsAppButton } from "@/components/sections/Footer";
+import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
   return (
@@ -34,7 +34,6 @@ export default function Home() {
         <FinalCta />
       </main>
       <Footer />
-      <WhatsAppButton />
     </>
   );
 }

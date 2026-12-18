@@ -8,8 +8,6 @@ export const site = {
   setupDays: 2, // [confirm "ready within 2 working days"]
   languages: ["English", "Hindi", "Hinglish"], // [confirm; add regional languages when ready]
   demoMinutes: 20,
-  whatsappNumber: "919999999999", // [replace with real business number, digits only]
-  whatsappHours: "Mon–Sat, 10am–7pm IST", // [confirm business hours]
   contactEmail: "hello@growthyari.com", // [confirm]
   privacyEmail: "privacy@growthyari.com", // [confirm]
 };
@@ -18,13 +16,53 @@ export const site = {
 export const appUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "https://app.growthyari.com").replace(/\/$/, "");
 export const loginHref = `${appUrl}/login`;
 
-// The site is one page for now, so the nav jumps to its sections.
-export const nav = [
-  { label: "How it works", href: "/#how" },
-  { label: "Product", href: "/#scorecard" },
-  { label: "Who it's for", href: "/#who-for" },
-  { label: "Fairness & Privacy", href: "/#fairness" },
-  { label: "FAQ", href: "/#faq" },
+/** Top-bar copy shown above the navigation on every page. */
+export const announcement = "A better way to hire. Discover evidence-based hiring.";
+
+/** Main navigation. Footer columns use the same groups. */
+export type NavGroup = { label: string; heading?: string; href?: string; links: { label: string; href: string }[] };
+export const navGroups: NavGroup[] = [
+  {
+    label: "Product",
+    heading: "Everything you need to hire on evidence.",
+    href: "/product",
+    links: [
+      { label: "Product Overview", href: "/product" },
+      { label: "Hiring Thesis", href: "/product/hiring-thesis" },
+      { label: "Custom Assessments", href: "/product/assessments" },
+      { label: "Evidence & Evaluations", href: "/product/evidence" },
+    ],
+  },
+  {
+    label: "Solutions",
+    heading: "Hiring built around your business.",
+    href: "/solutions",
+    links: [
+      { label: "Solutions Overview", href: "/solutions" },
+      { label: "D2C Businesses", href: "/solutions/d2c" },
+      { label: "Inside Sales", href: "/solutions/inside-sales" },
+      { label: "Customer Support", href: "/solutions/customer-support" },
+      { label: "BPO & Contact Centres", href: "/solutions/bpo" },
+      { label: "Business Development", href: "/solutions/business-development" },
+    ],
+  },
+  {
+    label: "Resources",
+    links: [
+      { label: "How It Works", href: "/how-it-works" },
+      { label: "Frequently Asked Questions", href: "/#faq" },
+      { label: "Pricing", href: "/pricing" },
+    ],
+  },
+  {
+    label: "Company",
+    links: [
+      { label: "About Us", href: "/about" },
+      { label: "Contact Us", href: "/contact" },
+      { label: "Book a Demo", href: "/book-demo" },
+      { label: "Privacy Policy", href: "/privacy" },
+    ],
+  },
 ];
 
 export const tryHref = "/#try";
@@ -32,8 +70,5 @@ export const tryHref = "/#try";
 /** The demo request form. Swap for a calendar link later if needed. */
 export const demoHref = "/book-demo";
 
-export const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
-  "Hi, I'd like to know more about GrowthYari for hiring [role].",
-)}`;
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://growthyari.com").replace(/\/$/, "");

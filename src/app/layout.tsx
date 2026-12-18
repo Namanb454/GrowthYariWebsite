@@ -17,9 +17,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
   twitter: { card: "summary_large_image" },
-  title: "GrowthYari: Hired on evidence. Evidence-based hiring platform",
+  title: "GrowthYari — Evidence-Based Hiring Platform",
   description:
-    "Evidence first. Resume optional. Role-specific assessments, practical tasks and evidence-backed evaluations for sales and support hiring in India.",
+    "Hire based on demonstrated abilities, not just resumes. Create role-specific assessments and make evidence-backed hiring decisions with GrowthYari.",
   keywords: [
     "AI interview for sales hiring",
     "voice AI interview India",
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
     "Hinglish AI interviewer",
   ],
   openGraph: {
-    title: "GrowthYari: Hired on evidence. Evidence-based hiring platform",
+    title: "GrowthYari — Evidence-Based Hiring Platform",
     description:
-      "Evidence first. Resume optional. Role-specific assessments, practical tasks and evidence-backed evaluations for sales and support hiring in India.",
+      "Hire based on demonstrated abilities, not just resumes. Create role-specific assessments and make evidence-backed hiring decisions with GrowthYari.",
     type: "website",
     locale: "en_IN",
   },

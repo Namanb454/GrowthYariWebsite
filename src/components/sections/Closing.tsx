@@ -5,31 +5,31 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { demoHref, site } from "@/lib/site";
+import { demoHref } from "@/lib/site";
 import { Aurora, Button, Container, Corners, Reveal, SectionHead, Waveform } from "@/components/ui/primitives";
 
 /* ---------------- Who it's for ---------------- */
 
 const audiences = [
   {
-    title: "BPOs and contact centres",
-    body: "You open batches of 50 or 100 seats and need agents who stay calm on a difficult call.",
-    example: "A customer calls for the third time about a failed refund and wants a manager.",
+    title: "D2C businesses",
+    body: "Understand how applicants discover customer needs, explain products, handle concerns and communicate value.",
+    example: "A shopper asks whether the serum is safe for sensitive skin.",
   },
   {
-    title: "Inside sales and telesales",
-    body: "The agent plays a prospect who is busy, sceptical or already using a competitor.",
+    title: "Inside sales and business development",
+    body: "Evaluate sales conversations, persuasion, discovery, objection handling and follow-up communication.",
     example: "A clinic owner says “Send me an email” thirty seconds into the call.",
   },
   {
     title: "Customer support teams",
-    body: "Edtech, fintech, banking and D2C. Tests patience, clear explanations and when to escalate.",
+    body: "Assess empathy, communication, problem-solving and customer handling.",
     example: "A parent is upset that a course subscription renewed without a reminder.",
   },
   {
-    title: "Staffing agencies",
-    body: "One hiring profile per client. Share scorecards with clients as proof of quality.",
-    example: "Screen applicants for every client from one account.",
+    title: "BPOs and contact centres",
+    body: "Evaluate conversation skills, situational judgement and readiness for customer interactions.",
+    example: "A customer calls for the third time about a failed refund and wants a manager.",
   },
 ];
 
@@ -38,11 +38,11 @@ export function WhoFor() {
     <section id="who-for" className="relative scroll-mt-16 border-t border-line py-16 sm:py-24">
       <Container>
         <SectionHead
-          label="Who it's for"
+          label="Solutions"
           index="07"
           title={
             <>
-              Built for teams that hire <span className="serif text-green">for the phone</span> every month.
+              Built for roles where <span className="serif text-green">abilities make the difference.</span>
             </>
           }
         />
@@ -71,21 +71,44 @@ export function WhoFor() {
 
 const faqs = [
   [
-    "How long does the interview take for an applicant?",
-    `About ${site.interviewMinutes} minutes. Applicants can take it any time, on a phone or laptop, without installing anything.`,
-  ],
-  ["Which languages does Yari speak?", "English, Hindi and Hinglish, including applicants who switch between them mid-sentence. Regional languages are coming."],
-  [
-    "Do we need to train the AI on our data?",
-    `No. You share your job description, scripts and common objections, and we build your interview and rubric from them. There's no long training process. Most roles are ready within ${site.setupDays} working days.`,
+    "What is GrowthYari?",
+    "GrowthYari is an AI-powered, evidence-based hiring platform that helps employers evaluate applicants through role-specific assessments, practical tasks and demonstrated competencies.",
   ],
   [
-    "Can we change the questions and scoring?",
-    "Yes. You approve the rubric, set the weight for each skill and choose the pass mark. You can update them whenever the role changes.",
+    "How is GrowthYari different from traditional hiring platforms?",
+    "Traditional platforms mainly help employers discover applicants and review resumes. GrowthYari focuses on evaluating what applicants can actually do, through structured assessments and supporting evidence.",
   ],
   [
-    "How do we know the scores are right?",
-    "Every score comes with the quotes from the conversation that produced it, plus the full recording. Your recruiters can check any score against the recording and overrule it, so you can judge the match yourself.",
+    "What is a Hiring Thesis?",
+    "A Hiring Thesis is a structured framework that defines the essential, preferred and trainable competencies for a role. It guides assessment creation and applicant evaluation.",
+  ],
+  [
+    "Can I create my own assessments?",
+    "Yes. You can create and customise assessments for your hiring requirements, either by hand or with AI assistance.",
+  ],
+  [
+    "Can I invite my existing applicants?",
+    "Yes. You can invite your own applicants to complete assessments through GrowthYari.",
+  ],
+  [
+    "What information do I receive after an assessment?",
+    "Competency-level evaluations, supporting quotes, the reasoning behind each evaluation, transcripts and the relevant recordings.",
+  ],
+  [
+    "Does GrowthYari automatically shortlist or reject applicants?",
+    "No. GrowthYari provides structured evaluations and supporting evidence. You keep control of shortlisting and the final hiring decision.",
+  ],
+  [
+    "Do I need to stop using resumes?",
+    "No. Resumes can stay part of your hiring process. GrowthYari helps you go beyond them by adding evidence of demonstrated abilities.",
+  ],
+  [
+    "Which industries does GrowthYari support?",
+    "The initial focus is customer-facing roles, particularly D2C inside sales. The assessments cover the competencies relevant to sales, customer support and other communication-driven roles.",
+  ],
+  [
+    "How can I get started?",
+    "Start hiring directly through GrowthYari, or book a demo with our team to see how the platform fits your requirements.",
   ],
 ];
 
@@ -147,17 +170,17 @@ export function FinalCta() {
         <Aurora />
         <Reveal className="relative mx-auto max-w-4xl">
           <Waveform bars={44} color="bg-white/70" className="mx-auto h-10 justify-center" />
-          <h2 className="mt-10 text-[2.6rem] leading-[1] tracking-[-0.045em] sm:text-7xl">
-            Stop screening by phone.
-            <br />
-            <span className="serif text-mint">Start reading scorecards.</span>
+          <p className="label mt-10 text-white/50">Opportunity should follow ability.</p>
+          <h2 className="mt-5 text-[2.6rem] leading-[1] tracking-[-0.045em] sm:text-7xl">
+            Your next great hire is <span className="serif text-mint">more than a resume.</span>
           </h2>
+          <p className="mt-6 text-[17px] text-white/60">Define what matters. Discover demonstrated abilities. Make hiring decisions backed by evidence. Start building your team on what people can actually do.</p>
           <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
             <Button href={demoHref} variant="light" size="lg">
-              Book a {site.demoMinutes}-minute demo
+              Start Hiring
             </Button>
-            <Button href="#try" variant="link-dark" arrow>
-              Hear a sample session
+            <Button href={demoHref} variant="link-dark" arrow>
+              Book a Demo
             </Button>
           </div>
         </Reveal>

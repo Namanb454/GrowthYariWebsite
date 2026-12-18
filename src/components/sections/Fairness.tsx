@@ -3,10 +3,10 @@ import { cn } from "@/lib/cn";
 import { Container, Reveal, SectionHead } from "@/components/ui/primitives";
 
 const points = [
-  { icon: ListChecks, title: "Same interview, same rubric", body: "Every applicant answers the same set of questions and is scored on the same skills." },
-  { icon: Eye, title: "Criteria shown upfront", body: "Applicants see what they will be judged on before they start." },
-  { icon: MessageSquareText, title: "Feedback for everyone", body: "Every applicant gets feedback on their performance afterwards. No one is left waiting." },
-  { icon: UserCheck, title: "Skills, not background", body: "Scores are based on skills you define — not on accent, college or past hiring patterns." },
+  { icon: ListChecks, title: "You define the requirements.", body: "Set the competencies, weights and pass mark for every role." },
+  { icon: Eye, title: "You review the evidence.", body: "Read the quotes, transcripts and recordings behind every evaluation." },
+  { icon: MessageSquareText, title: "You shortlist the applicants.", body: "Choose who moves to the next stage, from one list." },
+  { icon: UserCheck, title: "You make the hiring decision.", body: "GrowthYari supports the decision. It never makes it for you." },
 ];
 
 export function Fairness() {
@@ -14,13 +14,14 @@ export function Fairness() {
     <section id="fairness" className="relative scroll-mt-16 py-16 sm:py-24">
       <Container>
         <SectionHead
-          label="Fair to every applicant"
+          label="Human-led hiring"
           index="05"
           title={
             <>
-              The same interview and the same rubric <span className="serif text-green">for everyone.</span>
+              AI evaluates. <span className="serif text-green">You decide.</span>
             </>
           }
+          lead="We believe artificial intelligence should help employers make better-informed decisions, not make those decisions for them. GrowthYari helps you organise applicant evidence, understand demonstrated competencies and see how they match your requirements. But the final decision always belongs to you."
         />
 
         <div className="mt-16 grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">

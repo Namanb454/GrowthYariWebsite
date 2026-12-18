@@ -325,10 +325,10 @@ export function Features() {
                 Evidence-backed evaluations
               </Label>
               <h2 className="mt-5 text-[2.35rem] leading-[1.02] text-balance sm:text-5xl lg:text-[3.6rem]">
-                Don&apos;t just see the evaluation. <span className="serif text-mint">See the evidence</span> behind it.
+                Don&apos;t just see how an applicant performed. <span className="serif text-mint">Understand why.</span>
               </h2>
               <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-white/55">
-                GrowthYari helps you understand not only how an applicant performed, but also why they received a particular evaluation: competency-level scores, supporting quotes, recordings and transcripts, and the reasoning behind each one. Move beyond a single score. Understand the person behind the performance.
+                A single score cannot tell you everything about an applicant. GrowthYari provides competency-level evaluations supported by actual assessment evidence, helping you understand the reasoning behind each one.
               </p>
             </div>
           </Reveal>

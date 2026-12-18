@@ -148,10 +148,10 @@ export function Problem() {
           index="01"
           title={
             <>
-              A resume tells a story. <span className="serif text-green">Evidence</span> tells you more.
+              A resume tells you what someone claims. <span className="serif text-green">Not what they can do.</span>
             </>
           }
-          lead="Hiring decisions often begin with qualifications, keywords and self-reported skills. But none of these necessarily tells you how someone will perform in the role. GrowthYari helps you look beyond the resume and see applicants demonstrate the abilities that actually matter to your business."
+          lead="Hiring shouldn't be a guessing game. Resumes highlight qualifications, experience and skills, but they rarely show how someone communicates, handles challenges, thinks critically or performs in real workplace situations. Employers deserve more than claims. They deserve evidence."
         />
 
         <div className="relative mt-12 grid border-t border-l border-line md:grid-cols-3">

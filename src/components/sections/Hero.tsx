@@ -44,7 +44,7 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.2, ease }}
             className="max-w-xl text-[17px] leading-relaxed text-white/65 sm:text-lg"
           >
-            Discover real talent through role-specific assessments, practical tasks and evidence-backed evaluations. Make hiring decisions based on demonstrated abilities, not assumptions.
+            Discover real talent through employer-designed assessments, practical tasks and evidence-backed evaluations. Make hiring decisions based on demonstrated abilities, not assumptions.
           </motion.p>
 
           <motion.div

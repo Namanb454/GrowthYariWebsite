@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Building2, Sparkles, UserRound } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { tone, Evidence, FilesCard, InterviewView, PlanCard, RubricCard, ScoreHeader, SkillList } from "@/components/product/Dashboard";
+import { tone, ApplicantsView, Evidence, FilesCard, InviteView, PlanCard, RubricCard, ScoreHeader, SkillList } from "@/components/product/Dashboard";
 import { Container, SectionHead } from "@/components/ui/primitives";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -13,8 +13,8 @@ type Who = "you" | "applicants" | "us";
 
 const steps: { title: string; body: string; tag: string; who: Who; panel: React.ReactNode }[] = [
   {
-    title: "Define what matters.",
-    body: "Create your Hiring Thesis: the competencies, skills and expectations that matter for this role. Yari helps you draft the requirements from your job description and scripts. You stay in control of every line.",
+    title: "Define your hiring requirements.",
+    body: "Create your Hiring Thesis and identify the competencies that matter most to your business. Yari helps you draft them from your job description and scripts, and you stay in control.",
     tag: "You, once per role",
     who: "you",
     panel: (
@@ -25,25 +25,32 @@ const steps: { title: string; body: string; tag: string; who: Who; panel: React.
     ),
   },
   {
-    title: "Build your assessment.",
-    body: "Yari turns your requirements into role-specific assessments that mirror real workplace challenges: a 15-minute plan with role-plays from your own business. You review, customise and approve it before any applicant sees it.",
+    title: "Create your assessment.",
+    body: "Generate an assessment with AI assistance or customise it yourself. Every activity is aligned with your role requirements, and nothing goes live until you approve it.",
     tag: "You approve, Yari builds",
     who: "us",
     panel: <PlanCard />,
   },
   {
-    title: "Let applicants show what they can do.",
-    body: "Send one link on WhatsApp, email or SMS. Applicants complete practical tasks and a customer role-play on any phone or laptop, in English, Hindi or Hinglish, whenever it suits them.",
+    title: "Invite your applicants.",
+    body: "Share one invitation on WhatsApp, email or SMS. Applicants demonstrate their abilities on any phone or laptop, in English, Hindi or Hinglish, whenever it suits them.",
     tag: "Applicants, on their own time",
     who: "applicants",
-    panel: <InterviewView compact />,
+    panel: <InviteView />,
   },
   {
     title: "Review the evidence.",
-    body: "Each applicant gets a score out of 100, with the quotes, transcript and recording behind every skill. Shortlist, reject or share a scorecard from one list, and call only the people worth a second round.",
+    body: "Explore competency evaluations, applicant responses, recordings, transcripts and supporting quotes in one place. Each skill links to the moment behind it.",
+    tag: "GrowthYari, not your team",
+    who: "us",
+    panel: <ScorePanel />,
+  },
+  {
+    title: "Shortlist with confidence.",
+    body: "Compare demonstrated abilities against your hiring requirements and decide who moves forward. Shortlist, reject or share a scorecard from one list.",
     tag: "You decide",
     who: "you",
-    panel: <ScorePanel />,
+    panel: <ApplicantsView rows={5} />,
   },
 ];
 
@@ -65,7 +72,7 @@ function ScorePanel() {
 }
 
 /** Each step takes one of the dashboard accents: its picture sits on that tint. */
-const tints = [tone.blue, tone.violet, tone.amber, tone.green];
+const tints = [tone.blue, tone.violet, tone.blue, tone.amber, tone.green];
 
 const tagStyle: Record<Who, { cls: string; icon: typeof UserRound }> = {
   you: { cls: "bg-ink text-white", icon: Building2 },
@@ -100,10 +107,10 @@ export function How() {
             index="02"
             title={
               <>
-                Four steps. You set the standard and <span className="serif">make the decision.</span>
+                A smarter hiring process, <span className="serif">from start to finish.</span>
               </>
             }
-            lead="Everything you need to evaluate applicants against what your business actually needs. You set the standard and make the decision. GrowthYari does the rest."
+            lead="One structured process, from defining talent to discovering it. You set the standard and make the decision. GrowthYari does the rest."
           />
         </div>
 

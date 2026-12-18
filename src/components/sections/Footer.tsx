@@ -26,7 +26,7 @@ export function Footer() {
             <Logo />
             <p className="serif mt-6 text-2xl text-ink">Hired on evidence.</p>
             <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-muted">
-              Building a future where demonstrated abilities create meaningful opportunities.
+              An evidence-based hiring platform built to help employers discover demonstrated talent and make informed hiring decisions.
             </p>
             <p className="label mt-8 text-muted">Consent before every recording · Data used only for hiring</p>
           </div>

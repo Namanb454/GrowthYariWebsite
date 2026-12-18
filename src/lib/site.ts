@@ -35,3 +35,5 @@ export const demoHref = "/book-demo";
 export const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
   "Hi, I'd like to know more about GrowthYari for hiring [role].",
 )}`;
+
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://growthyari.com").replace(/\/$/, "");

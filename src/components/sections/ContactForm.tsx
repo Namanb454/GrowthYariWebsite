@@ -11,7 +11,7 @@ import { useReady } from "@/lib/use-ready";
 
 const topics = ["Product Enquiry", "Pricing Enquiry", "Business Partnership", "Technical Support", "Other"];
 
-/** Contact form. Messages are saved to the Google Sheet (see lib/demo-request.ts). */
+/** Contact form. Messages are saved as enquiries in the admin dashboard (see lib/demo-request.ts). */
 export function ContactForm() {
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);

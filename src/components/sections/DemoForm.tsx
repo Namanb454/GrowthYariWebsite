@@ -12,7 +12,7 @@ import { useReady } from "@/lib/use-ready";
 const companySizes = ["1–10 employees", "11–50 employees", "51–200 employees", "201–500 employees", "500+ employees"];
 const volumes = ["Under 25", "25–100", "101–500", "500+", "Not sure yet"];
 
-/** Demo request form. Requests are saved to the Google Sheet (see lib/demo-request.ts). */
+/** Demo request form. Requests are saved as enquiries in the admin dashboard (see lib/demo-request.ts). */
 export function DemoForm() {
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);

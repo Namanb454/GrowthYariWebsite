@@ -1,4 +1,4 @@
-/** The website's forms and the fields each one sends. Keys match the columns in apps-script/website-forms.gs. */
+/** The website's forms and the fields each one sends. The API's POST /enquiries takes the same ones. */
 export const FORMS = {
   demo: {
     label: "Demo request",
@@ -22,6 +22,7 @@ export const isFormName = (name: string): name is FormName => Object.hasOwn(FORM
  */
 export const TRAP_FIELD = "hp_check";
 
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const LONG = 5000;
 const SHORT = 200;
@@ -46,5 +47,8 @@ export function checkForm(form: FormName, body: unknown): Checked {
   }
   if (!EMAIL.test(values.email!)) return { ok: false, error: "Please enter a valid email address." };
 
-  return { ok: true, spam: false, values: { ...values, page: read("page").slice(0, SHORT), id: read("id").slice(0, 100) } };
+  const submissionId = read("submissionId");
+  if (!UUID.test(submissionId)) return { ok: false, error: "This request isn't valid." };
+
+  return { ok: true, spam: false, values: { ...values, page: read("page").slice(0, SHORT), submissionId } };
 }

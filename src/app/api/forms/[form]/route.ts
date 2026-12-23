@@ -1,14 +1,18 @@
 import { FORMS, checkForm, isFormName } from "@/lib/forms";
+import { createLimit } from "@/lib/limit";
 
-/** Apps Script usually answers in 1–3 seconds. */
-const SCRIPT_TIMEOUT_MS = 20_000;
+const API_URL = (process.env.API_URL || "https://api.growthyari.com").replace(/\/$/, "");
+const API_TIMEOUT_MS = 20_000;
 const MAX_BODY = 20_000;
+
+/** Each visitor: 10 tries in 10 minutes. Kept per server instance, so it slows bots down rather than stopping them. */
+const allowed = createLimit(10, 10 * 60_000);
 
 export const maxDuration = 30;
 
 const fail = (status: number, error: string) => Response.json({ ok: false, error }, { status });
 
-/** Checks a website form and saves it to the Google Sheet through apps-script/website-forms.gs. */
+/** Checks a website form and saves it through the GrowthYari API, where admins see it and get an email. */
 export async function POST(req: Request, { params }: { params: Promise<{ form: string }> }) {
   const { form } = await params;
   if (!isFormName(form)) return fail(404, "Unknown form.");
@@ -16,6 +20,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ form: s
   // Browsers always send Origin with a POST, so another site's page can't post here.
   const origin = req.headers.get("origin");
   if (!origin || !URL.canParse(origin) || new URL(origin).host !== req.headers.get("host")) return fail(403, "This request isn't allowed.");
+  if (!allowed(req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown")) return fail(429, "Too many tries. Please wait a few minutes.");
 
   const text = await req.text();
   if (text.length > MAX_BODY) return fail(413, "That message is too long.");
@@ -31,28 +36,18 @@ export async function POST(req: Request, { params }: { params: Promise<{ form: s
   // A bot filled the hidden field: answer as normal and save nothing.
   if (checked.spam) return Response.json({ ok: true });
 
-  const url = process.env.FORMS_SCRIPT_URL;
-  const secret = process.env.FORMS_SECRET;
-  if (!url || !secret) {
-    console.error("FORMS_SCRIPT_URL or FORMS_SECRET is not set, so the form was not saved.");
-    return fail(503, "The form isn't available right now.");
-  }
-
   try {
-    const res = await fetch(url, {
+    const res = await fetch(`${API_URL}/enquiries`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...checked.values, form, secret }),
+      body: JSON.stringify({ ...checked.values, form }),
       cache: "no-store",
-      signal: AbortSignal.timeout(SCRIPT_TIMEOUT_MS),
+      signal: AbortSignal.timeout(API_TIMEOUT_MS),
     });
-    // The script always answers 200 with { ok }; Google's own error pages are HTML and fail to parse.
-    const answer = (await res.json()) as { ok?: boolean; error?: string };
-    if (answer.ok === true) return Response.json({ ok: true });
-    console.error(`${FORMS[form].label}: the sheet script refused it (${answer.error ?? res.status}).`);
+    if (res.status === 201) return Response.json({ ok: true });
+    console.error(`${FORMS[form].label}: the API refused it (${res.status}).`);
   } catch (err) {
-    // The name only: the message could hold the script URL.
-    console.error(`${FORMS[form].label}: the sheet script did not answer (${err instanceof Error ? err.name : "unknown"}).`);
+    console.error(`${FORMS[form].label}: the API did not answer (${err instanceof Error ? err.name : "unknown"}).`);
   }
   return fail(502, "We couldn't save your message.");
 }

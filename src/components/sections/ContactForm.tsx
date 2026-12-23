@@ -4,15 +4,19 @@ import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { FormField, clearInvalid, fieldClass, formErrorText, invalidMessage } from "@/components/ui/form";
+import { FormField, TrapField, clearInvalid, fieldClass, formErrorText, invalidMessage } from "@/components/ui/form";
 import { cn } from "@/lib/cn";
+import { sendContactMessage } from "@/lib/demo-request";
+import { useReady } from "@/lib/use-ready";
 
 const topics = ["Product Enquiry", "Pricing Enquiry", "Business Partnership", "Technical Support", "Other"];
 
-/** Contact form. UI only for now: on submit it shows a confirmation and sends nothing. */
+/** Contact form. Messages are saved to the Google Sheet (see lib/demo-request.ts). */
 export function ContactForm() {
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [sending, setSending] = useState(false);
+  const ready = useReady();
 
   return (
     <div className="rounded-[26px] border border-line bg-white p-1.5 sm:p-2">
@@ -30,20 +34,26 @@ export function ContactForm() {
           ) : (
             <motion.form
               key="form"
+              // Without JavaScript the browser would put the answers in the page address; "post" keeps them out.
+              method="post"
               exit={{ opacity: 0, y: -10 }}
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
                 setFailed(false);
+                setSending(true);
                 try {
-                  // Hook point: send the request here. Nothing is sent yet, so this cannot fail today.
+                  await sendContactMessage(e.currentTarget);
                   setSent(true);
                 } catch {
                   setFailed(true);
+                } finally {
+                  setSending(false);
                 }
               }}
               className="space-y-5"
             >
               <h2 className="text-2xl tracking-tight">Get in touch.</h2>
+              <TrapField />
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormField label="Full Name">
@@ -52,7 +62,7 @@ export function ContactForm() {
                 <FormField label="Work Email">
                   <input required onInvalid={invalidMessage} onInput={clearInvalid} type="email" name="email" autoComplete="email" className={fieldClass} />
                 </FormField>
-                <FormField label="Company Name">
+                <FormField label="Company Name" optional>
                   <input name="company" autoComplete="organization" className={fieldClass} />
                 </FormField>
                 <FormField label="Phone Number" optional>
@@ -82,9 +92,11 @@ export function ContactForm() {
               )}
               <button
                 type="submit"
-                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.15)] transition-colors hover:bg-ink-2"
+                disabled={!ready || sending}
+                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.15)] transition-colors hover:bg-ink-2 disabled:opacity-60"
               >
-                Send Message <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                {sending ? "Sending..." : "Send Message"}
+                {!sending && <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />}
               </button>
               <p className="text-center text-[12px] text-muted">By submitting this form, you agree to our Privacy Policy.</p>
             </motion.form>

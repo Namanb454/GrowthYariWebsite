@@ -4,21 +4,20 @@ import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { FormField, clearInvalid, fieldClass, formErrorText, invalidMessage } from "@/components/ui/form";
+import { FormField, TrapField, clearInvalid, fieldClass, formErrorText, invalidMessage } from "@/components/ui/form";
 import { cn } from "@/lib/cn";
 import { sendDemoRequest } from "@/lib/demo-request";
+import { useReady } from "@/lib/use-ready";
 
 const companySizes = ["1–10 employees", "11–50 employees", "51–200 employees", "201–500 employees", "500+ employees"];
 const volumes = ["Under 25", "25–100", "101–500", "500+", "Not sure yet"];
 
-/**
- * Demo request form. UI only for now: on submit it shows a confirmation and sends nothing.
- * Wire `onSubmit` to a calendar link, CRM or API route when one is chosen.
- */
+/** Demo request form. Requests are saved to the Google Sheet (see lib/demo-request.ts). */
 export function DemoForm() {
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
   const [sending, setSending] = useState(false);
+  const ready = useReady();
 
   return (
     <div className="rounded-[26px] border border-white/10 bg-white/[0.06] p-1.5 backdrop-blur-xl sm:p-2">
@@ -38,6 +37,8 @@ export function DemoForm() {
           ) : (
             <motion.form
               key="form"
+              // Without JavaScript the browser would put the answers in the page address; "post" keeps them out.
+              method="post"
               exit={{ opacity: 0, y: -10 }}
               onSubmit={async (e) => {
                 e.preventDefault();
@@ -55,6 +56,7 @@ export function DemoForm() {
               className="space-y-5"
             >
               <h2 className="text-2xl tracking-tight">Request a demo</h2>
+              <TrapField />
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormField label="Full Name">
@@ -110,7 +112,7 @@ export function DemoForm() {
               )}
               <button
                 type="submit"
-                disabled={sending}
+                disabled={!ready || sending}
                 className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.15)] transition-colors hover:bg-ink-2 disabled:opacity-60"
               >
                 {sending ? "Getting things ready..." : "Request a Demo"}

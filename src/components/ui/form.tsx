@@ -1,5 +1,6 @@
 import type { FormEvent, InvalidEvent, ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { TRAP_FIELD } from "@/lib/forms";
 
 export const fieldClass =
   "h-11 w-full rounded-xl border border-border bg-white px-3.5 text-[14.5px] text-ink outline-none transition-shadow placeholder:text-muted focus:border-ink/30 focus:ring-4 focus:ring-green/15";
@@ -31,3 +32,15 @@ export function clearInvalid(e: FormEvent<Control>) {
 }
 
 export const formErrorText = "Something went wrong. Please try again.";
+
+/** Hidden from people and screen readers; only bots fill it in (see lib/forms.ts). */
+export function TrapField() {
+  return (
+    <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
+      <label>
+        Leave this empty
+        <input type="text" name={TRAP_FIELD} tabIndex={-1} autoComplete="off" />
+      </label>
+    </div>
+  );
+}

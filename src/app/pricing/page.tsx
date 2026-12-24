@@ -18,7 +18,7 @@ export default function PricingPage() {
         <PageTitle title="Pay for the assessments you use." lead="Start free, pay per assessment, or choose a monthly plan. Applicants never pay." className="[&_h1]:max-w-[14em] [&_h1]:text-[clamp(44px,5.8vw,88px)]" />
         <div className="mt-[clamp(36px,5vw,72px)]">
           <PlanCards />
-          <Note>All prices are before GST. 1 credit = ₹1.</Note>
+          <Note>All prices are before GST.</Note>
         </div>
       </div>
 

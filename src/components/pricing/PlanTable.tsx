@@ -32,7 +32,7 @@ export function PlanTable() {
               <th key={p.name} scope="col" className={cn("px-5 pt-6 pb-5 font-normal", p.popular && "rounded-t-[22px] bg-night text-white")}>
                 <span className="block font-display text-[21px] leading-tight font-medium tracking-[-0.02em]">{p.name}</span>
                 <span className={cn("mt-1.5 block text-[14px]", p.popular ? "text-haze" : "text-mute")}>
-                  {p.price === undefined ? p.unit : `${rupees(p.price)} ${p.unit}`} <span className="whitespace-nowrap">{gst}</span>
+                  {typeof p.price === "number" ? `${rupees(p.price)} ${p.unit}` : p.unit ? `${p.price}. ${p.unit}` : p.price} <span className="whitespace-nowrap">{gst}</span>
                 </span>
               </th>
             ))}

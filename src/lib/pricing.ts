@@ -87,7 +87,7 @@ export const comparison: Row[] = [
   { label: "Company Round, per candidate", cells: [false, "100 credits", "75 credits", "50 credits", "Included"] },
   { label: "Your company materials in role-plays", cells: true },
   { label: "Invite links open at once", cells: ["Link only", "5", "10", "Unlimited", "Unlimited"] },
-  { label: "Custom invite link duration", cells: ["Up to 7 days", "Up to 7 days", true, true, true] },
+  { label: "Custom invite link duration", cells: ["Up to 7 days", "Up to 7 days", "Up to 30 days", "Up to 90 days", "As agreed"] },
   { label: "Your company name and logo shown to candidates", cells: true },
   { label: "Call recordings kept", cells: ["7 days", "7 days", "30 days", "90 days", "As agreed"] },
   {

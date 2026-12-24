@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { cn } from "@/lib/cn";
-import { creditRate, gst, plans, rupees, type Plan } from "@/lib/pricing";
+import { gst, plans, rupees, type Plan } from "@/lib/pricing";
 
 /** One plan. Its rows sit on the grid's own rows, so prices, lists and buttons line up across cards. */
 function PlanCard({ plan, className }: { plan: Plan; className?: string }) {
@@ -26,12 +26,9 @@ function PlanCard({ plan, className }: { plan: Plan; className?: string }) {
           <span className="text-[25px] leading-[1.05] tracking-[-0.035em] text-balance">{plan.price}</span>
         )}
       </p>
-      <div className={cn("mt-2.5 text-[15px] leading-snug", quiet)}>
-        <p>
-          {plan.unit} <span className="whitespace-nowrap">{gst}</span>
-        </p>
-        <p className={cn("mt-3 inline-block rounded-full px-3 py-1 text-[14px] font-medium", dark ? "bg-white/12 text-white" : "bg-white text-ink")}>{creditRate}</p>
-      </div>
+      <p className={cn("mt-2.5 text-[15px] leading-snug", quiet)}>
+        {plan.unit} <span className="whitespace-nowrap">{gst}</span>
+      </p>
       <div className="mt-6">
         <p className="text-[18px] leading-snug font-medium">{plan.gives}</p>
         {plan.note && <p className={cn("mt-1.5 text-[14px] leading-snug", quiet)}>{plan.note}</p>}

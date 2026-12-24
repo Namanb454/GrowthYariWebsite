@@ -5,7 +5,6 @@ import { appUrl } from "./site";
  * Prices are in rupees, before GST. 1 credit = ₹1.
  */
 export const gst = "+ 18% GST";
-export const creditRate = "₹1 = 1 credit";
 
 /** The app's sign-up page, opened on "I'm hiring". */
 export const signupHref = `${appUrl}/signup?as=employer`;

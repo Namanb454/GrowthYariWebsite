@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Shell } from "@/components/marketing/Page";
-import { Container, Label } from "@/components/ui/primitives";
+import { SiteShell } from "@/components/site/SiteShell";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — GrowthYari",
@@ -469,7 +468,7 @@ function Text({ s }: { s: string }) {
     <>
       {s.split(/(\[[^\]]+\])/).map((part, i) =>
         part.startsWith("[") && part.endsWith("]") ? (
-          <mark key={i} className="rounded bg-amber-100 px-1 text-ink">
+          <mark key={i} className="rounded bg-[#ffc4cd] px-1 text-ink">
             {part}
           </mark>
         ) : (
@@ -486,14 +485,14 @@ function Body({ blocks }: { blocks: Block[] }) {
       {blocks.map((b, i) => {
         if (typeof b === "string") {
           return (
-            <p key={i} className="mt-4 text-[16px] leading-relaxed text-ink/80">
+            <p key={i} className="mt-4 text-[#43364d]">
               <Text s={b} />
             </p>
           );
         }
         if (Array.isArray(b)) {
           return (
-            <ul key={i} className="mt-4 list-disc space-y-2 pl-5 text-[16px] leading-relaxed text-ink/80 marker:text-ink/40">
+            <ul key={i} className="mt-4 list-disc space-y-2 pl-5 text-[#43364d] marker:text-mute">
               {b.map((item) => (
                 <li key={item}>
                   <Text s={item} />
@@ -504,13 +503,13 @@ function Body({ blocks }: { blocks: Block[] }) {
         }
         if ("h" in b) {
           return (
-            <h3 key={i} className="mt-8 text-lg tracking-tight">
+            <h3 key={i} className="mt-9 text-[22px]">
               {b.h}
             </h3>
           );
         }
         return (
-          <p key={i} className="mt-6 font-medium text-ink">
+          <p key={i} className="mt-6 font-semibold">
             {b.l}
           </p>
         );
@@ -521,61 +520,38 @@ function Body({ blocks }: { blocks: Block[] }) {
 
 export default function PrivacyPage() {
   return (
-    <Shell>
-      <section className="relative overflow-hidden bg-night pt-40 pb-20 text-white">
-        <div className="pointer-events-none absolute inset-0 grid-lines-dark [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
-        <Container className="relative">
-          <div className="mx-auto max-w-3xl">
-            <Label dark>Legal</Label>
-            <h1 className="mt-5 text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl">Privacy Policy</h1>
-            <p className="mt-6 text-[15px] text-white/65">
-              Effective Date: <Text s="[Effective Date]" /> · Last Updated: <Text s="[Last Updated Date]" />
-            </p>
-          </div>
-        </Container>
-      </section>
+    <SiteShell>
+      <div className="wrap pt-[clamp(120px,20vh,196px)] pb-[clamp(72px,9vw,136px)]">
+        <h1>Privacy Policy</h1>
+        <p className="mt-7 text-mute">
+          Effective date: <Text s="[Effective Date]" />. Last updated: <Text s="[Last Updated Date]" />.
+        </p>
+        {DRAFT && <p className="mt-8 max-w-[44rem] rounded-2xl bg-blush p-5">Draft. Replace the highlighted placeholders with confirmed details before this page is published.</p>}
 
-      <section className="relative pt-12 pb-4">
-        <Container>
-          <div className="mx-auto max-w-3xl">
-            {DRAFT && (
-              <p className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-[14px] leading-relaxed text-ink">
-                Draft. Replace the highlighted placeholders with confirmed details before this page is published.
-              </p>
-            )}
-            <nav aria-label="On this page" className="mt-10 rounded-2xl border border-line p-6">
-              <p className="text-[13px] font-medium text-ink">On this page</p>
-              <ol className="mt-4 grid gap-2 text-[14px] text-muted sm:grid-cols-2">
-                {sections.map((s) => (
-                  <li key={s.id}>
-                    <a href={`#${s.id}`} className="hover:text-ink">
-                      {s.title}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </div>
-        </Container>
-      </section>
-
-      <section className="relative pb-24">
-        <Container>
-          <article className="mx-auto max-w-3xl">
+        <div className="mt-[clamp(48px,6vw,88px)] grid gap-x-18 gap-y-12 lg:grid-cols-[0.7fr_1.3fr]">
+          <nav aria-label="On this page" className="lg:sticky lg:top-24 lg:max-h-[calc(100svh-120px)] lg:self-start lg:overflow-y-auto">
+            <p className="font-medium">On this page</p>
+            <ol className="mt-3 text-[16px] text-mute">
+              {sections.map((s) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`} className="block py-1.5 hover:text-ink">
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <article className="max-w-[44rem]">
             {sections.map((s) => (
-              <section key={s.id} id={s.id} className="scroll-mt-28 border-t border-line pt-10 pb-4">
-                <h2 className="text-2xl tracking-tight">{s.title}</h2>
+              <section key={s.id} id={s.id} className="border-t border-rule pt-8 pb-10">
+                <h2 className="text-[clamp(26px,2.3vw,34px)] leading-[1.12] tracking-[-0.03em]">{s.title}</h2>
                 <Body blocks={s.blocks} />
               </section>
             ))}
-
-            <div className="mt-16 border-t border-line pt-10">
-              <p className="serif text-3xl text-ink">GrowthYari — Hired on evidence.</p>
-              <p className="mt-3 text-[15px] text-muted">Committed to responsible technology, meaningful evidence and informed human decisions.</p>
-            </div>
+            <p className="border-t border-rule pt-8 text-mute">GrowthYari. Committed to responsible technology, meaningful evidence and informed human decisions.</p>
           </article>
-        </Container>
-      </section>
-    </Shell>
+        </div>
+      </div>
+    </SiteShell>
   );
 }

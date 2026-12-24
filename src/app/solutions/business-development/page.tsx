@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Shell, PageIntro, Split, Stacked, Cards, ClosingBand } from "@/components/marketing/Page";
-import { demoHref } from "@/lib/site";
+import { SolutionPage } from "@/components/pages/SolutionPage";
 
 export const metadata: Metadata = {
   title: "Business Development Hiring Assessments — GrowthYari",
@@ -9,52 +8,29 @@ export const metadata: Metadata = {
 
 export default function BusinessDevelopmentPage() {
   return (
-    <Shell>
-      <PageIntro
-        label="Evidence-based business development hiring"
-        title={
-          <>
-            Hire for the ability to create <span className="serif text-mint">meaningful business conversations.</span>
-          </>
-        }
-        lead={["Evaluate the communication, discovery and relationship-building abilities that matter in business development."]}
-        primary={{ label: "Discuss Your Hiring Requirements", href: "/contact" }}
-      />
-
-      <Split title={<>Business development starts with understanding people.</>}>
-        <p>Effective business development professionals do more than present a product.</p>
-        <p>They identify opportunities, understand business challenges, communicate value and build relationships.</p>
-        <p className="text-ink">These abilities are difficult to understand through a resume alone.</p>
-      </Split>
-
-      <Stacked title={<>Focus on the abilities that <span className="serif text-green">drive meaningful conversations.</span></>}>
-        <Cards
-          items={[
-            { title: "Prospect discovery", body: "Identifying potential needs and asking relevant questions." },
-            { title: "Business communication", body: "Expressing ideas and value propositions clearly." },
-            { title: "Relationship-building", body: "Establishing professional and meaningful interactions." },
-            { title: "Objection handling", body: "Responding thoughtfully to concerns and resistance." },
-            { title: "Written follow-ups", body: "Creating relevant and professional business communication." },
-          ]}
-        />
-      </Stacked>
-
-      <Split title={<>Start with your business requirements.</>}>
-        <p>Define the competencies your business development team needs.</p>
-        <p className="text-ink">
-          Explore practical assessment scenarios that reflect the types of conversations and challenges your team encounters.
-        </p>
-      </Split>
-
-      <ClosingBand
-        title={
-          <>
-            Discover the abilities <span className="serif text-mint">behind business growth.</span>
-          </>
-        }
-        lead="Speak with our team about an evidence-based assessment approach for your business development hiring."
-        primary={{ label: "Book a Demo", href: demoHref }}
-      />
-    </Shell>
+    <SolutionPage
+      who="bizdev"
+      tint="var(--color-dusk)"
+      title="Find people who can open doors."
+      lead="Good business development sounds like curiosity. Hear how each applicant starts a conversation with an owner who gets pitched every week."
+      test={{
+        asked: "What’s different about your partnership?",
+        weak: "We are the leading platform, and it’s a win-win for both of us.",
+        weakWhy: "Says what every other caller said. The owner has stopped listening.",
+        strong: "Maybe nothing yet. Can I ask what happened with the last one?",
+        strongWhy: "Is honest, and gets the owner talking about what they want.",
+      }}
+      skillsTitle="What to listen for."
+      skills={[
+        { name: "Curiosity", ask: "Do they learn how the business works before suggesting anything?" },
+        { name: "Clear thinking", ask: "Can they explain the idea in two sentences?" },
+        { name: "Building trust", ask: "Do they admit what they don’t know?" },
+        { name: "Handling a no", ask: "Do they find out why, and leave the door open?" },
+        { name: "Writing", ask: "Would a busy owner read the message to the end?" },
+      ]}
+      heard={["We tried a partnership last year. It went nowhere.", "What’s in it for my members?", "Send me the numbers first."]}
+      end="Hire the ones who listen first."
+      endLead="Tell us who your team needs to win over. We will show you what that call sounds like."
+    />
   );
 }

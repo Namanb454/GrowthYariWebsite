@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Shell, PageIntro, Split, Stacked, Cards, ClosingBand } from "@/components/marketing/Page";
-import { demoHref } from "@/lib/site";
+import { SolutionPage } from "@/components/pages/SolutionPage";
 
 export const metadata: Metadata = {
   title: "Inside Sales Candidate Assessments — GrowthYari",
@@ -9,65 +8,29 @@ export const metadata: Metadata = {
 
 export default function InsideSalesPage() {
   return (
-    <Shell>
-      <PageIntro
-        label="Evidence-based sales hiring"
-        title={
-          <>
-            Don&apos;t just hire people who say they can sell. <span className="serif text-mint">See them sell.</span>
-          </>
-        }
-        lead={[
-          "Evaluate sales applicants through realistic conversations, objection-handling scenarios and practical sales activities.",
-          "Discover demonstrated selling abilities before making your hiring decision.",
-        ]}
-        primary={{ label: "Start Hiring", href: demoHref }}
-        secondary={{ label: "Book a Demo", href: demoHref }}
-      />
-
-      <Split title={<>Sales ability is demonstrated in conversations.</>}>
-        <p>Previous experience and sales achievements provide useful context.</p>
-        <p>
-          But they don&apos;t always tell you how an applicant will understand your customers, communicate your value proposition or respond to a difficult
-          objection.
-        </p>
-        <p className="text-ink">GrowthYari helps you evaluate those abilities directly.</p>
-      </Split>
-
-      <Stacked title={<>Assess the competencies behind <span className="serif text-green">effective sales conversations.</span></>}>
-        <Cards
-          items={[
-            { title: "Discovery", body: "Can the applicant identify customer needs through relevant questions?" },
-            { title: "Active listening", body: "Can the applicant understand customer concerns and respond appropriately?" },
-            { title: "Value communication", body: "Can the applicant explain why a product or service matters to the customer?" },
-            { title: "Objection handling", body: "Can the applicant respond to resistance without losing the conversation?" },
-            { title: "Follow-up communication", body: "Can the applicant write clear, relevant and professional follow-ups?" },
-          ]}
-        />
-      </Stacked>
-
-      <Split title={<>Simulate realistic sales situations.</>}>
-        <p>Create voice-based role-plays in which applicants interact with customer personas.</p>
-        <p>Evaluate how they navigate conversations, respond to objections and communicate value.</p>
-        <p className="text-ink">Review their actual responses alongside structured competency evaluations.</p>
-      </Split>
-
-      <Split title={<>Assess before your next interview.</>}>
-        <p>Invite applicants to complete your sales assessment.</p>
-        <p>Use the resulting evidence to focus subsequent interviews on areas that require further understanding.</p>
-        <p className="text-ink">Spend your interview time exploring real abilities instead of repeating generic screening questions.</p>
-      </Split>
-
-      <ClosingBand
-        title={
-          <>
-            Discover sales ability <span className="serif text-mint">before making the hire.</span>
-          </>
-        }
-        lead="Build your next sales team on demonstrated competencies."
-        primary={{ label: "Start Hiring", href: demoHref }}
-        secondary={{ label: "Book a Demo", href: demoHref }}
-      />
-    </Shell>
+    <SolutionPage
+      who="insideSales"
+      tint="var(--color-dusk)"
+      title="Everyone says they can sell. Hear them do it."
+      lead="Put every applicant on a call with someone who has two minutes and no interest. You will know a lot by the end of it."
+      test={{
+        asked: "I’m between patients. Just send me an email.",
+        weak: "Sure sir, I’ll email you our brochure. Thank you for your time.",
+        weakWhy: "Takes the easy way out. That email will never be opened.",
+        strong: "Of course. What should it answer, so it’s worth opening?",
+        strongWhy: "Respects the time, and still learns what matters to the customer.",
+      }}
+      skillsTitle="What to listen for."
+      skills={[
+        { name: "Discovery", ask: "Do they ask about the customer’s week, or read out features?" },
+        { name: "Listening", ask: "Does their next question follow from the last answer?" },
+        { name: "Showing value", ask: "Can they connect the product to something the customer just said?" },
+        { name: "Handling objections", ask: "Do they stay in the conversation when it gets uncomfortable?" },
+        { name: "Following up", ask: "Do they have a plan for the next seven days, or just hope?" },
+      ]}
+      heard={["We already use someone for this.", "Call me after the quarter ends.", "How is this better than doing it in Excel?"]}
+      end="Hear them sell before you hire."
+      endLead="Show us the role you hire for most. We will show you the call your applicants would take."
+    />
   );
 }

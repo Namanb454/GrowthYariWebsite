@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Navbar } from "@/components/sections/Navbar";
-import { Footer } from "@/components/sections/Footer";
-import { DemoForm } from "@/components/sections/DemoForm";
-import { Button, Container, Label } from "@/components/ui/primitives";
+import { DemoForm } from "@/components/forms/DemoForm";
+import { SiteShell } from "@/components/site/SiteShell";
 import { loginHref } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,58 +8,36 @@ export const metadata: Metadata = {
   description: "Book a personalised GrowthYari demonstration and discover how evidence-based assessments can support your hiring process.",
 };
 
-const covered = [
-  "Understanding your current hiring process",
-  "Creating a role-specific Hiring Thesis",
-  "Building practical applicant assessments",
-  "Reviewing evidence-backed competency evaluations",
-  "Exploring credit-based assessment usage",
-  "Understanding how GrowthYari fits your hiring requirements",
-];
+const covered = ["How you hire today, and where it hurts", "A list of skills for one of your roles", "The test, with you as the applicant if you like", "A finished report, and the proof behind it", "What it would cost for your numbers"];
 
 export default function BookDemoPage() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <section className="relative overflow-hidden bg-night pt-32 pb-20 text-white sm:pt-40 sm:pb-28">
-          <div className="pointer-events-none absolute inset-0 grid-lines-dark [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
-          <Container className="relative grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-            <div className="lg:pt-6">
-              <Label dark>Discover a better way to hire</Label>
-              <h1 className="mt-5 text-[2.6rem] leading-[1.02] text-balance sm:text-6xl">
-                See what evidence-based hiring looks like <span className="serif text-mint">for your business.</span>
-              </h1>
-              <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-white/65">
-                Book a personalised GrowthYari demonstration and discover how you can evaluate applicants based on demonstrated abilities rather than
-                resume claims.
-              </p>
-
-              <p className="mt-10 text-[15px] font-medium text-white">What we&apos;ll cover.</p>
-              <ul className="mt-4 space-y-3">
-                {covered.map((text) => (
-                  <li key={text} className="flex items-start gap-3 text-[15px] text-white/80">
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-mint" />
-                    {text}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-12 max-w-md rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-                <p className="text-[15px] font-medium text-white">Want to explore GrowthYari yourself?</p>
-                <p className="mt-1 text-[14px] text-white/55">You don&apos;t need to book a demonstration to get started.</p>
-                <div className="mt-5">
-                  <Button href={loginHref} variant="light">
-                    Start Hiring
-                  </Button>
-                </div>
-              </div>
-            </div>
+    <SiteShell start="night">
+      <div data-tone="night" className="bg-night text-white">
+        <div className="wrap grid gap-[clamp(36px,5vw,88px)] pt-[clamp(108px,16vh,168px)] pb-[clamp(72px,9vw,136px)] lg:grid-cols-[0.95fr_1.05fr]">
+          <div>
+            <h1 className="text-[clamp(44px,5.8vw,88px)]">See it on a role you’re hiring for.</h1>
+            <p className="mt-7 max-w-[44ch] text-[clamp(18px,1.45vw,21px)] text-haze">Tell us about the job. We will set up a sample test for it and walk you through the results.</p>
+            <h2 className="mt-12 text-[24px] leading-[1.2] tracking-[-0.025em]">What we’ll go through</h2>
+            <ul className="mt-4 max-w-[34rem] border-b border-night-line text-[18px]">
+              {covered.map((c) => (
+                <li key={c} className="border-t border-night-line py-3.5">
+                  {c}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-haze">
+              Already have an account?{" "}
+              <a href={loginHref} className="text-white underline decoration-1 underline-offset-4">
+                Log in
+              </a>
+            </p>
+          </div>
+          <div className="self-start">
             <DemoForm />
-          </Container>
-        </section>
-      </main>
-      <Footer />
-    </>
+          </div>
+        </div>
+      </div>
+    </SiteShell>
   );
 }

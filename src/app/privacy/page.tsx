@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
-import { SiteShell } from "@/components/site/SiteShell";
+import { LegalPage, type Section } from "@/components/pages/LegalPage";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — GrowthYari",
   description: "How GrowthYari collects, uses, shares, stores and protects personal information on its website and assessment platform.",
 };
-
-/** A paragraph, a bullet list, a sub-heading (h), or a bold label (l). */
-type Block = string | string[] | { h: string } | { l: string };
-type Section = { id: string; title: string; blocks: Block[] };
 
 /** Set to false once every highlighted placeholder has been confirmed. */
 const DRAFT = true;
@@ -112,10 +108,14 @@ const sections: Section[] = [
         "Error logs and diagnostic information.",
         "Cookies and similar technologies.",
       ],
-      { h: "3.5 Payment and Transaction Information" },
+      { h: "3.5 Sign-in Information and Google Sign-in" },
+      `You can sign in with a link we email you, with a password, or with Google. Passwords are stored only in a scrambled (hashed) form, so nobody at GrowthYari can read them.`,
+      `If you choose "Continue with Google", Google sends us your name, your email address and confirmation that the address is yours. We use these only to create your account and sign you in. We do not receive your Google password, and we do not ask for access to your Gmail, contacts, calendar or files.`,
+      `We do not sell the information we receive from Google, use it for advertising, or use it to train AI models. You can stop using Google sign-in at any time from your Google Account settings and sign in with your email instead.`,
+      { h: "3.6 Payment and Transaction Information" },
       `GrowthYari operates on an employer-funded, credit-based assessment model.`,
       `When employers purchase credits, we may process billing information, transaction references, payment status, credit balances and assessment usage records.`,
-      `Where third-party payment service providers are used, payment information is processed in accordance with the applicable payment provider's privacy and security practices.`,
+      `Where third-party payment service providers are used, payment information is processed in accordance with the applicable payment provider's privacy and security practices. Payments are handled by Razorpay. Your card, UPI and bank details go to Razorpay, not to us.`,
       `Candidates are not charged by GrowthYari for completing employer-invited assessments.`,
     ],
   },
@@ -462,96 +462,8 @@ const sections: Section[] = [
   },
 ];
 
-/** Splits text so every [bracketed placeholder] is highlighted until it is confirmed. */
-function Text({ s }: { s: string }) {
-  return (
-    <>
-      {s.split(/(\[[^\]]+\])/).map((part, i) =>
-        part.startsWith("[") && part.endsWith("]") ? (
-          <mark key={i} className="rounded bg-[#ffc4cd] px-1 text-ink">
-            {part}
-          </mark>
-        ) : (
-          <span key={i}>{part}</span>
-        ),
-      )}
-    </>
-  );
-}
-
-function Body({ blocks }: { blocks: Block[] }) {
-  return (
-    <>
-      {blocks.map((b, i) => {
-        if (typeof b === "string") {
-          return (
-            <p key={i} className="mt-4 text-[#43364d]">
-              <Text s={b} />
-            </p>
-          );
-        }
-        if (Array.isArray(b)) {
-          return (
-            <ul key={i} className="mt-4 list-disc space-y-2 pl-5 text-[#43364d] marker:text-mute">
-              {b.map((item) => (
-                <li key={item}>
-                  <Text s={item} />
-                </li>
-              ))}
-            </ul>
-          );
-        }
-        if ("h" in b) {
-          return (
-            <h3 key={i} className="mt-9 text-[22px]">
-              {b.h}
-            </h3>
-          );
-        }
-        return (
-          <p key={i} className="mt-6 font-semibold">
-            {b.l}
-          </p>
-        );
-      })}
-    </>
-  );
-}
-
 export default function PrivacyPage() {
   return (
-    <SiteShell>
-      <div className="wrap pt-[clamp(120px,20vh,196px)] pb-[clamp(72px,9vw,136px)]">
-        <h1>Privacy Policy</h1>
-        <p className="mt-7 text-mute">
-          Effective date: <Text s="[Effective Date]" />. Last updated: <Text s="[Last Updated Date]" />.
-        </p>
-        {DRAFT && <p className="mt-8 max-w-[44rem] rounded-2xl bg-blush p-5">Draft. Replace the highlighted placeholders with confirmed details before this page is published.</p>}
-
-        <div className="mt-[clamp(48px,6vw,88px)] grid gap-x-18 gap-y-12 lg:grid-cols-[0.7fr_1.3fr]">
-          <nav aria-label="On this page" className="lg:sticky lg:top-24 lg:max-h-[calc(100svh-120px)] lg:self-start lg:overflow-y-auto">
-            <p className="font-medium">On this page</p>
-            <ol className="mt-3 text-[16px] text-mute">
-              {sections.map((s) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`} className="block py-1.5 hover:text-ink">
-                    {s.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-          <article className="max-w-[44rem]">
-            {sections.map((s) => (
-              <section key={s.id} id={s.id} className="border-t border-rule pt-8 pb-10">
-                <h2 className="text-[clamp(26px,2.3vw,34px)] leading-[1.12] tracking-[-0.03em]">{s.title}</h2>
-                <Body blocks={s.blocks} />
-              </section>
-            ))}
-            <p className="border-t border-rule pt-8 text-mute">GrowthYari. Committed to responsible technology, meaningful evidence and informed human decisions.</p>
-          </article>
-        </div>
-      </div>
-    </SiteShell>
+    <LegalPage title="Privacy Policy" href="/privacy" effective="[Effective Date]" updated="[Last Updated Date]" draft={DRAFT} sections={sections} />
   );
 }

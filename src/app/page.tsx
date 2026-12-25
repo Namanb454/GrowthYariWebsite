@@ -1,6 +1,7 @@
 import { Calendar } from "@/components/home/Calendar";
 import { Closing } from "@/components/home/Closing";
 import { Compare } from "@/components/home/Compare";
+import { Hero } from "@/components/home/Hero";
 import { Resumes } from "@/components/home/Resumes";
 import { Stage } from "@/components/home/Stage";
 import { Tour } from "@/components/home/Tour";
@@ -22,6 +23,7 @@ const questions = [
 export default function Home() {
   return (
     <SiteShell start="night">
+      <Hero />
       <Stage />
       <Tour />
       <Resumes />

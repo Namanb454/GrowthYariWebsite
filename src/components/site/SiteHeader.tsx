@@ -12,7 +12,7 @@ const LINE = 38; // the middle of the header, in px
 
 /**
  * The header sits on top of the page and takes its colours from the section behind it.
- * Sections marked data-tone="night" get white text on nothing; everything else gets a white bar.
+ * Sections marked data-tone="night" get white text on a dark bar; everything else gets a white bar. At the very top there is no bar.
  */
 export function SiteHeader({ start }: { start: "night" | "day" }) {
   const [night, setNight] = useState(start === "night");
@@ -88,7 +88,7 @@ export function SiteHeader({ start }: { start: "night" | "day" }) {
   return (
     <header
       ref={bar}
-      className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-300", dark ? "text-white" : "text-ink", dark || (top && !sheet) ? "bg-transparent" : "bg-white")}
+      className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-300", dark ? "text-white" : "text-ink", top && !sheet ? "bg-transparent" : dark ? "bg-[#24143a]/70 backdrop-blur-xl" : "bg-white")}
     >
       <div className="wrap flex h-19 items-center justify-between gap-6">
         <Link href="/" aria-label="GrowthYari home" className="flex" onClick={() => setSheet(false)}>

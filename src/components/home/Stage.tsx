@@ -5,10 +5,8 @@ import { cn } from "@/lib/cn";
 import { pieces, type Level } from "@/lib/evidence";
 import { clamp, mix, smooth } from "@/lib/math";
 import { useStill } from "@/lib/motion";
-import { demoHref } from "@/lib/site";
 import { Icon } from "@/components/app/Icon";
 import { PieceCard } from "@/components/evidence/PieceCard";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { taskColors } from "@/lib/tasks";
 import s from "./stage.module.css";
 
@@ -25,55 +23,50 @@ const team = [
   { name: "Aman", role: "recruiter", color: "#dcd4fb" },
 ];
 
-type Pose = { x: number; y: number; z: number; turn: number; size: number; seen: number };
+type Pose = { x: number; y: number; z: number; size: number; seen: number };
 type Box = { x: number; y: number; w: number; h: number };
 const between = (a: Pose, b: Pose, k: number): Pose => ({
   x: mix(a.x, b.x, k),
   y: mix(a.y, b.y, k),
   z: mix(a.z, b.z, k),
-  turn: mix(a.turn, b.turn, k),
   size: mix(a.size, b.size, k),
   seen: mix(a.seen, b.seen, k),
 });
 const count = pieces.length;
-const LAST = 3.7; // screens of scrolling while the stage stays put
+const START = 0.95; // where the first step is fully in place
+const LAST = 3.7; // the end of the last step, in screens of scrolling
 
 /**
- * The top of the homepage. Eight pieces of evidence hang on a curved wall, then the same eight cards
- * line up as one applicant's work, back up the levels in the report, and are shared with the company.
+ * Follows the hero. The same eight cards are one applicant's work, then the proof behind each level in the report,
+ * then what the applicant shares with the company.
  */
 export function Stage() {
   const still = useStill();
-  const [playing, setPlaying] = useState(true);
   const [picked, setPicked] = useState(0);
   const [shared, setShared] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  const live = useRef({ playing, picked, shared });
+  const live = useRef({ picked, shared });
   const touched = useRef({ skill: false, share: false });
   const redraw = useRef<() => void>(null);
 
   useEffect(() => {
-    live.current = { playing, picked, shared };
+    live.current = { picked, shared };
     redraw.current?.();
-  }, [playing, picked, shared]);
+  }, [picked, shared]);
 
   useEffect(() => {
     const stage = root.current!;
     const part = (name: string) => stage.querySelector<HTMLElement>(`[data-part="${name}"]`)!;
     const all = (name: string) => [...stage.querySelectorAll<HTMLElement>(`[data-part="${name}"]`)];
-    const [pin, hero, sub] = ["pin", "hero", "sub"].map(part);
+    const pin = part("pin");
     const steps = ["step1", "step2", "step3"].map(part);
     const cards = all("card");
 
     let size = { w: 1, h: 1 };
     let card = 1; // width of a card before scaling
-    let wall = { radius: 900, step: 22, y: 0, scale: 1 };
     let grid: Box[] = [];
     let [deck, bank, company]: Box[] = Array.from({ length: 3 }, () => ({ x: 0, y: 0, w: 1, h: 1 }));
 
-    let angle = 0;
-    let push = 0; // speed left over from a drag
-    let drag: { id: number; x: number } | null = null;
     const order = pieces.map((_, i) => i); // place in the deck, 0 is the front
     const sent = pieces.map(() => 0); // 0 with the applicant, 1 with the company
     let flipped = 0; // seconds since sharing was switched
@@ -91,14 +84,6 @@ export function Stage() {
       card = cards[0].offsetWidth;
       grid = all("slot").map(box);
       [deck, bank, company] = ["deck", "bank", "company"].map((n) => box(part(n)));
-      const small = o.width < 700;
-      const top = sub.getBoundingClientRect().bottom - o.top;
-      const room = o.height - top;
-      const height = clamp((room - (small ? 92 : 96)) / 1.14, 140, small ? 220 : 330);
-      const width = height * 1.28;
-      const radius = Math.max(width * 2.7, o.width * 0.6);
-      wall = { radius, step: Math.max(45 / 2.04, ((width * 1.08) / radius) * 57.3), y: top + (room - 44) / 2 - o.height / 2, scale: width / card };
-      part("cards").style.perspectiveOrigin = `50% ${wall.y + o.height / 2}px`;
     }
 
     const show = (e: HTMLElement, o: number) => {
@@ -108,17 +93,10 @@ export function Stage() {
     const step = (a: number, b: number, x: number) => (still ? Number(x > (a + b) / 2) : smooth(a, b, x));
 
     function draw(dt: number) {
-      const p = clamp((window.scrollY - stage.offsetTop) / size.h, 0, LAST);
-      show(hero, 1 - step(0.1, 0.45, p));
-      show(steps[0], step(0.7, 0.95, p) * (1 - step(1.42, 1.6, p)));
+      const p = START + clamp((window.scrollY - stage.offsetTop) / size.h, 0, LAST - START);
+      show(steps[0], 1 - step(1.42, 1.6, p));
       show(steps[1], step(1.78, 2, p) * (1 - step(2.42, 2.6, p)));
       show(steps[2], step(2.72, 2.95, p));
-
-      if (!drag && p < 0.8) {
-        if (live.current.playing && !still) angle -= dt * 3.4;
-        angle += push * dt;
-        push *= Math.exp(-dt * 3);
-      }
 
       /* Shows each skill once by itself, until the visitor picks one. */
       if (!still && !touched.current.skill && p > 1.9 && p < 2.42 && cycle < skills.length) {
@@ -141,41 +119,30 @@ export function Stage() {
       flipped += dt;
 
       const front = skills[live.current.picked].piece;
-      const half = (count * wall.step) / 2;
       cards.forEach((el, i) => {
-        const a = ((((i * wall.step + angle + half) % (half * 2)) + half * 2) % (half * 2)) - half;
-        const r = (a * Math.PI) / 180;
         const late = i * 0.022;
-        let pose: Pose = { x: Math.sin(r) * wall.radius, y: wall.y, z: (1 - Math.cos(r)) * wall.radius, turn: -a, size: wall.scale, seen: 1 - smooth(56, 66, Math.abs(a)) };
-        let on = 1 - smooth(wall.step * 0.36, wall.step * 0.62, Math.abs(a));
-
         const g = grid[i];
-        const k1 = step(0.28 + late, 0.82 + late, p);
-        pose = between(pose, { x: g.x, y: g.y, z: 0, turn: 0, size: g.w / card, seen: 1 }, k1);
-        on = mix(on, 1, k1);
+        let pose: Pose = { x: g.x, y: g.y, z: 0, size: g.w / card, seen: 1 };
 
         const place = (i - front + count) % count;
         order[i] += (place - order[i]) * (still ? 1 : 1 - Math.exp(-dt * 7));
         const n = order[i];
         const k2 = step(1.42 + late, 1.84 + late, p);
-        pose = between(pose, { x: deck.x, y: deck.y - n * deck.h * 0.062, z: -n * 3, turn: 0, size: (deck.w / card) * (1 - n * 0.045), seen: 1 - smooth(3.3, 4.4, n) }, k2);
+        pose = between(pose, { x: deck.x, y: deck.y - n * deck.h * 0.062, z: -n * 3, size: (deck.w / card) * (1 - n * 0.045), seen: 1 - smooth(3.3, 4.4, n) }, k2);
 
         const wait = still ? 0 : (live.current.shared ? i : count - 1 - i) * 0.06;
         const goal = flipped >= wait ? Number(live.current.shared) : Math.round(sent[i]);
         sent[i] += (goal - sent[i]) * (still ? 1 : 1 - Math.exp(-dt * 6.5));
         const q = sent[i];
-        const lift = Math.sin(clamp(q) * Math.PI);
         const w = (bank.h / 15.625) * 20;
         const fan = (b: Box) => b.x + (i / (count - 1) - 0.5) * (b.w - w);
         const k3 = step(2.42 + late, 2.86 + late, p);
-        pose = between(pose, { x: mix(fan(bank), fan(company), q), y: mix(bank.y, company.y, q), z: i * 2 + lift * 90, turn: lift * -16, size: w / card, seen: 1 }, k3);
+        pose = between(pose, { x: mix(fan(bank), fan(company), q), y: mix(bank.y, company.y, q), z: i * 2, size: w / card, seen: 1 }, k3);
 
-        el.style.transform = `translate(-50%, -50%) translate3d(${pose.x}px, ${pose.y}px, ${pose.z}px) rotateY(${pose.turn}deg) scale(${pose.size})`;
+        el.style.transform = `translate(-50%, -50%) translate3d(${pose.x}px, ${pose.y}px, ${pose.z}px) scale(${pose.size})`;
         el.style.opacity = String(pose.seen);
         el.style.visibility = pose.seen < 0.02 ? "hidden" : "visible";
-        el.style.setProperty("--on", on.toFixed(3));
       });
-      pin.toggleAttribute("data-wall", p < 0.3);
     }
 
     let id = 0;
@@ -188,31 +155,12 @@ export function Stage() {
       id = requestAnimationFrame(frame);
     };
 
-    /* Drag the wall sideways. */
-    const onDown = (e: PointerEvent) => {
-      if (!pin.hasAttribute("data-wall") || e.button || (e.target as Element).closest("a, button")) return;
-      drag = { id: e.pointerId, x: e.clientX };
-      push = 0;
-    };
-    const onMove = (e: PointerEvent) => {
-      if (drag?.id !== e.pointerId) return;
-      const by = ((e.clientX - drag.x) / wall.radius) * 57.3;
-      angle += by;
-      push = clamp(by * 40, -70, 70);
-      drag.x = e.clientX;
-      if (still) draw(0);
-    };
-    const onUp = () => {
-      drag = null;
-    };
-
     const again = () => {
       measure();
       draw(0);
     };
     const onScroll = () => draw(0);
     measure();
-    angle = (still ? 0 : 5) - wall.step; // starts with a card near the middle
     const resized = new ResizeObserver(again);
     resized.observe(pin);
     document.fonts?.ready.then(again);
@@ -220,19 +168,11 @@ export function Stage() {
       redraw.current = onScroll;
       window.addEventListener("scroll", onScroll, { passive: true });
     } else id = requestAnimationFrame(frame);
-    pin.addEventListener("pointerdown", onDown);
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerup", onUp);
-    window.addEventListener("pointercancel", onUp);
     return () => {
       cancelAnimationFrame(id);
       redraw.current = null;
       resized.disconnect();
       window.removeEventListener("scroll", onScroll);
-      pin.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("pointercancel", onUp);
     };
   }, [still]);
 
@@ -246,33 +186,6 @@ export function Stage() {
             </div>
           ))}
         </div>
-
-        <section data-part="hero" className={s.hero}>
-          <div className={cn("wrap", s.heroTop)}>
-            <h1>Proof your next salesperson can sell.</h1>
-            <div data-part="sub" className={s.sub}>
-              <p>
-                GrowthYari builds evidence of what each applicant can do: customer calls, emails and follow-ups from a one-hour test. Your whole hiring team sees the same proof.
-              </p>
-              <div className={cn("flex flex-wrap gap-2.5", s.buttons)}>
-                <ButtonLink href={demoHref} look="light">
-                  Book a demo
-                </ButtonLink>
-                <ButtonLink href="#how" look="ghost">
-                  See how it works
-                </ButtonLink>
-              </div>
-            </div>
-          </div>
-          <div className={cn("wrap", s.under)}>
-            <p>One sample applicant. Drag to look around.</p>
-            {!still && (
-              <button type="button" className={s.control} onClick={() => setPlaying((v) => !v)}>
-                {playing ? "Pause" : "Play"}
-              </button>
-            )}
-          </div>
-        </section>
 
         <section data-part="step1" className={s.step}>
           <div className={cn("wrap", s.inner)}>

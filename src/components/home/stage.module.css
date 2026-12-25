@@ -1,6 +1,6 @@
 .stage {
   position: relative;
-  height: 470vh;
+  height: 375vh;
   background: var(--color-night);
   color: #fff;
 }
@@ -11,26 +11,17 @@
   height: 100svh;
   min-height: 600px;
   overflow: hidden;
-  touch-action: pan-y;
 }
-.pin[data-wall] {
-  cursor: grab;
-  user-select: none;
-}
-.pin[data-wall]:active {
-  cursor: grabbing;
-}
-
 /* ---------- the eight cards. Stage.tsx places them ---------- */
 .cards {
   position: absolute;
   inset: 0;
   z-index: 2;
-  perspective: 1150px;
   transform-style: preserve-3d;
   pointer-events: none;
 }
 .card {
+  --on: 1;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -38,63 +29,9 @@
   opacity: 0;
 }
 
-/* ---------- hero ---------- */
-.hero,
 .step {
   position: absolute;
   inset: 0;
-}
-.hero {
-  z-index: 3;
-  pointer-events: none;
-}
-.hero a,
-.hero button {
-  pointer-events: auto;
-}
-.heroTop {
-  padding-top: clamp(104px, 15vh, 160px);
-}
-.hero h1 {
-  max-width: 11em;
-  font-size: clamp(46px, min(7.4vw, 13vh), 112px);
-  line-height: 0.96;
-}
-.sub {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px 48px;
-  margin-top: clamp(20px, 3vh, 32px);
-}
-.sub p {
-  flex: 1 1 300px;
-  max-width: 54ch;
-  font-size: clamp(17px, 1.35vw, 20px);
-  line-height: 1.5;
-  color: var(--color-haze);
-}
-.under {
-  position: absolute;
-  inset: auto 0 clamp(10px, 1.8vh, 20px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 15px;
-  color: var(--color-haze-2);
-}
-.control {
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.1);
-  color: #fff;
-  white-space: nowrap;
-}
-.control:hover {
-  background: rgb(255 255 255 / 0.18);
 }
 
 /* ---------- the three scroll steps ---------- */
@@ -389,20 +326,6 @@
 @media (max-width: 620px) {
   .card {
     font-size: 14px;
-  }
-  .heroTop {
-    padding-top: 96px;
-  }
-  .hero h1 {
-    font-size: 46px;
-  }
-  .sub {
-    gap: 18px;
-  }
-  .hero .buttons a {
-    min-height: 48px;
-    padding: 0 18px;
-    font-size: 16px;
   }
   .step h2 {
     font-size: 32px;

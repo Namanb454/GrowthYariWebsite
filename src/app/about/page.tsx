@@ -1,102 +1,66 @@
 import type { Metadata } from "next";
-import { Shell, PageIntro, Split, Stacked, Cards, ClosingBand } from "@/components/marketing/Page";
-import { Container } from "@/components/ui/primitives";
-import { demoHref } from "@/lib/site";
+import { ReadAloud } from "@/components/pages/ReadAloud";
+import { SiteShell } from "@/components/site/SiteShell";
+import { EndBand, PageTitle, Section } from "@/components/ui/sections";
 
 export const metadata: Metadata = {
   title: "About GrowthYari — Hired on Evidence",
   description: "Discover GrowthYari's mission to place demonstrated abilities and meaningful evidence at the centre of hiring decisions.",
 };
 
+const beliefs = [
+  { title: "Show, don’t claim.", text: "A resume describes what someone can do. It isn’t proof. We would rather see the work." },
+  { title: "Everyone gets the same chance.", text: "A good seller from a small town should face the same customer, and the same standard, as someone from a famous college." },
+  { title: "AI should explain itself.", text: "If a machine says someone is strong or weak, it has to show the words that made it think so." },
+  { title: "People make the decision.", text: "Technology should make human judgement better. It should never replace it." },
+];
+
 export default function AboutPage() {
   return (
-    <Shell>
-      <PageIntro
-        label="Our purpose"
-        title={
-          <>
-            We believe opportunity <span className="serif text-mint">should follow ability.</span>
-          </>
-        }
-        lead={[
-          "The future of hiring should be defined by what people can do, not just what their resumes say.",
-          "We are building GrowthYari to make that future possible.",
-        ]}
-        primary={{ label: "Start Hiring", href: demoHref }}
-        secondary={{ label: "Connect With Us", href: "/contact" }}
-      />
+    <SiteShell>
+      <div className="wrap pt-[clamp(120px,20vh,196px)]">
+        <PageTitle title="Opportunity should follow ability." lead="GrowthYari is building a way to hire people for what they can do, not for how well they describe it." className="[&_h1]:max-w-[10em]" />
+      </div>
 
-      <Split title={<>Hiring deserves <span className="serif text-green">better evidence.</span></>}>
-        <p>For years, resumes have been the starting point for discovering talent.</p>
-        <p>
-          Qualifications, experience, job titles and keywords often determine who receives an opportunity to demonstrate their abilities.
-        </p>
-        <p>But a resume is a description of someone&apos;s capabilities. It is not necessarily evidence of them.</p>
-        <p className="text-ink">Employers deserve a better way to understand talent. We believe that begins with evidence.</p>
-      </Split>
+      <Section>
+        <ReadAloud text="Someone who has sold for years can lose a job to a better resume. Someone who has never been given a chance can’t show what they would do with one. Both are the same problem. Nobody heard them. So we built a way to listen to everyone who applies." />
+      </Section>
 
-      <Container className="grid gap-px overflow-hidden rounded-[20px] border border-line bg-line sm:grid-cols-2 px-0">
-        <div className="bg-white p-8 sm:p-10">
-          <p className="font-mono text-[12px] text-ink/35">Mission</p>
-          <p className="mt-6 text-xl leading-snug tracking-tight sm:text-2xl">
-            To place demonstrated abilities at the centre of hiring decisions by giving employers the tools to define, assess and understand professional
-            competencies.
-          </p>
+      <Section>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="flex flex-col justify-between gap-14 rounded-[28px] bg-night p-[clamp(24px,4vw,56px)] text-white">
+            <h2 className="text-[clamp(28px,2.6vw,38px)]">Our mission</h2>
+            <p className="font-display text-[clamp(22px,2vw,29px)] leading-[1.3] tracking-[-0.02em]">
+              To put demonstrated ability at the centre of hiring, by giving employers the tools to define it, test it and understand it.
+            </p>
+          </div>
+          <div className="flex flex-col justify-between gap-14 rounded-[28px] bg-dusk p-[clamp(24px,4vw,56px)]">
+            <h2 className="text-[clamp(28px,2.6vw,38px)]">Our vision</h2>
+            <p className="font-display text-[clamp(22px,2vw,29px)] leading-[1.3] tracking-[-0.02em]">
+              A world where people earn trust by what they show, and where opportunity follows what they can do.
+            </p>
+          </div>
         </div>
-        <div className="bg-white p-8 sm:p-10">
-          <p className="font-mono text-[12px] text-ink/35">Vision</p>
-          <p className="mt-6 text-xl leading-snug tracking-tight sm:text-2xl">
-            A world where credibility is built through evidence, professional abilities are recognised through performance and opportunity follows demonstrated
-            potential.
-          </p>
-        </div>
-      </Container>
+      </Section>
 
-      <Stacked
-        title={
-          <>
-            What we are <span className="serif text-green">building.</span>
-          </>
-        }
-        lead="GrowthYari is an evidence-based hiring platform that combines employer-defined hiring requirements, practical assessments and AI-assisted competency evaluations. We help businesses look beyond traditional resume screening and discover abilities through meaningful evidence. Our approach is built around three principles."
-      >
-        <Cards
-          cols="sm:grid-cols-3"
-          items={[
-            { title: "Define what matters.", body: "Every business should be able to determine the abilities it needs." },
-            { title: "Discover demonstrated abilities.", body: "Every evaluation should be supported by meaningful evidence." },
-            { title: "Make informed decisions.", body: "Every employer should retain control over its hiring decisions." },
-          ]}
-        />
-      </Stacked>
+      <Section className="grid gap-x-18 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
+        <h2 className="lg:sticky lg:top-28 lg:self-start">What we believe.</h2>
+        <ul className="border-b border-rule">
+          {beliefs.map((b) => (
+            <li key={b.title} className="border-t border-rule py-7">
+              <h3 className="text-[clamp(26px,2.3vw,34px)] leading-[1.12]">{b.title}</h3>
+              <p className="mt-2.5 max-w-[52ch] text-[18px] text-mute">{b.text}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      <Stacked title={<>What we <span className="serif text-green">believe in.</span></>}>
-        <Cards
-          items={[
-            { title: "Evidence over assumptions.", body: "Professional abilities deserve to be demonstrated rather than simply claimed." },
-            { title: "Meaningful opportunities.", body: "Talent should be recognised through performance, not solely through qualifications or keywords." },
-            { title: "Technology with accountability.", body: "AI should provide context, transparency and support." },
-            { title: "Human judgement.", body: "Technology should improve human decisions, not replace them." },
-            { title: "Continuous improvement.", body: "A better hiring process begins with questioning existing assumptions and building more meaningful ways to evaluate talent." },
-          ]}
-        />
-      </Stacked>
+      <Section className="grid items-end gap-x-18 gap-y-6 lg:grid-cols-[1.35fr_1fr]">
+        <h2>We are starting in India, with jobs that happen on a call.</h2>
+        <p className="max-w-[46ch] text-[19px] text-mute">Sales, support and contact centres. Teams that hire often, in more than one language, and can’t afford to guess.</p>
+      </Section>
 
-      <Split title={<>Built for a better way of hiring.</>}>
-        <p>We are starting with evidence-based assessments for businesses in India, particularly roles where communication and customer-facing abilities matter.</p>
-        <p className="text-ink">Our ambition is to help make demonstrated abilities a more meaningful part of hiring decisions.</p>
-      </Split>
-
-      <ClosingBand
-        title={
-          <>
-            The future of hiring <span className="serif text-mint">is evidence-first.</span>
-          </>
-        }
-        lead="Join us in building a world where ability matters more than assumptions."
-        primary={{ label: "Start Hiring", href: demoHref }}
-        secondary={{ label: "Connect With Us", href: "/contact" }}
-      />
-    </Shell>
+      <EndBand title="Hire on evidence." lead="If you hire people who talk to customers, we would like to hear from you." second={{ href: "/contact", label: "Write to us" }} />
+    </SiteShell>
   );
 }

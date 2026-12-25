@@ -4,12 +4,12 @@ import { useEffect, useRef } from "react";
 import { cn } from "@/lib/cn";
 import { sendDemoRequest } from "@/lib/demo-request";
 import { volumes } from "@/lib/volumes";
-import { FormCard, FormEnd, FormField, Sent, fieldClass, required } from "./fields";
+import { FormCard, FormEnd, FormField, Sent, TrapField, fieldClass, required } from "./fields";
 import { useSend } from "./useSend";
 
 const companySizes = ["1–10 employees", "11–50 employees", "51–200 employees", "201–500 employees", "500+ employees"];
 
-/** Demo request form. Requests go to the Google Sheet (see lib/demo-request.ts). */
+/** Demo request form. Requests are saved as enquiries in the admin dashboard (see lib/demo-request.ts). */
 export function DemoForm() {
   const { state, onSubmit } = useSend(sendDemoRequest);
   const volume = useRef<HTMLSelectElement>(null);
@@ -28,7 +28,9 @@ export function DemoForm() {
     );
   return (
     <FormCard>
-      <form onSubmit={onSubmit} className="space-y-5">
+      {/* Without JavaScript the browser would put the answers in the page address; "post" keeps them out. */}
+      <form method="post" onSubmit={onSubmit} className="space-y-5">
+        <TrapField />
         <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
           <FormField label="Full name">
             <input {...required} name="name" autoComplete="name" className={fieldClass} />

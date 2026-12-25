@@ -1,6 +1,8 @@
 import type { FormEvent, InvalidEvent, ReactNode } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
+import { TRAP_FIELD } from "@/lib/forms";
+import { useReady } from "@/lib/use-ready";
 
 export const fieldClass =
   "h-12.5 w-full rounded-xl border border-[#cdc3d5] bg-white px-4 text-[16px] text-ink outline-none transition-shadow focus:border-ink focus:ring-4 focus:ring-rose/30";
@@ -30,6 +32,18 @@ export const required = {
   onInput: (e: FormEvent<Control>) => e.currentTarget.setCustomValidity(""),
 };
 
+/** Hidden from people and screen readers; only bots fill it in (see lib/forms.ts). */
+export function TrapField() {
+  return (
+    <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
+      <label>
+        Leave this empty
+        <input type="text" name={TRAP_FIELD} tabIndex={-1} autoComplete="off" />
+      </label>
+    </div>
+  );
+}
+
 /** The white card both forms sit in. */
 export function FormCard({ children }: { children: ReactNode }) {
   return <div className="rounded-[28px] bg-white p-[clamp(20px,2.8vw,40px)] text-ink">{children}</div>;
@@ -49,6 +63,7 @@ export function Sent({ title, children }: { title: string; children: ReactNode }
 
 /** Error line, submit button and the privacy line at the end of a form. */
 export function FormEnd({ failed, sending, label }: { failed: boolean; sending: boolean; label: string }) {
+  const ready = useReady();
   return (
     <>
       {failed && (
@@ -56,7 +71,7 @@ export function FormEnd({ failed, sending, label }: { failed: boolean; sending: 
           We couldn’t send that. Please try again.
         </p>
       )}
-      <button type="submit" disabled={sending} className="min-h-13 w-full rounded-full bg-ink text-[17px] font-medium text-white transition-colors hover:bg-night-2 disabled:opacity-60">
+      <button type="submit" disabled={!ready || sending} className="min-h-13 w-full rounded-full bg-ink text-[17px] font-medium text-white transition-colors hover:bg-night-2 disabled:opacity-60">
         {sending ? "Sending…" : label}
       </button>
       <p className="text-center text-[14px] text-mute">

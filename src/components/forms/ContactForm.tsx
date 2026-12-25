@@ -2,12 +2,12 @@
 
 import { cn } from "@/lib/cn";
 import { sendContactMessage } from "@/lib/demo-request";
-import { FormCard, FormEnd, FormField, Sent, fieldClass, required } from "./fields";
+import { FormCard, FormEnd, FormField, Sent, TrapField, fieldClass, required } from "./fields";
 import { useSend } from "./useSend";
 
 const topics = ["The product", "Pricing", "Working together", "Help with my account", "Something else"];
 
-/** Contact form. Messages go to the same Google Sheet as demo requests (see lib/demo-request.ts). */
+/** Contact form. Messages are saved as enquiries in the admin dashboard (see lib/demo-request.ts). */
 export function ContactForm() {
   const { state, onSubmit } = useSend(sendContactMessage);
   if (state === "sent")
@@ -18,7 +18,9 @@ export function ContactForm() {
     );
   return (
     <FormCard>
-      <form onSubmit={onSubmit} className="space-y-5">
+      {/* Without JavaScript the browser would put the answers in the page address; "post" keeps them out. */}
+      <form method="post" onSubmit={onSubmit} className="space-y-5">
+        <TrapField />
         <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
           <FormField label="Full name">
             <input {...required} name="name" autoComplete="name" className={fieldClass} />

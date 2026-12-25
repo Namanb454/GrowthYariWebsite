@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Shell, PageIntro, Stacked, Cards } from "@/components/marketing/Page";
-import { ContactForm } from "@/components/sections/ContactForm";
-import { Button, Container } from "@/components/ui/primitives";
+import Link from "next/link";
+import { ContactForm } from "@/components/forms/ContactForm";
+import { SiteShell } from "@/components/site/SiteShell";
+import { PageTitle } from "@/components/ui/sections";
 import { demoHref } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -9,54 +10,37 @@ export const metadata: Metadata = {
   description: "Connect with GrowthYari for product enquiries, pricing, technical support and business partnerships.",
 };
 
+const routes = [
+  { title: "Want to see it working?", text: "Book a demo and we will show you a test for one of your roles.", href: demoHref, link: "Book a demo" },
+  { title: "Want a price?", text: "Tell us how many people you want to test.", href: "/pricing", link: "See pricing" },
+];
+
 export default function ContactPage() {
   return (
-    <Shell>
-      <PageIntro
-        label="Let's connect"
-        title={
-          <>
-            Let&apos;s talk about <span className="serif text-mint">your hiring requirements.</span>
-          </>
-        }
-        lead={[
-          "Whether you are exploring evidence-based hiring, planning your next recruitment drive or have questions about GrowthYari, we would love to hear from you.",
-        ]}
-      />
-
-      <Stacked title={<>How can we help?</>}>
-        <Cards
-          cols="sm:grid-cols-2 lg:grid-cols-4"
-          items={[
-            { title: "Product enquiries", body: "Understand how GrowthYari works and how it can fit into your hiring process." },
-            { title: "Sales and pricing", body: "Discuss your assessment requirements, credit purchases and expected hiring volume." },
-            { title: "Business partnerships", body: "Explore opportunities to collaborate and bring evidence-based hiring to more businesses." },
-            { title: "Technical support", body: "Get assistance with your GrowthYari account, assessments or platform-related questions." },
-          ]}
-        />
-      </Stacked>
-
-      <section className="relative border-t border-line py-16 sm:py-24">
-        <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div className="lg:pt-6">
-            <h2 className="text-3xl leading-[1.08] tracking-tight sm:text-4xl">
-              Get in <span className="serif text-green">touch.</span>
-            </h2>
-            <div className="mt-10 rounded-[20px] border border-line bg-surface p-7">
-              <p className="text-lg tracking-tight">Prefer to see the product in action?</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted">
-                Book a personalised demonstration and explore how GrowthYari can support your hiring requirements.
-              </p>
-              <div className="mt-6">
-                <Button href={demoHref} variant="dark" arrow>
-                  Book a Demo
-                </Button>
-              </div>
-            </div>
-          </div>
+    <SiteShell>
+      <div className="wrap grid gap-[clamp(36px,5vw,88px)] pt-[clamp(108px,16vh,168px)] pb-[clamp(72px,9vw,136px)] lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <PageTitle title="Talk to us." lead="Ask about the product, pricing or your account." />
+          <ul className="mt-12 max-w-[30rem] border-b border-rule">
+            {routes.map((r) => (
+              <li key={r.href} className="border-t border-rule py-6">
+                <h2 className="text-[24px] leading-[1.2] tracking-[-0.025em]">{r.title}</h2>
+                <p className="mt-1.5 text-mute">{r.text}</p>
+                <Link href={r.href} className="mt-3 inline-block font-medium underline decoration-1 underline-offset-4 hover:decoration-2">
+                  {r.link}
+                </Link>
+              </li>
+            ))}
+            <li className="border-t border-rule py-6">
+              <h2 className="text-[24px] leading-[1.2] tracking-[-0.025em]">Applying for a job?</h2>
+              <p className="mt-1.5 text-mute">Open the link your employer sent you. For questions about the job itself, please ask them. We don’t make hiring decisions.</p>
+            </li>
+          </ul>
+        </div>
+        <div className="self-start rounded-[34px] bg-blush p-[clamp(8px,1.4vw,20px)]">
           <ContactForm />
-        </Container>
-      </section>
-    </Shell>
+        </div>
+      </div>
+    </SiteShell>
   );
 }

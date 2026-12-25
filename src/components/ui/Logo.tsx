@@ -6,21 +6,21 @@ const STROKES =
 
 import { cn } from "@/lib/cn";
 
-/** The GrowthYari mark. `light` swaps it for dark backgrounds: white blob, green strokes. */
-export function LogoMark({ className, light }: { className?: string; light?: boolean }) {
+/** The GrowthYari mark. The blob takes the text colour; `cut` is the colour of the strokes inside it. */
+export function LogoMark({ className, cut = "#fff" }: { className?: string; cut?: string }) {
   return (
     <svg viewBox="0 0 966 966" className={cn("size-8 shrink-0", className)} aria-hidden>
-      <path d={BLOB} fill={light ? "#fff" : "#2d4837"} />
-      <path d={STROKES} fill={light ? "#2d4837" : "#fff"} />
+      <path d={BLOB} fill="currentColor" />
+      <path d={STROKES} fill={cut} />
     </svg>
   );
 }
 
-export function Logo({ className, light }: { className?: string; light?: boolean }) {
+export function Logo({ className, cut }: { className?: string; cut?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2", className)}>
-      <LogoMark light={light} />
-      <span className={cn("text-[19px] font-semibold tracking-[-0.04em]", light ? "text-white" : "text-ink")}>GrowthYari</span>
+    <span className={cn("inline-flex items-center gap-2.5 font-display text-[20px] font-semibold tracking-[-0.03em]", className)}>
+      <LogoMark cut={cut} />
+      GrowthYari
     </span>
   );
 }

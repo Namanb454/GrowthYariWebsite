@@ -1,97 +1,61 @@
 import type { Metadata } from "next";
-import { Shell, PageIntro, Cards, Split, ClosingBand } from "@/components/marketing/Page";
-import { demoHref } from "@/lib/site";
+import Link from "next/link";
+import { SiteShell } from "@/components/site/SiteShell";
+import { EndBand, Heading, PageTitle, Section } from "@/components/ui/sections";
+import { customers } from "@/lib/customers";
 
 export const metadata: Metadata = {
   title: "Role-Specific Hiring Solutions — GrowthYari",
   description: "Explore evidence-based hiring approaches for sales, D2C businesses and customer-facing teams in India.",
 };
 
+const tests: Record<string, string> = {
+  "/solutions/d2c": "Finding the real worry behind the price",
+  "/solutions/inside-sales": "Earning one more minute from a busy person",
+  "/solutions/customer-support": "Staying calm and fixing the problem",
+  "/solutions/bpo": "Clear, patient calls, all day long",
+  "/solutions/business-development": "Listening before pitching a partnership",
+};
+
 export default function SolutionsPage() {
   return (
-    <Shell>
-      <PageIntro
-        label="Different businesses. Different hiring needs."
-        title={
-          <>
-            Hire for the abilities <span className="serif text-mint">your business depends on.</span>
-          </>
-        }
-        lead={[
-          "Every business has different customers, challenges and expectations. Your hiring process should reflect those differences.",
-          "GrowthYari helps organisations design assessments around the competencies that matter to their teams.",
-        ]}
-        primary={{ label: "Explore Solutions", href: "#audiences" }}
-        secondary={{ label: "Book a Demo", href: demoHref }}
-      />
+    <SiteShell>
+      <div className="wrap pt-[clamp(120px,20vh,196px)]">
+        <PageTitle
+          title="For teams who talk to customers."
+          lead="If the job happens on a call, you should hear the call before you hire. Pick your team and meet the customer your applicants will face."
+          className="[&_h1]:max-w-[10em]"
+        />
+        <ul className="mt-[clamp(48px,6vw,88px)] border-b border-rule">
+          {Object.values(customers).map((c) => (
+            <li key={c.href} className="border-t border-rule">
+              <Link
+                href={c.href}
+                className="group -mx-4 grid items-center gap-x-10 gap-y-2 rounded-[20px] px-4 py-[clamp(20px,2.6vw,36px)] transition-colors hover:bg-blush focus-visible:bg-blush md:grid-cols-[1fr_1fr]"
+              >
+                <span>
+                  <span className="block font-display text-[clamp(32px,4.4vw,62px)] leading-[1.02] font-medium tracking-[-0.045em]">{c.team}</span>
+                  <span className="mt-2 block text-[18px] text-mute group-hover:text-[#6c4551]">{tests[c.href]}</span>
+                </span>
+                <span className="text-[19px] leading-[1.4]" lang={c.language === "Hindi" ? "hi" : undefined}>
+                  <span className="mb-0.5 block text-[15px] text-mute group-hover:text-[#6c4551]" lang="en">
+                    {c.name}, the AI customer
+                  </span>
+                  “{c.turns[0].text}”
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-      <section id="audiences" className="relative scroll-mt-16 border-t border-line py-16 sm:py-24">
-        <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12">
-          <h2 className="max-w-3xl text-3xl leading-[1.08] tracking-tight sm:text-4xl">
-            Built around <span className="serif text-green">real workplace performance.</span>
-          </h2>
-          <div className="mt-14">
-            <Cards
-              items={[
-                {
-                  title: "D2C businesses",
-                  body: "Evaluate applicants on customer discovery, product communication, objection handling and sales conversations.",
-                  href: "/solutions/d2c",
-                  linkLabel: "Explore D2C Hiring",
-                },
-                {
-                  title: "Inside sales teams",
-                  body: "Understand how applicants communicate value, identify customer needs and handle sales objections.",
-                  href: "/solutions/inside-sales",
-                  linkLabel: "Explore Inside Sales Hiring",
-                },
-                {
-                  title: "Customer support teams",
-                  body: "Assess communication, empathy, problem-solving and customer interaction.",
-                  href: "/solutions/customer-support",
-                  linkLabel: "Discuss Customer Support Hiring",
-                },
-                {
-                  title: "BPOs and contact centres",
-                  body: "Evaluate conversation skills, situational judgement and professional communication.",
-                  href: "/solutions/bpo",
-                  linkLabel: "Discuss BPO Hiring",
-                },
-                {
-                  title: "Business development teams",
-                  body: "Discover abilities in prospect communication, discovery and relationship-building.",
-                  href: "/solutions/business-development",
-                  linkLabel: "Discuss Business Development Hiring",
-                },
-              ]}
-            />
-          </div>
-        </div>
-      </section>
+      <Section>
+        <Heading title="Don’t see your team?">
+          If people in the role speak to customers, it can probably be tested. Tell us about the job and we will tell you honestly if GrowthYari fits.
+        </Heading>
+      </Section>
 
-      <Split title={<>The same job title doesn&apos;t always mean the same job.</>}>
-        <p>A sales executive in a D2C business may need different abilities from a sales executive in a B2B organisation.</p>
-        <p className="text-ink">
-          GrowthYari&apos;s Hiring Thesis approach helps you define the competencies relevant to your own business instead of relying on a one-size-fits-all
-          assessment.
-        </p>
-      </Split>
-
-      <Split title={<>Create assessments that reflect your workplace.</>}>
-        <p className="serif text-2xl text-ink">Your customer scenarios. Your business challenges. Your competency requirements.</p>
-        <p>Give applicants an opportunity to demonstrate their readiness through activities that reflect your expectations.</p>
-      </Split>
-
-      <ClosingBand
-        title={
-          <>
-            Let&apos;s build a hiring process <span className="serif text-mint">around your business.</span>
-          </>
-        }
-        lead="Tell us about the roles you are hiring for and discover how evidence-based assessments can support your requirements."
-        primary={{ label: "Start Hiring", href: demoHref }}
-        secondary={{ label: "Book a Demo", href: demoHref }}
-      />
-    </Shell>
+      <EndBand title="Meet your AI customer." lead="Tell us who your team talks to. We will show you a call that sounds like them." second={{ href: "/contact", label: "Ask a question" }} />
+    </SiteShell>
   );
 }

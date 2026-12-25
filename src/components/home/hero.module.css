@@ -1,0 +1,234 @@
+.hero {
+  --part: 0;
+  position: relative;
+  background: #6a4690;
+  color: #fff;
+}
+
+/* ---------- the sky: two still layers, one behind the product and one in front ---------- */
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.front {
+  z-index: 2;
+}
+.view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.sky {
+  background:
+    radial-gradient(70vw 46vh at 50% 88%, rgb(255 214 196 / 0.85), transparent 70%),
+    linear-gradient(#25143a, #41275f 26%, #65438c 50%, #a5659b 70%, #ec8f9f 86%, #ffc5b4);
+}
+.cloud {
+  position: absolute;
+  will-change: transform;
+}
+.cloud i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: center / 100% 100% no-repeat;
+  animation: drift 24s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from {
+    transform: translate(-1.1%, 0.5%);
+  }
+  to {
+    transform: translate(1.1%, -0.6%);
+  }
+}
+.left {
+  left: -13vw;
+  bottom: -5vh;
+  width: max(62vw, 74vh);
+  aspect-ratio: 1500 / 1100;
+  transform-origin: 0 100%;
+  transform: translate(calc(var(--part) * -84%), calc(var(--part) * 22%)) scale(calc(1 + var(--part) * 0.16));
+}
+.left i {
+  background-image: url("./clouds/left.webp");
+}
+.right {
+  right: -13vw;
+  bottom: -7vh;
+  width: max(60vw, 72vh);
+  aspect-ratio: 1500 / 1100;
+  transform-origin: 100% 100%;
+  transform: translate(calc(var(--part) * 84%), calc(var(--part) * 22%)) scale(calc(1 + var(--part) * 0.16));
+}
+.right i {
+  background-image: url("./clouds/right.webp");
+  animation-duration: 29s;
+  animation-direction: alternate-reverse;
+}
+.far {
+  left: 50%;
+  bottom: -9vh;
+  width: max(96vw, 120vh);
+  aspect-ratio: 2000 / 760;
+  opacity: 0.94;
+  transform: translate(-50%, calc(var(--part) * 26%)) scale(calc(1 + var(--part) * 0.06));
+}
+.far i {
+  background-image: url("./clouds/bank.webp");
+  animation-duration: 38s;
+}
+.wisp {
+  left: 3vw;
+  bottom: 45vh;
+  width: max(27vw, 220px);
+  aspect-ratio: 1300 / 460;
+  opacity: 0.5;
+  transform: translate(calc(var(--part) * -40%), calc(var(--part) * -60%));
+}
+.wisp i {
+  background-image: url("./clouds/wisp.webp");
+  animation-duration: 33s;
+}
+.puff {
+  right: 6vw;
+  bottom: 56vh;
+  width: max(15vw, 130px);
+  aspect-ratio: 900 / 560;
+  opacity: 0.55;
+  transform: translate(calc(var(--part) * 50%), calc(var(--part) * -90%));
+}
+.puff i {
+  background-image: url("./clouds/puff.webp");
+  animation-duration: 27s;
+  animation-direction: alternate-reverse;
+}
+/* Less motion: the clouds stay still behind the product instead of parting. */
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    --part: 0 !important;
+  }
+  .front {
+    z-index: 0;
+  }
+}
+/* The sky goes back to night before the next section. */
+.dusk {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  height: 50vh;
+  background: linear-gradient(transparent, rgb(74 40 104 / 0.62) 30%, rgb(42 22 58 / 0.93) 62%, var(--color-night) 94%);
+  pointer-events: none;
+}
+
+/* ---------- the words ---------- */
+.content {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 66vh;
+}
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  padding-top: clamp(112px, 17vh, 190px);
+  text-align: center;
+}
+.top h1 {
+  max-width: 9.4em;
+  font-size: clamp(44px, min(7vw, 12.5vh), 108px);
+  line-height: 0.97;
+}
+.top p {
+  max-width: 47ch;
+  margin-top: clamp(18px, 3vh, 28px);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(20px, 3.4vh, 32px);
+}
+.links a:last-child {
+  background: rgb(37 20 58 / 0.55);
+}
+.links a:last-child:hover {
+  background: rgb(37 20 58 / 0.8);
+}
+
+/* ---------- the product: a little wider than the page's text ---------- */
+.product {
+  width: min(1360px, 100vw - 40px);
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+/* On short, wide screens the clouds sit lower, so they stay under the words. */
+@media (min-width: 1081px) {
+  .left {
+    bottom: min(-5vh, 54vh - 37vw);
+  }
+  .right {
+    bottom: min(-7vh, 52vh - 37vw);
+  }
+  .far {
+    bottom: min(-2vh, 37vh - 29.2vw);
+  }
+}
+/* Between a phone and a laptop the clouds need more height. */
+@media (max-width: 1080px) and (min-width: 721px) {
+  .left {
+    left: -30vw;
+    width: 88vw;
+  }
+  .right {
+    right: -30vw;
+    width: 86vw;
+  }
+  .far {
+    width: 150vw;
+  }
+}
+@media (max-width: 720px) {
+  .top {
+    min-height: 600px;
+    padding-top: 108px;
+  }
+  .left {
+    left: -78vw;
+    width: 168vw;
+  }
+  .right {
+    right: -76vw;
+    width: 164vw;
+  }
+  .far {
+    bottom: -2vh;
+    width: 240vw;
+  }
+  .wisp {
+    bottom: 40vh;
+    opacity: 0.35;
+  }
+  .puff {
+    display: none;
+  }
+  .links a {
+    min-height: 48px;
+    padding: 0 18px;
+    font-size: 16px;
+  }
+  .product {
+    width: calc(100vw - 20px);
+  }
+}

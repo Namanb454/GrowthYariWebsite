@@ -1,28 +1,23 @@
-import { Shell } from "@/components/marketing/Page";
-import { Button, Container, Label } from "@/components/ui/primitives";
+import { SiteShell } from "@/components/site/SiteShell";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export default function NotFound() {
   return (
-    <Shell>
-      <section className="relative overflow-hidden bg-night pt-40 pb-32 text-white">
-        <div className="pointer-events-none absolute inset-0 grid-lines-dark [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
-        <Container className="relative text-center">
-          <div className="flex justify-center">
-            <Label dark>404</Label>
+    <SiteShell start="night">
+      <div data-tone="night" className="bg-night text-white">
+        <div className="wrap flex min-h-[82svh] flex-col justify-center pt-28 pb-16">
+          <h1 className="max-w-[9em]">Nobody picked up.</h1>
+          <p className="mt-7 max-w-[44ch] text-[clamp(18px,1.45vw,21px)] text-haze">This page doesn’t exist, or it has moved. If you followed a job link, check it with the employer who sent it.</p>
+          <div className="mt-9 flex flex-wrap gap-2.5">
+            <ButtonLink href="/" look="light">
+              Go to the homepage
+            </ButtonLink>
+            <ButtonLink href="/contact" look="ghost">
+              Tell us about it
+            </ButtonLink>
           </div>
-          <h1 className="mx-auto mt-5 max-w-3xl text-[2.6rem] leading-[1.02] text-balance sm:text-6xl">
-            Looks like you&apos;ve taken <span className="serif text-mint">a different path.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-white/65">
-            The page you&apos;re looking for may have moved or no longer exists.
-          </p>
-          <div className="mt-10 flex justify-center">
-            <Button href="/" variant="light" size="lg">
-              Back to Homepage
-            </Button>
-          </div>
-        </Container>
-      </section>
-    </Shell>
+        </div>
+      </div>
+    </SiteShell>
   );
 }

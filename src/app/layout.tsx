@@ -1,26 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Doto, Geist, Inter, Inter_Tight, Noto_Sans_Devanagari } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
+/* The product's own typeface. Only used inside pictures of the product. */
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-  display: "swap",
-});
+/* The product's dotted numbers. */
+const doto = Doto({ subsets: ["latin"], weight: "800", variable: "--font-doto", display: "swap", preload: false });
+/* Hindi lines in the sample calls. */
+const devanagari = Noto_Sans_Devanagari({ subsets: ["devanagari"], variable: "--font-deva", display: "swap", preload: false });
+
+const title = "GrowthYari — Evidence-Based Hiring Platform";
+const description =
+  "GrowthYari builds evidence of what each sales and support applicant can do, from customer calls to emails, and shares it with your hiring team before the interview.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  alternates: { canonical: "/" },
+  title,
+  description,
   twitter: { card: "summary_large_image" },
-  title: "GrowthYari — Evidence-Based Hiring Platform",
-  description:
-    "Hire based on demonstrated abilities, not just resumes. Create role-specific assessments and make evidence-backed hiring decisions with GrowthYari.",
   keywords: [
+    "evidence-based hiring",
+    "skills evidence for sales hiring",
     "AI interview for sales hiring",
     "voice AI interview India",
     "BPO hiring assessment",
@@ -28,22 +31,14 @@ export const metadata: Metadata = {
     "customer support hiring test",
     "Hinglish AI interviewer",
   ],
-  openGraph: {
-    title: "GrowthYari — Evidence-Based Hiring Platform",
-    description:
-      "Hire based on demonstrated abilities, not just resumes. Create role-specific assessments and make evidence-backed hiring decisions with GrowthYari.",
-    type: "website",
-    locale: "en_IN",
-  },
+  openGraph: { title, description, type: "website", locale: "en_IN" },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#07090a",
-};
+export const viewport: Viewport = { themeColor: "#150c1b" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
+    <html lang="en" className={`${inter.variable} ${interTight.variable} ${geist.variable} ${doto.variable} ${devanagari.variable}`}>
       <body>{children}</body>
     </html>
   );

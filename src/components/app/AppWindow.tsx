@@ -47,16 +47,14 @@ function Cursor({ t, steps }: { t: number; steps: Clip["cursor"] }) {
 }
 
 /** One screen of the product inside its window, at time `t` of its clip. */
-export function AppWindow({ clip: name, t, id, labelledBy }: { clip: ClipName; t: number; id?: string; labelledBy?: string }) {
+function AppWindow({ clip: name, t }: { clip: ClipName; t: number }) {
   const clip: Clip = clips[name];
   const toReview = name === "evidence" || (name === "applicants" && t >= 5.6) ? 23 : 24;
   return (
     <div className={s.frame}>
     <div
-      id={id}
-      role={labelledBy ? "tabpanel" : "group"}
-      aria-labelledby={labelledBy}
-      aria-label={labelledBy ? undefined : "GrowthYari product, sample"}
+      role="group"
+      aria-label="GrowthYari product, sample"
       className={cn(s.window, clip.solo && s.solo)}
     >
       <div className={s.side} aria-hidden>

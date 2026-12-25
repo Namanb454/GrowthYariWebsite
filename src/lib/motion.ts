@@ -2,15 +2,25 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 
-const query = "(prefers-reduced-motion: reduce)";
-const subscribe = (cb: () => void) => {
-  const m = window.matchMedia(query);
-  m.addEventListener("change", cb);
-  return () => m.removeEventListener("change", cb);
-};
+/** True while the media query matches. False on the server. */
+export function useMedia(query: string) {
+  const subscribe = useCallback(
+    (cb: () => void) => {
+      const m = window.matchMedia(query);
+      m.addEventListener("change", cb);
+      return () => m.removeEventListener("change", cb);
+    },
+    [query],
+  );
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
 
 /** True when the visitor has asked their device for less motion. */
-export const useStill = () => useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
+export const useStill = () => useMedia("(prefers-reduced-motion: reduce)");
 
 /** True while any part of the element is on screen. */
 export function useOnScreen(ref: RefObject<HTMLElement | null>, threshold = 0) {

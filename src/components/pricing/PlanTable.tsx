@@ -1,6 +1,6 @@
 import { Check, Minus } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { comparison, gst, plans, rupees, type Cell } from "@/lib/pricing";
+import { comparison, plans, rupees, type Cell } from "@/lib/pricing";
 
 function Value({ cell, dark }: { cell: Cell; dark?: boolean }) {
   if (typeof cell === "string") return cell;
@@ -32,7 +32,7 @@ export function PlanTable() {
               <th key={p.name} scope="col" className={cn("px-5 pt-6 pb-5 font-normal", p.popular && "rounded-t-[22px] bg-night text-white")}>
                 <span className="block font-display text-[21px] leading-tight font-medium tracking-[-0.02em]">{p.name}</span>
                 <span className={cn("mt-1.5 block text-[14px]", p.popular ? "text-haze" : "text-mute")}>
-                  {typeof p.price === "number" ? `${rupees(p.price)} ${p.unit}` : p.unit ? `${p.price}. ${p.unit}` : p.price} <span className="whitespace-nowrap">{gst}</span>
+                  {typeof p.price === "number" ? `${rupees(p.price)} ${p.unit}` : p.unit ? `${p.price}. ${p.unit}` : p.price}
                 </span>
               </th>
             ))}

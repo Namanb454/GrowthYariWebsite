@@ -1,0 +1,45 @@
+.player {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 14px;
+  background: var(--color-app-ink);
+  color: #fff;
+  font: 400 13px/1.4 var(--font-app);
+  font-variant-numeric: tabular-nums;
+}
+.go {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-app-ink);
+}
+.go svg {
+  fill: currentColor;
+}
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+}
+.wave i {
+  flex: 1;
+  border-radius: 3px;
+  background: #fff;
+  opacity: 0.36;
+}
+.wave i[data-on] {
+  opacity: 1;
+}
+@container (max-width: 420px) {
+  .wave i:nth-child(even) {
+    display: none;
+  }
+}

@@ -98,7 +98,7 @@ export function SiteHeader({ start }: { start: "night" | "day" }) {
         <nav aria-label="Main" className="hidden gap-1 lg:flex" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMenu(null)}>
           {nav.map((g) => {
             const on = menu === g.label;
-            const style = "inline-flex h-11 items-center gap-1 rounded-full px-4 text-[16px]";
+            const style = "inline-flex h-11 items-center gap-1 rounded-full px-3 text-[16px] whitespace-nowrap xl:px-4";
             if (!g.links)
               return (
                 <Link key={g.label} href={g.href} className={cn(style, "decoration-1 underline-offset-6 hover:underline")}>
@@ -145,7 +145,7 @@ export function SiteHeader({ start }: { start: "night" | "day" }) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-5">
-          <a href={loginHref} className="hidden h-11 items-center text-[16px] decoration-1 underline-offset-6 hover:underline sm:inline-flex">
+          <a href={loginHref} className="hidden h-11 items-center text-[16px] whitespace-nowrap decoration-1 underline-offset-6 hover:underline sm:inline-flex">
             Log in
           </a>
           <ButtonLink href={demoHref} look={dark ? "light" : "dark"} small className="max-[350px]:px-3.5 max-[350px]:text-[14px]">

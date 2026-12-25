@@ -15,7 +15,7 @@ const num = (n: number) => n.toLocaleString("en-IN");
 
 /** Given once to every new employer, whichever plan they choose. */
 const free = { credits: 1000, perAssessment: 250 };
-const payg = { perAssessment: 250 };
+const payg = { perAssessment: 250, days: 90 };
 const pro = { price: 9999, credits: 9999, perAssessment: 200 };
 const premium = { price: 24999, credits: 24999, perAssessment: 160 };
 const aiRedrafts = 5;
@@ -24,6 +24,7 @@ const aiRedrafts = 5;
 const most = (p: { credits: number; perAssessment: number }) => Math.floor(p.credits / p.perAssessment);
 const freeCredits = `${num(free.credits)} free credits, once, after you log in`;
 const sharedCredits = "Company Rounds use the same credits.";
+const monthlyCredits = "Credits last for the month. No rollover";
 
 export type Plan = {
   name: string;
@@ -46,7 +47,7 @@ export const plans: Plan[] = [
     price: "No monthly price",
     unit: "Buy credits",
     gives: `${num(payg.perAssessment)} credits per assessment`,
-    points: [freeCredits, "Credits valid for 12 months", "1 seat", "1 active job"],
+    points: [freeCredits, `Credits valid for ${payg.days} days`, "1 seat", "1 active job"],
     cta: { label: "Get started", href: signupHref },
   },
   {
@@ -55,7 +56,7 @@ export const plans: Plan[] = [
     unit: "a month",
     gives: `Up to ${most(pro)} assessments a month`,
     note: sharedCredits,
-    points: [freeCredits, `${num(pro.credits)} credits a month`, `${num(pro.perAssessment)} credits per assessment`, "3 seats", "3 active jobs", "Unused credits roll over for 1 month"],
+    points: [freeCredits, `${num(pro.credits)} credits a month`, `${num(pro.perAssessment)} credits per assessment`, "3 seats", "3 active jobs", monthlyCredits],
     cta: { label: "Get started", href: signupHref },
     popular: true,
   },
@@ -65,7 +66,7 @@ export const plans: Plan[] = [
     unit: "a month",
     gives: `Up to ${most(premium)} assessments a month`,
     note: sharedCredits,
-    points: [freeCredits, `${num(premium.credits)} credits a month`, `${num(premium.perAssessment)} credits per assessment`, "10 seats", "Multiple active jobs", "Unused credits roll over for 1 month"],
+    points: [freeCredits, `${num(premium.credits)} credits a month`, `${num(premium.perAssessment)} credits per assessment`, "10 seats", "Multiple active jobs", monthlyCredits],
     cta: { label: "Get started", href: signupHref },
   },
   {
@@ -121,7 +122,7 @@ export const pricingFaqs = [
     a: `No. Each assessment uses a fixed number of credits for your plan, charged when it starts: ${payg.perAssessment} on Pay as you go, ${pro.perAssessment} on Pro, ${premium.perAssessment} on Premium.`,
   },
   { q: "What do I get free?", a: `${num(free.credits)} credits, once, after you log in as an employer. Each assessment on your free credits uses ${free.perAssessment}, so they cover up to ${most(free)} assessments. No card needed.` },
-  { q: "What happens to unused credits?", a: "Pay as you go credits last 12 months. Pro and Premium credits roll over for 1 month." },
+  { q: "What happens to unused credits?", a: `Pay as you go credits last ${payg.days} days. Pro and Premium credits last for the month. Unused credits don’t roll over.` },
   { q: "Is GST included?", a: "No, 18% GST is added at checkout. Businesses can claim it as input credit." },
   { q: "What is a Company Round?", a: "An extra round built for your role, charged in credits per candidate." },
   { q: "Can I redraft a job description with AI?", a: `Yes, up to ${aiRedrafts} AI redrafts per job description and per hiring thesis. You can always edit by hand.` },

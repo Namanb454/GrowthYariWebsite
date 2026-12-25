@@ -1,10 +1,10 @@
 import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { cn } from "@/lib/cn";
-import { gst, plans, rupees, type Plan } from "@/lib/pricing";
+import { plans, rupees, type Plan } from "@/lib/pricing";
 
 /** One plan. Its rows sit on the grid's own rows, so prices, lists and buttons line up across cards. */
-function PlanCard({ plan, className }: { plan: Plan; className?: string }) {
+function PlanCard({ plan }: { plan: Plan }) {
   const dark = plan.popular;
   const quiet = dark ? "text-haze" : plan.name === "Custom" ? "text-[#6c4551]" : "text-mute";
   return (
@@ -12,7 +12,6 @@ function PlanCard({ plan, className }: { plan: Plan; className?: string }) {
       className={cn(
         "row-span-6 grid grid-rows-subgrid gap-0 rounded-[26px] p-[clamp(20px,1.6vw,24px)]",
         dark ? "bg-night text-white" : plan.name === "Custom" ? "bg-blush" : "bg-wash",
-        className,
       )}
     >
       <div className="flex min-h-8 flex-wrap items-center justify-between gap-2">
@@ -26,9 +25,7 @@ function PlanCard({ plan, className }: { plan: Plan; className?: string }) {
           <span className="text-[25px] leading-[1.05] tracking-[-0.035em] text-balance">{plan.price}</span>
         )}
       </p>
-      <p className={cn("mt-2.5 text-[15px] leading-snug", quiet)}>
-        {plan.unit} <span className="whitespace-nowrap">{gst}</span>
-      </p>
+      <p className={cn("mt-2.5 text-[15px] leading-snug", quiet)}>{plan.unit}</p>
       <div className="mt-6">
         <p className="text-[18px] leading-snug font-medium">{plan.gives}</p>
         {plan.note && <p className={cn("mt-1.5 text-[14px] leading-snug", quiet)}>{plan.note}</p>}
@@ -49,12 +46,12 @@ function PlanCard({ plan, className }: { plan: Plan; className?: string }) {
   );
 }
 
-/** All plans together: one row on wide screens, three over two on laptops, stacked on phones. */
+/** All plans together: one row on wide screens, two by two on laptops and tablets, stacked on phones. */
 export function PlanCards() {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6 xl:grid-cols-5">
-      {plans.map((p, i) => (
-        <PlanCard key={p.name} plan={p} className={cn(i < 3 ? "lg:col-span-2" : "lg:col-span-3", i === plans.length - 1 && "sm:col-span-2 lg:col-span-3", "xl:col-span-1")} />
+    <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      {plans.map((p) => (
+        <PlanCard key={p.name} plan={p} />
       ))}
     </ul>
   );

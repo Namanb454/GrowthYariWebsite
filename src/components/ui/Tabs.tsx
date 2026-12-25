@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type KeyboardEvent } from "react";
+import { useRef, type KeyboardEvent, type MouseEvent } from "react";
 
 /** Keyboard and focus behaviour for a row or column of tabs. Spread `tab(i)` on each button. */
 export function useTabs(count: number, selected: number, select: (i: number) => void, id: string) {
@@ -15,7 +15,11 @@ export function useTabs(count: number, selected: number, select: (i: number) => 
     "aria-controls": `${id}-panel`,
     "aria-selected": selected === i,
     tabIndex: selected === i ? 0 : -1,
-    onClick: () => select(i),
+    onClick: (e: MouseEvent<HTMLButtonElement>) => {
+      select(i);
+      /* When the tabs are a row you can swipe, bring a half-hidden one into view. */
+      e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
+    },
     onKeyDown: (e: KeyboardEvent) => {
       const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       if (!step) return;

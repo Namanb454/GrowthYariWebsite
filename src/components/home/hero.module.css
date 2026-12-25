@@ -169,8 +169,7 @@
 /* ---------- the product: a little wider than the page's text ---------- */
 .product {
   width: min(1360px, 100vw - 40px);
-  margin-left: 50%;
-  transform: translateX(-50%);
+  margin-left: calc(50% - min(680px, 50vw - 20px));
 }
 
 /* On short, wide screens the clouds sit lower, so they stay under the words. */
@@ -199,36 +198,60 @@
     width: 150vw;
   }
 }
+/* Phones: the words sit in the middle of the open sky, and the clouds stay below them on every screen height. */
 @media (max-width: 720px) {
   .top {
-    min-height: 600px;
-    padding-top: 108px;
+    justify-content: center;
+    min-height: 480px;
+    padding: 80px 0 calc(22vh + 4px);
+    padding-bottom: calc(22svh + 4px);
+  }
+  .top p {
+    max-width: 330px;
+    text-wrap: balance;
   }
   .left {
     left: -78vw;
+    bottom: min(-5vh, 24vh - 62vw);
+    bottom: min(-5svh, 24svh - 62vw);
     width: 168vw;
   }
   .right {
     right: -76vw;
+    bottom: min(-5vh, 24vh - 62vw);
+    bottom: min(-5svh, 24svh - 62vw);
     width: 164vw;
   }
   .far {
-    bottom: -2vh;
+    bottom: min(-2vh, 21vh - 72vw);
+    bottom: min(-2svh, 21svh - 72vw);
     width: 240vw;
   }
   .wisp {
-    bottom: 40vh;
+    bottom: 26vh;
     opacity: 0.35;
   }
   .puff {
     display: none;
   }
+  .links {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
   .links a {
     min-height: 48px;
-    padding: 0 18px;
-    font-size: 16px;
+    padding: 0 clamp(12px, 4.6vw, 18px);
+    font-size: clamp(14.5px, 4.1vw, 16px);
+    white-space: nowrap;
   }
   .product {
     width: calc(100vw - 20px);
+    margin-left: calc(50% - 50vw + 10px);
+  }
+}
+/* No room for the small cloud between the words and the big ones. */
+@media (max-width: 720px) and (max-height: 760px) {
+  .wisp {
+    display: none;
   }
 }

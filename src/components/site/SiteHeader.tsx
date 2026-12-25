@@ -148,7 +148,7 @@ export function SiteHeader({ start }: { start: "night" | "day" }) {
           <a href={loginHref} className="hidden h-11 items-center text-[16px] decoration-1 underline-offset-6 hover:underline sm:inline-flex">
             Log in
           </a>
-          <ButtonLink href={demoHref} look={dark ? "light" : "dark"} small>
+          <ButtonLink href={demoHref} look={dark ? "light" : "dark"} small className="max-[350px]:px-3.5 max-[350px]:text-[14px]">
             Book a demo
           </ButtonLink>
           <button

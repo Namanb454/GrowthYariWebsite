@@ -18,7 +18,9 @@ const paths = [
   "/about",
   "/contact",
   "/book-demo",
+  "/terms",
   "/privacy",
+  "/refunds",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

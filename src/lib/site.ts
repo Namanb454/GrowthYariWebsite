@@ -13,6 +13,13 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://growthyari.
 /** The demo request form. Swap for a calendar link later if needed. */
 export const demoHref = "/book-demo";
 
+/** The legal pages. The app's sign-up and checkout link here too, so there is one copy of each. */
+export const legalLinks = [
+  { label: "Terms of Service", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Refunds and Cancellation", href: "/refunds" },
+];
+
 export type NavLink = { label: string; href: string; note?: string };
 /** A group with links opens a menu. A group without links is a plain link. */
 export type NavItem = { label: string; href: string; links?: NavLink[] };
@@ -64,7 +71,7 @@ export const footerGroups: { label: string; links: NavLink[] }[] = [
       { label: "Contact", href: "/contact" },
       { label: "Book a demo", href: demoHref },
       { label: "Questions", href: "/#questions" },
-      { label: "Privacy", href: "/privacy" },
     ],
   },
+  { label: "Legal", links: legalLinks },
 ];

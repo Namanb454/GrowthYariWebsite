@@ -6,7 +6,7 @@ export function SiteFooter() {
   return (
     <footer data-tone="night" className="bg-night text-[16px] text-haze">
       <div className="wrap pt-14 pb-9">
-        <div className="grid grid-cols-2 gap-10 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-10 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" aria-label="GrowthYari home" className="text-white">
               <Logo cut="var(--color-night)" />
